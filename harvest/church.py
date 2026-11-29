@@ -301,7 +301,7 @@ def write_manifest(out):
     rows = {}
     rp = out / "rows.jsonl"
     if rp.exists():
-        for line in rp.read_text(encoding="utf-8").splitlines():
+        for line in rp.read_text(encoding="utf-8").split("\n"):
             if line.strip():
                 r = json.loads(line)
                 rows[r["file"]] = r
@@ -317,12 +317,12 @@ def run(args):
     out = Path(args.out)
     client = Client(Limiter(args.delay))
     pool = ThreadPoolExecutor(args.threads)
-    queue = [tuple(l.rstrip("\n").split("\t")) for l in (out / "queue.tsv").read_text().splitlines() if l.strip()]
+    queue = [tuple(l.rstrip("\n").split("\t")) for l in (out / "queue.tsv").read_text().split("\n") if l.strip()]
     ids, seen = {}, set()
     rows_path = out / "rows.jsonl"
     done_files = set()
     if rows_path.exists():
-        for line in rows_path.read_text(encoding="utf-8").splitlines():
+        for line in rows_path.read_text(encoding="utf-8").split("\n"):
             if line.strip():
                 r = json.loads(line)
                 ids[r["id"]] = (r["landing_url"].split("/study", 1)[1].split("?", 1)[0])

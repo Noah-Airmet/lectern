@@ -147,7 +147,7 @@ def main():
     rows_path = out / "rows.jsonl"
     done = set()
     if rows_path.exists():
-        done = {json.loads(l)["landing_url"] for l in rows_path.read_text().splitlines() if l.strip()}
+        done = {json.loads(l)["landing_url"] for l in rows_path.read_text().split("\n") if l.strip()}
     skipped = out / "skipped.tsv"
     seen_skipped = set(skipped.read_text().split("\n")) if skipped.exists() else set()
     rowsf = open(rows_path, "a", encoding="utf-8")
@@ -197,7 +197,7 @@ def main():
         if n % 25 == 0:
             print(f"{n} talks", flush=True)
     seen = {}
-    for l in rows_path.read_text().splitlines():
+    for l in rows_path.read_text().split("\n"):
         if l.strip():
             r = json.loads(l)
             seen[r["id"]] = r

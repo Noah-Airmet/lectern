@@ -31,6 +31,7 @@ from safetypage.ingest.html import ExtractError, outline_of, page_blocks
 from safetypage.ingest.pdf import NeedsOcrError, PdfError, pdf_outline, pdf_pages
 from safetypage.licence import is_open_licence
 from safetypage.model import Document, NewBlock, Rendition
+from safetypage.text import clean_text
 
 PRODUCER = "lectern/harvest-v1"
 
@@ -148,7 +149,7 @@ def church_blocks(data: bytes, title: str, scripture: bool) -> list[NewBlock]:
     def add(kind: str, el, level: int | None = None, verse: bool = False) -> None:
         # text_of reads page breaks as it goes, so take the page the block starts on first
         page_before = state["page"]
-        text = text_of(el, drop_verse_number=verse).strip()
+        text = clean_text(text_of(el, drop_verse_number=verse).strip())
         if not text or not any(ch.isalnum() for ch in text):
             return
         if kind == "heading" and level is not None:
@@ -199,7 +200,7 @@ def church_blocks(data: bytes, title: str, scripture: bool) -> list[NewBlock]:
                 # a stanza of a hymn or poem: its lines are one block, so a quote can run across them
                 lines = [text_of(p, drop_verse_number=True) for p in child.iter("p")]
                 first = next((p for p in child.iter("p")), None)
-                txt = " ".join(t for t in lines if t)
+                txt = clean_text(" ".join(t for t in lines if t))
                 if any(ch.isalnum() for ch in txt):
                     blocks.append(NewBlock(kind="paragraph", text=txt, section=[t for _, t in sections],
                                            source_id=(first.get("id") if first is not None else None)))
@@ -210,14 +211,14 @@ def church_blocks(data: bytes, title: str, scripture: bool) -> list[NewBlock]:
                     if any(cells):
                         rows.append(" | ".join(cells))
                 if rows:
-                    blocks.append(NewBlock(kind="table", text="\n".join(rows),
+                    blocks.append(NewBlock(kind="table", text=clean_text("\n".join(rows)),
                                            section=[t for _, t in sections], source_id=child.get("id") or None))
             elif tag == "blockquote" and not any(isinstance(c.tag, str) and c.tag in {"p", "ul", "ol"} for c in child):
                 add("quote", child)
             else:
                 walk(child, in_notes)
                 if child.text and child.text.strip() and tag in {"div", "section", "article"}:
-                    txt = " ".join(child.text.split())
+                    txt = clean_text(" ".join(child.text.split()))
                     if any(ch.isalnum() for ch in txt):
                         blocks.append(NewBlock(kind="paragraph", text=txt, section=[t for _, t in sections]))
 
@@ -316,7 +317,7 @@ def main() -> None:
     for manifest in sorted(args.links.glob("*/manifest.jsonl")):
         if args.only and manifest.parent.name not in args.only:
             continue
-        for line in manifest.read_text(encoding="utf-8").splitlines():
+        for line in manifest.read_text(encoding="utf-8").split("\n"):
             row = json.loads(line) if line.strip() else None
             if row:
                 row["id"] = short_id(row["id"])
