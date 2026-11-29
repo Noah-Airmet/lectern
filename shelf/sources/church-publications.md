@@ -1,0 +1,187 @@
+# The Church's own publications
+
+Scoped 2026-11-29 from a public NotebookLM notebook, "Gospel Library+" (512 sources, about 115
+million words), whose source list is the starting point. Question: can Lectern hold these as a
+link-only tier (indexed in full from a private copy; the public sees hits, snippets of up to 300
+characters, quote checks of up to 40 words, and "Read at source")?
+
+**Short answer.** On churchofjesuschrist.org the Terms of Use forbid the harvest, so nothing was
+harvested from it. The tier itself works (piloted below on BYU Speeches), and the BYU devotionals
+are a separate question (section 4). For the Church site, the way forward is a written permission from the Church's
+Intellectual Property Office.
+
+## 1. Terms of Use, churchofjesuschrist.org (read 2026-11-29)
+
+Page: <https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng>, "Terms of Use (Updated
+2021-04-13)". Quotes are verbatim.
+
+- Robots and indexing: "You further agree not to: (i) use any robot, spider, or other automatic
+  device, process, or means to access this site for any purpose, including, without limitation, for
+  monitoring or copying any of the material on this site; (ii) use any manual process to monitor or
+  copy any material on this site, or for any other purpose not expressly authorized in this
+  Agreement, without our prior written consent".
+- Who may use the material: you may "view, download, and print materials from this site for your
+  own personal, noncommercial use ... materials (besides those available in the Gospel Media) may
+  not be posted from this site to another website or computer network without our prior written
+  permission." And: "Any other use of information or materials found at this site, including any
+  use by organizations or legal entities, is not permitted without our prior written permission."
+- The remedy named: a breach "immediately terminates your right to use this site and its materials,
+  and may include legal action against you", and copies must be returned or destroyed.
+- How to ask: "Request Permission" link on that page; Intellectual Property Office,
+  cor-intellectualproperty@ChurchofJesusChrist.org, 801-240-3959.
+
+**robots.txt** (read the same day) is permissive: it disallows `/search`, `/scriptures/search`,
+`/feedback`, `/study/manual/handbook-1-stake-presidents-and-bishops`, some `/comeuntochrist/` paths
+and a few query parameters, and lists a sitemap per language. That does not override the Terms: the
+Terms prohibit automated access for any purpose, and a permissive robots.txt is not "prior written
+consent".
+
+**Verdict: forbidden.** A crawler run by Lectern (an organisation) for a link-only index is
+"automatic device ... for monitoring or copying", and the private copy is itself a copy. Same
+finding as for the Joseph Smith Papers in `../links.md`. Harvest stopped before any page of the
+site was fetched; the only requests were `robots.txt` and the Terms page. The Gospel Media
+(images, video, audio) carve-out in the Terms covers posting for personal use, not a search index.
+
+What would change it: a written permission from the Intellectual Property Office, ideally one
+that names the use ("a private index for search and quote-checking; the public sees 300-character
+snippets and a link back to churchofjesuschrist.org"). A draft for Noah to send is at the end.
+
+## 2. Mapping: what the 512 sources are
+
+Per-file table: [`church-publications-map.tsv`](church-publications-map.tsv). The notebook's files
+are bundles (a year of a magazine, "Part 3 of 5" of a manual series), not single pages.
+
+| Class | Files | Notes |
+|---|---:|---|
+| Not Church material (not harvested, listed separately) | 25 | Scholarly Works (11: Peck, Faulconer, Miller, Mason, Brown, Hawkins and others, a BYU course manual, an essay volume); cookbooks (4); wilderness-medicine and first-aid manuals (5: AWLS, BFA, Sports Injuries, SAR, WFR); BHS, NA28, NASB (5) |
+| BYU Speeches (speeches.byu.edu) | 22 | One file per few years, 1971–2029 (the notebook has 2025–2029 as one file). Maps cleanly to speeches.byu.edu; see 4. |
+| BYU-Hawaii and BYU-Idaho devotionals | 25 | Sites found (`speeches.byuh.edu`, `byui.edu/speeches`); robots.txt on both is `Crawl-delay: 10` and nothing else. Page structure, API and terms **not examined**. |
+| churchofjesuschrist.org, clean | 349 | Ensign 96, Liahona 63, Friend 57, New Era 50, General Conference 56, YA Weekly 9, For the Strength of Youth 7, scripture volumes and study aids 11. A file is a year or half-year, so its URL prefix is exact. |
+| churchofjesuschrist.org, bundled | 91 | Seminary 19, Gospel Instruction 15, Institute 14, Church Administration 9, Church History 9, Life Help 7, Come, Follow Me 6, Children and Youth 4, Music 4, Temple and Family History 1, Magazine guides 1, GC additional resources 1, scripture study aids 1. Each file holds several manuals; which ones needs the file contents (or the notebook's own source tabs), so only the manual family is mapped. |
+
+Total on the Church site 440 of 512. Not verifiable from the list: the notebook has a Liahona
+2027, Friend 2027 and For the Strength of Youth 2027 file, which look like placeholders for
+publications not yet printed.
+
+**General Conference overlap.** Pulpit already holds General Conference 1971–present
+(`talks/*/modern/`, sourced from churchofjesuschrist.org), so the 56 yearly files need no harvest.
+Only "General Conference – Additional Resources" is new.
+
+### URL and anchor scheme
+
+Page URLs (from the site's conventions and the `source_url` values in Pulpit's talk files, e.g.
+`.../study/general-conference/2022/10/51eyring?lang=eng`; **not fetched in this pass**, since
+fetching is what the Terms forbid, so each pattern needs a one-page check once permission is in):
+
+| Material | Canonical URL | Lectern id (`<ns>:<local>`) |
+|---|---|---|
+| Ensign, Liahona, Friend, New Era | `/study/<ensign\|liahona\|friend\|new-era>/<yyyy>/<mm>/<slug>?lang=eng` | `ensign:1971-01-<slug>`, `liahona:…`, `friend:…`, `newera:…` |
+| YA Weekly | `/study/ya-weekly/<yyyy>/<mm>/<slug>` | `yaweekly:…` |
+| General Conference | `/study/general-conference/<yyyy>/<mm>/<nn><speaker>` | already `pulpit` |
+| Manuals, handbooks, seminary, institute | `/study/manual/<manual-slug>/<lesson-slug>` | `church:<manual-slug>-<lesson-slug>` (cut to 128 characters as `short_id` does) |
+| Scriptures and study aids | `/study/scriptures/<volume>/<book>/<chapter>` | `scripture:<volume>-<book>-<chapter>` |
+| BYU devotionals | `https://speeches.byu.edu/talks/<speaker>/<slug>/` | `byuspeeches:<slug>-<wp id>` (piloted) |
+
+Anchors. These pages are unpaged HTML, so the engine's citation unit is the block
+(`<id>/v1/b<n>`, minted in reading order; ARCHITECTURE section 2). The Church site's own paragraph
+ids (`p1`, `p2`, …, `title1`) are kept as `blocks.source_id` aliases, as the engine does for any
+HTML id. "Read at source" opens the page at the quoted words (`#:~:text=…`), which the engine
+already builds; the site's own `?id=p12#p12` form can be added where the paragraph id is known.
+Printed page numbers for magazines are not on the web pages, so a citation would say
+"Ensign, March 1974, Smith, ¶12" and not a page.
+
+## 3. How a link-only document is recorded (engine, section 6)
+
+Nothing new is needed in the engine. A harvest script writes `manifest.jsonl` (format in
+`../../harvest/README.md`), and `build/ingest_links.py` turns each row into one document with one
+version `v1`:
+
+- **Private copy:** the `file` the row names, on the harvesting host (VM 100 `/data/lectern/links/<source>/`).
+  Never published; `check_public_tree` refuses a snapshot whose `public/` holds link-only text.
+- **Licence fact:** the row's `licence` = `{"id": "all-rights-reserved", "evidence_url", "quote"}`,
+  where the quote is the page's own notice ("© Intellectual Reserve, Inc. All rights reserved.").
+  `decide_tier` fails closed to `link_only` for it.
+- **Source URL:** `source_url` and `landing_url` = the publisher's page. This is what "Read at
+  source" opens.
+
+To add the tier: one harvest script per source (as `harvest/byuspeeches.py`), a `SHELF` entry in
+`build/ingest_links.py` for each new namespace, and an entry in `site/src/lib/cite.ts` `SHELVES`.
+
+## 4. Pilot: BYU Speeches, 1999 (done 2026-11-29)
+
+Not the Church site (see 1), but its sister: the BYU devotionals are in the notebook and are
+copyrighted the same way.
+
+- **Permission read.** `speeches.byu.edu/robots.txt`: `User-agent: *`, `Disallow:` empty, except
+  `/*.pdf` and two named pages. The site's FAQ says "Users are welcome to transcribe speeches for
+  their personal use and to share with family and friends. Public distribution must be authorized
+  by the speaker," and that speakers keep the rights. I found no automated-access terms on the
+  site (no terms page; its footer links only to BYU's privacy notice). BYU's own copyright office
+  was not asked. **The talks carry a notice, and for half of them it is "© Intellectual Reserve,
+  Inc."** (18 of the 40 in 1999; 17 are "© Brigham Young University"; 5 have none), so the owner is
+  often the Church even here.
+- **Harvest.** `harvest/byuspeeches.py`, through the site's public REST API
+  (`/wp-json/wp/v2/speech`, 100 talks a request), one request a second, `User-Agent: Lectern/0.1
+  (+https://lectern.restorationcommons.org/about)`. 1999: 40 talks, 37 with text (three have no text on the site), 1.1 MB, in one request. 176,000 words.
+- **Ingest and snapshot.** `build/ingest_links.py` then `build/snapshot.py` with the engine at
+  `~/development/safetypage` (on the Mini, in a throwaway working directory, not on the
+  homelab: 37 talks make a 2.8 MB snapshot, so it was not worth a deploy). 37 of 37 imported;
+  `link_only`, licence `all-rights-reserved`. The public tree of the snapshot holds only
+  metadata JSON, no talk text (checked by searching it for a sentence from a talk: 0 files).
+- **A search hit.** `"live to have no regrets"` → 4 hits in Richard G. Scott, "Have No Regrets"
+  (1999-09-12), `byuspeeches:regrets-2386/v1/b60`, tier `link_only`, snippet (214 characters, under the 300 cap):
+  "…you have already done so, make this decision now: “I will live to have no regrets.” I cannot
+  tell you how immensely important it is for your life here on earth and throughout eternity to be
+  able to say, regarding…"
+- **A quote check.** "Do not play games with the Lord. When you trust Him fully, He is able to
+  bless you richly." → `exact`, passed, at `…/v1/b19` ("Trust the Lord ¶19"). With "He will bless
+  you" in place of "He is able to bless you" → `near_miss`, not passed. A 14-word quote with no
+  doc named was found `exact` at `…/v1/b61` by searching the whole snapshot.
+- **A fetch.** `fetch` of `…/v1/b19` returned a short excerpt ending in "…" (no full text) and a note that
+  the document is link-only, with `source_url`.
+- **Read at source.** `https://speeches.byu.edu/talks/richard-g-scott/regrets/` and, for the quote,
+  `…/regrets/#:~:text=Do%20not%20play%20games%20with%20the%20Lord.%20When,fully%2C%20He%20is%20able%20to%20bless%20you%20richly.`
+  The page answered 200 and carries the sentence; **the `#:~:text=` highlight itself was not
+  tried in a browser.**
+
+The private copy and the working corpus are at `~/development/lectern-church-pilot/private/` on the
+Mini (not a git repo; delete when the pilot is no longer needed).
+
+## 5. Size, time, disk (estimates)
+
+Measured on the pilot: 176,000 words → 1.0 MB of text, 1.1 MB as HTML, a 2.1 MB corpus and a 2.9 MB
+snapshot (lexical index 0.7 MB). That is about 16 bytes of snapshot per word.
+
+| | Words | Requests | Time at 1 a second | Private copy | Corpus + snapshot |
+|---|---:|---:|---|---:|---:|
+| BYU Speeches, all 2,551 talks (measured count) | ~12 M (4,760 a talk, from 1999) | 26 | under a minute | ~70 MB | ~200 MB |
+| BYU-Hawaii, BYU-Idaho | not counted | not counted | `Crawl-delay: 10`, so 10 seconds a request | | |
+| Church site, 440 files | ~95–105 M (the notebook's 115 M less BYU Speeches and the 25 non-Church files; not measured) | ~65,000 (a guess: ~1,500 words a page; 60,000–120,000) | 17–33 hours, in practice 1–2 days with retries | 1–3 GB of HTML as stored, ~0.7 GB as text | ~1.5 GB working corpus and ~1.8 GB snapshot, ~5 GB in all with the private copy |
+
+The page count and the transfer volume of Church pages (a script-heavy site: possibly 10–40 GB
+downloaded) could not be measured, because measuring means fetching. A dense (embedding) arm is not
+included.
+
+## 6. What I could not check
+
+- Whether the Church's Intellectual Property Office would say yes, or on what terms.
+- Any churchofjesuschrist.org URL, paragraph id or sitemap count; the patterns in 2 are from the
+  site's known conventions and Pulpit's records.
+- The contents of the 91 bundled files, and whether the notebook's text matches the site.
+- BYU-Hawaii's and BYU-Idaho's terms and page structure; BYU's own terms for speeches.byu.edu (none found).
+- The text-fragment link in a real browser; a snapshot built on the homelab (this one is on the Mini).
+- The 2027 files in the notebook.
+
+## Draft: note to the Church's Intellectual Property Office (for Noah; not sent)
+
+> To: cor-intellectualproperty@ChurchofJesusChrist.org
+>
+> I run Lectern (lectern.restorationcommons.org), a free, non-commercial research library that
+> lets people and AI assistants search scholarship and check quotations to the page. For Church
+> publications on churchofjesuschrist.org (the Ensign, Liahona, Friend, New Era, manuals, and
+> the like) I would like your written permission to keep a private index copy, never published, so
+> that a search returns only a short snippet (up to 300 characters) and a link back to the Church's own page,
+> and so that a quotation can be checked against the text (up to 40 words shown). Nothing would be hosted or
+> republished. The Terms of Use ask for prior written consent to automated access; we have not
+> fetched any pages. If permission is possible, we would also welcome pointers to any
+> licensed feed or bulk export you prefer. — Noah Airmet

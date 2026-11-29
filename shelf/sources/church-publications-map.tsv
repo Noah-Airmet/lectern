@@ -1,0 +1,513 @@
+group	notebook file	mapping	site	url pattern
+BYU Devotionals	BYU Devotionals (1971–1974)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1975–1979) (Part 1 of 2 — 1975–1977)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1975–1979) (Part 2 of 2 — 1978–1979)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1980–1984) (Part 1 of 2 — 1980–1981)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1980–1984) (Part 2 of 2 — 1982–1984)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1985–1989) (Part 1 of 2 — 1985–1986)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1985–1989) (Part 2 of 2 — 1987–1989)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1990–1994)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1995–1999) (Part 1 of 3 — 1995–1996)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1995–1999) (Part 2 of 3 — 1997)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (1995–1999) (Part 3 of 3 — 1998–1999)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2000–2004) (Part 1 of 2 — 2000–2002)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2000–2004) (Part 2 of 2 — 2003–2004)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2005–2009) (Part 1 of 2 — 2005–2007)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2005–2009) (Part 2 of 2 — 2008–2009)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2010–2014) (Part 1 of 2 — 2010–2011)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2010–2014) (Part 2 of 2 — 2012–2014)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2015–2019) (Part 1 of 2 — 2015–2016)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2015–2019) (Part 2 of 2 — 2017–2019)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2020–2024) (Part 1 of 2 — 2020–2022)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2020–2024) (Part 2 of 2 — 2023–2024)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU Devotionals	BYU Devotionals (2025–2029)	clean	speeches.byu.edu	https://speeches.byu.edu/talks/<speaker>/<slug>/
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (1995–1999)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2000–2004)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2005–2009) (Part 1 of 2 — 2005–2007)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2005–2009) (Part 2 of 2 — 2008–2009)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2010–2014) (Part 1 of 2 — 2010–2011)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2010–2014) (Part 2 of 2 — 2012–2014)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2015–2019) (Part 1 of 2 — 2015–2016)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2015–2019) (Part 2 of 2 — 2017–2019)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2020–2024) (Part 1 of 2 — 2020–2022)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2020–2024) (Part 2 of 2 — 2023–2024)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Hawaii Devotionals	BYU-Hawaii Devotionals (2025–2029)	site found, not examined	speeches.byuh.edu (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (1980–1984)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (1990–1994)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (1995–1999)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2000–2004) (Part 1 of 2 — 2000–2002)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2000–2004) (Part 2 of 2 — 2003–2004)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2005–2009) (Part 1 of 2 — 2005–2006)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2005–2009) (Part 2 of 2 — 2007–2009)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2010–2014) (Part 1 of 2 — 2010–2011)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2010–2014) (Part 2 of 2 — 2012–2014)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2015–2019) (Part 1 of 2 — 2015–2016)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2015–2019) (Part 2 of 2 — 2017–2019)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2020–2024) (Part 1 of 2 — 2020–2022)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2020–2024) (Part 2 of 2 — 2023–2024)	site found, not examined	byui.edu/speeches (unchecked)	
+BYU-Idaho Devotionals	BYU-Idaho Devotionals (2025–2029)	site found, not examined	byui.edu/speeches (unchecked)	
+Children & Youth	Adults and Young Adults - Life Transitions and Devotionals	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Children & Youth	Children - Illustrated Stories, Activity Guides, and Nursery (Part 1 of 2)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Children & Youth	Children - Illustrated Stories, Activity Guides, and Nursery (Part 2 of 2)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Children & Youth	Youth - Guidelines, FSY Themes, and Personal Development	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	Church Policies, Instructions, and Administration (Part 1 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	Church Policies, Instructions, and Administration (Part 2 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	Church Policies, Instructions, and Administration (Part 3 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	General Handbook - Serving in The Church of Jesus Christ of Latter-day Saints	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	Leadership - Bishoprics, Stake Presidencies, and Ministering	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	Leadership - Facilities, Meetinghouses, and Music Specialists	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	Leadership - Priesthood and Auxiliary Callings	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	Leadership - Temple and Family History Instructions	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church Administration	Proclamations, Declarations, and Core Ordinances	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Church History Resources, First Vision, and Study Companions (Part 1 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Church History Resources, First Vision, and Study Companions (Part 2 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Church History Resources, First Vision, and Study Companions (Part 3 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Church History Topics and Revelations in Context (Part 1 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Church History Topics and Revelations in Context (Part 2 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Church History Topics and Revelations in Context (Part 3 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Global Histories - Member Pioneers Around the World	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Women in Church History (Part 1 of 2)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Church History	Women in Church History (Part 2 of 2)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Come, Follow Me	Come, Follow Me - Activities, Insights, and Nursery	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Come, Follow Me	Come, Follow Me - Book of Mormon	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Come, Follow Me	Come, Follow Me - Doctrine and Covenants	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Come, Follow Me	Come, Follow Me - New Testament (Part 1 of 2)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Come, Follow Me	Come, Follow Me - New Testament (Part 2 of 2)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Come, Follow Me	Come, Follow Me - Old Testament	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Ensign Magazine	Ensign 1971 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1971/MM/<slug>
+Ensign Magazine	Ensign 1971 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1971/MM/<slug>
+Ensign Magazine	Ensign 1972 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1972/MM/<slug>
+Ensign Magazine	Ensign 1972 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1972/MM/<slug>
+Ensign Magazine	Ensign 1973 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1973/MM/<slug>
+Ensign Magazine	Ensign 1973 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1973/MM/<slug>
+Ensign Magazine	Ensign 1974 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1974/MM/<slug>
+Ensign Magazine	Ensign 1974 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1974/MM/<slug>
+Ensign Magazine	Ensign 1975 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1975/MM/<slug>
+Ensign Magazine	Ensign 1975 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1975/MM/<slug>
+Ensign Magazine	Ensign 1976 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1976/MM/<slug>
+Ensign Magazine	Ensign 1976 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1976/MM/<slug>
+Ensign Magazine	Ensign 1977 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1977/MM/<slug>
+Ensign Magazine	Ensign 1977 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1977/MM/<slug>
+Ensign Magazine	Ensign 1978 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1978/MM/<slug>
+Ensign Magazine	Ensign 1978 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1978/MM/<slug>
+Ensign Magazine	Ensign 1979 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1979/MM/<slug>
+Ensign Magazine	Ensign 1979 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1979/MM/<slug>
+Ensign Magazine	Ensign 1980 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1980/MM/<slug>
+Ensign Magazine	Ensign 1980 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1980/MM/<slug>
+Ensign Magazine	Ensign 1981 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1981/MM/<slug>
+Ensign Magazine	Ensign 1981 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1981/MM/<slug>
+Ensign Magazine	Ensign 1982 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1982/MM/<slug>
+Ensign Magazine	Ensign 1982 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1982/MM/<slug>
+Ensign Magazine	Ensign 1983 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1983/MM/<slug>
+Ensign Magazine	Ensign 1983 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1983/MM/<slug>
+Ensign Magazine	Ensign 1984 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1984/MM/<slug>
+Ensign Magazine	Ensign 1984 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1984/MM/<slug>
+Ensign Magazine	Ensign 1985 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1985/MM/<slug>
+Ensign Magazine	Ensign 1985 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1985/MM/<slug>
+Ensign Magazine	Ensign 1986 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1986/MM/<slug>
+Ensign Magazine	Ensign 1986 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1986/MM/<slug>
+Ensign Magazine	Ensign 1987 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1987/MM/<slug>
+Ensign Magazine	Ensign 1987 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1987/MM/<slug>
+Ensign Magazine	Ensign 1988 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1988/MM/<slug>
+Ensign Magazine	Ensign 1988 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1988/MM/<slug>
+Ensign Magazine	Ensign 1989 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1989/MM/<slug>
+Ensign Magazine	Ensign 1989 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1989/MM/<slug>
+Ensign Magazine	Ensign 1990 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1990/MM/<slug>
+Ensign Magazine	Ensign 1990 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1990/MM/<slug>
+Ensign Magazine	Ensign 1991 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1991/MM/<slug>
+Ensign Magazine	Ensign 1991 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1991/MM/<slug>
+Ensign Magazine	Ensign 1992 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1992/MM/<slug>
+Ensign Magazine	Ensign 1992 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1992/MM/<slug>
+Ensign Magazine	Ensign 1993 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1993/MM/<slug>
+Ensign Magazine	Ensign 1993 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1993/MM/<slug>
+Ensign Magazine	Ensign 1994 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1994/MM/<slug>
+Ensign Magazine	Ensign 1994 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1994/MM/<slug>
+Ensign Magazine	Ensign 1995 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1995/MM/<slug>
+Ensign Magazine	Ensign 1995 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1995/MM/<slug>
+Ensign Magazine	Ensign 1996 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1996/MM/<slug>
+Ensign Magazine	Ensign 1996 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1996/MM/<slug>
+Ensign Magazine	Ensign 1997 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1997/MM/<slug>
+Ensign Magazine	Ensign 1997 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1997/MM/<slug>
+Ensign Magazine	Ensign 1998 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1998/MM/<slug>
+Ensign Magazine	Ensign 1998 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1998/MM/<slug>
+Ensign Magazine	Ensign 1999 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1999/MM/<slug>
+Ensign Magazine	Ensign 1999 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/1999/MM/<slug>
+Ensign Magazine	Ensign 2000 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2000/MM/<slug>
+Ensign Magazine	Ensign 2000 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2000/MM/<slug>
+Ensign Magazine	Ensign 2001 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2001/MM/<slug>
+Ensign Magazine	Ensign 2001 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2001/MM/<slug>
+Ensign Magazine	Ensign 2002 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2002/MM/<slug>
+Ensign Magazine	Ensign 2002 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2002/MM/<slug>
+Ensign Magazine	Ensign 2003 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2003/MM/<slug>
+Ensign Magazine	Ensign 2003 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2003/MM/<slug>
+Ensign Magazine	Ensign 2004 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2004/MM/<slug>
+Ensign Magazine	Ensign 2004 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2004/MM/<slug>
+Ensign Magazine	Ensign 2005 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2005/MM/<slug>
+Ensign Magazine	Ensign 2005 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2005/MM/<slug>
+Ensign Magazine	Ensign 2006 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2006/MM/<slug>
+Ensign Magazine	Ensign 2006 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2006/MM/<slug>
+Ensign Magazine	Ensign 2007 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2007/MM/<slug>
+Ensign Magazine	Ensign 2007 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2007/MM/<slug>
+Ensign Magazine	Ensign 2008 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2008/MM/<slug>
+Ensign Magazine	Ensign 2008 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2008/MM/<slug>
+Ensign Magazine	Ensign 2009 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2009/MM/<slug>
+Ensign Magazine	Ensign 2009 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2009/MM/<slug>
+Ensign Magazine	Ensign 2010 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2010/MM/<slug>
+Ensign Magazine	Ensign 2010 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2010/MM/<slug>
+Ensign Magazine	Ensign 2011 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2011/MM/<slug>
+Ensign Magazine	Ensign 2011 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2011/MM/<slug>
+Ensign Magazine	Ensign 2012 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2012/MM/<slug>
+Ensign Magazine	Ensign 2012 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2012/MM/<slug>
+Ensign Magazine	Ensign 2013	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2013/MM/<slug>
+Ensign Magazine	Ensign 2014	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2014/MM/<slug>
+Ensign Magazine	Ensign 2015 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2015/MM/<slug>
+Ensign Magazine	Ensign 2015 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2015/MM/<slug>
+Ensign Magazine	Ensign 2016	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2016/MM/<slug>
+Ensign Magazine	Ensign 2017	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2017/MM/<slug>
+Ensign Magazine	Ensign 2018 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2018/MM/<slug>
+Ensign Magazine	Ensign 2018 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2018/MM/<slug>
+Ensign Magazine	Ensign 2019 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2019/MM/<slug>
+Ensign Magazine	Ensign 2019 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2019/MM/<slug>
+Ensign Magazine	Ensign 2020 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2020/MM/<slug>
+Ensign Magazine	Ensign 2020 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ensign/2020/MM/<slug>
+For the Strength of Youth	For the Strength of Youth 2021	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth-2021 (check)
+For the Strength of Youth	For the Strength of Youth 2022	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth-2022 (check)
+For the Strength of Youth	For the Strength of Youth 2023	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth-2023 (check)
+For the Strength of Youth	For the Strength of Youth 2024	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth-2024 (check)
+For the Strength of Youth	For the Strength of Youth 2025	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth-2025 (check)
+For the Strength of Youth	For the Strength of Youth 2026	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth-2026 (check)
+For the Strength of Youth	For the Strength of Youth 2027	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth-2027 (check)
+Friend Magazine	Friend 1971	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1971/MM/<slug>
+Friend Magazine	Friend 1972	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1972/MM/<slug>
+Friend Magazine	Friend 1973	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1973/MM/<slug>
+Friend Magazine	Friend 1974	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1974/MM/<slug>
+Friend Magazine	Friend 1975	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1975/MM/<slug>
+Friend Magazine	Friend 1976	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1976/MM/<slug>
+Friend Magazine	Friend 1977	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1977/MM/<slug>
+Friend Magazine	Friend 1978	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1978/MM/<slug>
+Friend Magazine	Friend 1979	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1979/MM/<slug>
+Friend Magazine	Friend 1980	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1980/MM/<slug>
+Friend Magazine	Friend 1981	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1981/MM/<slug>
+Friend Magazine	Friend 1982	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1982/MM/<slug>
+Friend Magazine	Friend 1983	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1983/MM/<slug>
+Friend Magazine	Friend 1984	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1984/MM/<slug>
+Friend Magazine	Friend 1985	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1985/MM/<slug>
+Friend Magazine	Friend 1986	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1986/MM/<slug>
+Friend Magazine	Friend 1987	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1987/MM/<slug>
+Friend Magazine	Friend 1988	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1988/MM/<slug>
+Friend Magazine	Friend 1989	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1989/MM/<slug>
+Friend Magazine	Friend 1990	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1990/MM/<slug>
+Friend Magazine	Friend 1991	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1991/MM/<slug>
+Friend Magazine	Friend 1992	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1992/MM/<slug>
+Friend Magazine	Friend 1993	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1993/MM/<slug>
+Friend Magazine	Friend 1994	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1994/MM/<slug>
+Friend Magazine	Friend 1995	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1995/MM/<slug>
+Friend Magazine	Friend 1996	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1996/MM/<slug>
+Friend Magazine	Friend 1997	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1997/MM/<slug>
+Friend Magazine	Friend 1998	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1998/MM/<slug>
+Friend Magazine	Friend 1999	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/1999/MM/<slug>
+Friend Magazine	Friend 2000	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2000/MM/<slug>
+Friend Magazine	Friend 2001	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2001/MM/<slug>
+Friend Magazine	Friend 2002	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2002/MM/<slug>
+Friend Magazine	Friend 2003	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2003/MM/<slug>
+Friend Magazine	Friend 2004	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2004/MM/<slug>
+Friend Magazine	Friend 2005	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2005/MM/<slug>
+Friend Magazine	Friend 2006	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2006/MM/<slug>
+Friend Magazine	Friend 2007	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2007/MM/<slug>
+Friend Magazine	Friend 2008	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2008/MM/<slug>
+Friend Magazine	Friend 2009	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2009/MM/<slug>
+Friend Magazine	Friend 2010	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2010/MM/<slug>
+Friend Magazine	Friend 2011	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2011/MM/<slug>
+Friend Magazine	Friend 2012	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2012/MM/<slug>
+Friend Magazine	Friend 2013	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2013/MM/<slug>
+Friend Magazine	Friend 2014	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2014/MM/<slug>
+Friend Magazine	Friend 2015	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2015/MM/<slug>
+Friend Magazine	Friend 2016	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2016/MM/<slug>
+Friend Magazine	Friend 2017	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2017/MM/<slug>
+Friend Magazine	Friend 2018	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2018/MM/<slug>
+Friend Magazine	Friend 2019	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2019/MM/<slug>
+Friend Magazine	Friend 2020	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2020/MM/<slug>
+Friend Magazine	Friend 2021	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2021/MM/<slug>
+Friend Magazine	Friend 2022	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2022/MM/<slug>
+Friend Magazine	Friend 2023	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2023/MM/<slug>
+Friend Magazine	Friend 2024	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2024/MM/<slug>
+Friend Magazine	Friend 2025	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2025/MM/<slug>
+Friend Magazine	Friend 2026	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2026/MM/<slug>
+Friend Magazine	Friend 2027	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/friend/2027/MM/<slug>
+General Conference	General Conference - Additional Resources	bundle	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference (additional resources)
+General Conference	General Conference 1971	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1971/MM/<slug>
+General Conference	General Conference 1972	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1972/MM/<slug>
+General Conference	General Conference 1973	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1973/MM/<slug>
+General Conference	General Conference 1974	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1974/MM/<slug>
+General Conference	General Conference 1975	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1975/MM/<slug>
+General Conference	General Conference 1976	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1976/MM/<slug>
+General Conference	General Conference 1977	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1977/MM/<slug>
+General Conference	General Conference 1978	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1978/MM/<slug>
+General Conference	General Conference 1979	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1979/MM/<slug>
+General Conference	General Conference 1980	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1980/MM/<slug>
+General Conference	General Conference 1981	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1981/MM/<slug>
+General Conference	General Conference 1982	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1982/MM/<slug>
+General Conference	General Conference 1983	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1983/MM/<slug>
+General Conference	General Conference 1984	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1984/MM/<slug>
+General Conference	General Conference 1985	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1985/MM/<slug>
+General Conference	General Conference 1986	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1986/MM/<slug>
+General Conference	General Conference 1987	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1987/MM/<slug>
+General Conference	General Conference 1988	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1988/MM/<slug>
+General Conference	General Conference 1989	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1989/MM/<slug>
+General Conference	General Conference 1990	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1990/MM/<slug>
+General Conference	General Conference 1991	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1991/MM/<slug>
+General Conference	General Conference 1992	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1992/MM/<slug>
+General Conference	General Conference 1993	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1993/MM/<slug>
+General Conference	General Conference 1994	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1994/MM/<slug>
+General Conference	General Conference 1995	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1995/MM/<slug>
+General Conference	General Conference 1996	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1996/MM/<slug>
+General Conference	General Conference 1997	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1997/MM/<slug>
+General Conference	General Conference 1998	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1998/MM/<slug>
+General Conference	General Conference 1999	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/1999/MM/<slug>
+General Conference	General Conference 2000	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2000/MM/<slug>
+General Conference	General Conference 2001	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2001/MM/<slug>
+General Conference	General Conference 2002	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2002/MM/<slug>
+General Conference	General Conference 2003	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2003/MM/<slug>
+General Conference	General Conference 2004	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2004/MM/<slug>
+General Conference	General Conference 2005	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2005/MM/<slug>
+General Conference	General Conference 2006	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2006/MM/<slug>
+General Conference	General Conference 2007	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2007/MM/<slug>
+General Conference	General Conference 2008	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2008/MM/<slug>
+General Conference	General Conference 2009	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2009/MM/<slug>
+General Conference	General Conference 2010	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2010/MM/<slug>
+General Conference	General Conference 2011	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2011/MM/<slug>
+General Conference	General Conference 2012	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2012/MM/<slug>
+General Conference	General Conference 2013	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2013/MM/<slug>
+General Conference	General Conference 2014	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2014/MM/<slug>
+General Conference	General Conference 2015	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2015/MM/<slug>
+General Conference	General Conference 2016	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2016/MM/<slug>
+General Conference	General Conference 2017	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2017/MM/<slug>
+General Conference	General Conference 2018	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2018/MM/<slug>
+General Conference	General Conference 2019	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2019/MM/<slug>
+General Conference	General Conference 2020	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2020/MM/<slug>
+General Conference	General Conference 2021	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2021/MM/<slug>
+General Conference	General Conference 2022	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2022/MM/<slug>
+General Conference	General Conference 2023	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2023/MM/<slug>
+General Conference	General Conference 2024	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2024/MM/<slug>
+General Conference	General Conference 2025	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2025/MM/<slug>
+General Conference	General Conference 2026	clean; Pulpit already covers	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/general-conference/2026/MM/<slug>
+Gospel Instruction	Gospel Doctrine Manuals	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Gospel Study Manuals and Courses (Part 1 of 6)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Gospel Study Manuals and Courses (Part 2 of 6)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Gospel Study Manuals and Courses (Part 3 of 6)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Gospel Study Manuals and Courses (Part 4 of 6)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Gospel Study Manuals and Courses (Part 5 of 6)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Gospel Study Manuals and Courses (Part 6 of 6)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Gospel Topics, Special Witnesses of Christ, and General Resources	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Preach My Gospel and Member Missionary Outreach	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Teaching in the Savior’s Way and Teacher Development	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Teachings of Presidents of the Church (Part 1 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Teachings of Presidents of the Church (Part 2 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Teachings of Presidents of the Church (Part 3 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Teachings of Presidents of the Church (Part 4 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Gospel Instruction	Teachings of Presidents of the Church (Part 5 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Cornerstone Courses (Part 1 of 2)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Cornerstone Courses (Part 2 of 2)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Elective Courses and Student Readings (Part 1 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Elective Courses and Student Readings (Part 2 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Elective Courses and Student Readings (Part 3 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 1 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 2 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 3 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 4 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 5 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 6 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 7 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 8 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Institute Curriculum	Institute - Scripture and Church History Courses (Part 9 of 9)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Liahona Magazine	Liahona 1977	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1977/MM/<slug>
+Liahona Magazine	Liahona 1978	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1978/MM/<slug>
+Liahona Magazine	Liahona 1979	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1979/MM/<slug>
+Liahona Magazine	Liahona 1980	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1980/MM/<slug>
+Liahona Magazine	Liahona 1981	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1981/MM/<slug>
+Liahona Magazine	Liahona 1982	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1982/MM/<slug>
+Liahona Magazine	Liahona 1983	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1983/MM/<slug>
+Liahona Magazine	Liahona 1984	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1984/MM/<slug>
+Liahona Magazine	Liahona 1985	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1985/MM/<slug>
+Liahona Magazine	Liahona 1986	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1986/MM/<slug>
+Liahona Magazine	Liahona 1987	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1987/MM/<slug>
+Liahona Magazine	Liahona 1988	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1988/MM/<slug>
+Liahona Magazine	Liahona 1989	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1989/MM/<slug>
+Liahona Magazine	Liahona 1990	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1990/MM/<slug>
+Liahona Magazine	Liahona 1991	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1991/MM/<slug>
+Liahona Magazine	Liahona 1992	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1992/MM/<slug>
+Liahona Magazine	Liahona 1993	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1993/MM/<slug>
+Liahona Magazine	Liahona 1994	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1994/MM/<slug>
+Liahona Magazine	Liahona 1995	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1995/MM/<slug>
+Liahona Magazine	Liahona 1996	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1996/MM/<slug>
+Liahona Magazine	Liahona 1997	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1997/MM/<slug>
+Liahona Magazine	Liahona 1998	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1998/MM/<slug>
+Liahona Magazine	Liahona 1999	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/1999/MM/<slug>
+Liahona Magazine	Liahona 2000	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2000/MM/<slug>
+Liahona Magazine	Liahona 2001	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2001/MM/<slug>
+Liahona Magazine	Liahona 2002	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2002/MM/<slug>
+Liahona Magazine	Liahona 2003	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2003/MM/<slug>
+Liahona Magazine	Liahona 2004	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2004/MM/<slug>
+Liahona Magazine	Liahona 2005 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2005/MM/<slug>
+Liahona Magazine	Liahona 2005 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2005/MM/<slug>
+Liahona Magazine	Liahona 2006 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2006/MM/<slug>
+Liahona Magazine	Liahona 2006 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2006/MM/<slug>
+Liahona Magazine	Liahona 2007 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2007/MM/<slug>
+Liahona Magazine	Liahona 2007 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2007/MM/<slug>
+Liahona Magazine	Liahona 2008	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2008/MM/<slug>
+Liahona Magazine	Liahona 2009	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2009/MM/<slug>
+Liahona Magazine	Liahona 2010	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2010/MM/<slug>
+Liahona Magazine	Liahona 2011	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2011/MM/<slug>
+Liahona Magazine	Liahona 2012	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2012/MM/<slug>
+Liahona Magazine	Liahona 2013	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2013/MM/<slug>
+Liahona Magazine	Liahona 2014	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2014/MM/<slug>
+Liahona Magazine	Liahona 2015	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2015/MM/<slug>
+Liahona Magazine	Liahona 2016	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2016/MM/<slug>
+Liahona Magazine	Liahona 2017	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2017/MM/<slug>
+Liahona Magazine	Liahona 2018 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2018/MM/<slug>
+Liahona Magazine	Liahona 2018 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2018/MM/<slug>
+Liahona Magazine	Liahona 2019 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2019/MM/<slug>
+Liahona Magazine	Liahona 2019 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2019/MM/<slug>
+Liahona Magazine	Liahona 2020 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2020/MM/<slug>
+Liahona Magazine	Liahona 2020 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2020/MM/<slug>
+Liahona Magazine	Liahona 2021 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2021/MM/<slug>
+Liahona Magazine	Liahona 2021 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2021/MM/<slug>
+Liahona Magazine	Liahona 2022 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2022/MM/<slug>
+Liahona Magazine	Liahona 2022 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2022/MM/<slug>
+Liahona Magazine	Liahona 2023 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2023/MM/<slug>
+Liahona Magazine	Liahona 2023 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2023/MM/<slug>
+Liahona Magazine	Liahona 2024 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2024/MM/<slug>
+Liahona Magazine	Liahona 2024 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2024/MM/<slug>
+Liahona Magazine	Liahona 2025 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2025/MM/<slug>
+Liahona Magazine	Liahona 2025 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2025/MM/<slug>
+Liahona Magazine	Liahona 2026 (Jan–Jun)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2026/MM/<slug>
+Liahona Magazine	Liahona 2026 (Jul–Dec)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2026/MM/<slug>
+Liahona Magazine	Liahona 2027	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/liahona/2027/MM/<slug>
+Life Help & Welfare	Advanced Wilderness Life Support - AWLS, Edition 3.1 (Richard J. Ingebretsen and David Della-Giustina, eds.)	non-church	none (wilderness-medicine manual, not on the Church site)	
+Life Help & Welfare	Basic First Aid - BFA, Edition 2.0 (Richard J. Ingebretsen and Paul Schmutz, eds.)	non-church	none (wilderness-medicine manual, not on the Church site)	
+Life Help & Welfare	Caring for Those in Need - Welfare and Emergency Preparedness	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Life Help & Welfare	Common Sports Injuries - Diagnosis and Treatment, v5.1 (Richard J. Ingebretsen)	non-church	none (wilderness-medicine manual, not on the Church site)	
+Life Help & Welfare	Life Help - Addiction Recovery Program	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Life Help & Welfare	Life Help - Disability Services and Accessible Resources	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Life Help & Welfare	Life Help - Emotional Resilience, Mental Health, and Crisis Support	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Life Help & Welfare	Life Help - EnglishConnect Courses	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Life Help & Welfare	Life Help - Marriage, Parenting, and Family Challenges	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Life Help & Welfare	Life Help - Self-Reliance, Employment, and Personal Growth	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Life Help & Welfare	Search and Rescue - SAR, Edition 3.2 (Dan Hadley and Richard J. Ingebretsen, eds.)	non-church	none (wilderness-medicine manual, not on the Church site)	
+Life Help & Welfare	Wilderness First Responder - WFR, Edition 2.0 (Richard J. Ingebretsen, ed.)	non-church	none (wilderness-medicine manual, not on the Church site)	
+Miscellaneous	Building Memories - Official Cookbook (Eighteenth Ward, Ensign Stake, Salt Lake City, Utah, 1973)	non-church	none (cookbook)	
+Miscellaneous	BYU Wellness Cookbook - All Recipes (BYU Human Resource Services)	non-church	none (cookbook)	
+Miscellaneous	Hospitality - Ames Branch Relief Society Cook Book (Ames Branch Relief Society, Ames, Iowa)	non-church	none (cookbook)	
+Miscellaneous	Magazine Guides and Information	bundle	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/magazines?
+Miscellaneous	The Relief Society Cook Book (Fourth Ward of Rexburg, Fremont Stake, Idaho, 1930)	non-church	none (cookbook)	
+Music Resources	Children’s Songbook	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Music Resources	Hymns for Home and Church (New Additions)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Music Resources	Hymns	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Music Resources	Youth Music Albums and Songs	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+New Era Magazine	New Era 1971	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1971/MM/<slug>
+New Era Magazine	New Era 1972	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1972/MM/<slug>
+New Era Magazine	New Era 1973	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1973/MM/<slug>
+New Era Magazine	New Era 1974	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1974/MM/<slug>
+New Era Magazine	New Era 1975	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1975/MM/<slug>
+New Era Magazine	New Era 1976	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1976/MM/<slug>
+New Era Magazine	New Era 1977	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1977/MM/<slug>
+New Era Magazine	New Era 1978	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1978/MM/<slug>
+New Era Magazine	New Era 1979	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1979/MM/<slug>
+New Era Magazine	New Era 1980	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1980/MM/<slug>
+New Era Magazine	New Era 1981	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1981/MM/<slug>
+New Era Magazine	New Era 1982	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1982/MM/<slug>
+New Era Magazine	New Era 1983	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1983/MM/<slug>
+New Era Magazine	New Era 1984	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1984/MM/<slug>
+New Era Magazine	New Era 1985	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1985/MM/<slug>
+New Era Magazine	New Era 1986	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1986/MM/<slug>
+New Era Magazine	New Era 1987	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1987/MM/<slug>
+New Era Magazine	New Era 1988	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1988/MM/<slug>
+New Era Magazine	New Era 1989	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1989/MM/<slug>
+New Era Magazine	New Era 1990	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1990/MM/<slug>
+New Era Magazine	New Era 1991	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1991/MM/<slug>
+New Era Magazine	New Era 1992	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1992/MM/<slug>
+New Era Magazine	New Era 1993	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1993/MM/<slug>
+New Era Magazine	New Era 1994	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1994/MM/<slug>
+New Era Magazine	New Era 1995	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1995/MM/<slug>
+New Era Magazine	New Era 1996	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1996/MM/<slug>
+New Era Magazine	New Era 1997	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1997/MM/<slug>
+New Era Magazine	New Era 1998	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1998/MM/<slug>
+New Era Magazine	New Era 1999	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/1999/MM/<slug>
+New Era Magazine	New Era 2000	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2000/MM/<slug>
+New Era Magazine	New Era 2001	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2001/MM/<slug>
+New Era Magazine	New Era 2002	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2002/MM/<slug>
+New Era Magazine	New Era 2003	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2003/MM/<slug>
+New Era Magazine	New Era 2004	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2004/MM/<slug>
+New Era Magazine	New Era 2005	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2005/MM/<slug>
+New Era Magazine	New Era 2006	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2006/MM/<slug>
+New Era Magazine	New Era 2007	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2007/MM/<slug>
+New Era Magazine	New Era 2008	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2008/MM/<slug>
+New Era Magazine	New Era 2009	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2009/MM/<slug>
+New Era Magazine	New Era 2010	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2010/MM/<slug>
+New Era Magazine	New Era 2011	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2011/MM/<slug>
+New Era Magazine	New Era 2012	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2012/MM/<slug>
+New Era Magazine	New Era 2013	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2013/MM/<slug>
+New Era Magazine	New Era 2014	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2014/MM/<slug>
+New Era Magazine	New Era 2015	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2015/MM/<slug>
+New Era Magazine	New Era 2016	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2016/MM/<slug>
+New Era Magazine	New Era 2017	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2017/MM/<slug>
+New Era Magazine	New Era 2018	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2018/MM/<slug>
+New Era Magazine	New Era 2019	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2019/MM/<slug>
+New Era Magazine	New Era 2020	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/new-era/2020/MM/<slug>
+Scholarly Works	Anxiously Engaged - Online Facilitator Guide (Alan J. Hawkins, Kathryn Pond Sargent, and Tamara Gilliland)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	By Divine Design - Best Practices for Family Success and Happiness (Brent L. Top and Michael A. Goodman, eds.)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	Evolving Faith - Wanderings of a Mormon Biologist (Steven L. Peck)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	Faith, Philosophy, Scripture (James E. Faulconer)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	First Principles and Ordinances - The Fourth Article of Faith in Light of the Temple (Samuel M. Brown)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	Intentional Self-Care - Making Time for Your Mental Health (Harmony Packer and Jenny Anderson, eds.)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	Letters to a Young Mormon (Adam S. Miller)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	Personal Finance - Another Perspective, Complete College Course Manual and Workbook (Bryan L. Sudweeks)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	Personal Health and Wellness - PUBH 132 (J. Hunter, R. Callison, and A. Dmytrenko)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	Planted - Belief and Belonging in an Age of Doubt (Patrick Q. Mason)	non-church	none (book; not on churchofjesuschrist.org)	
+Scholarly Works	To Be Learned Is Good - Essays on Faith and Scholarship in Honor of Richard Lyman Bushman (Spencer Fluhman, Kathleen Flake, and Jed Woodworth, eds.)	non-church	none (book; not on churchofjesuschrist.org)	
+Scriptures & Study Aids	Bible Dictionary	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/bd/<book>/<chapter>
+Scriptures & Study Aids	Biblia Hebraica Stuttgartensia - BHS (Hebrew Old Testament)	non-church	none (BHS / NA28 / NASB: third-party copyright)	
+Scriptures & Study Aids	Guide to the Scriptures	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/gs/<book>/<chapter>
+Scriptures & Study Aids	Index to the Triple Combination	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/triple-index/<book>/<chapter>
+Scriptures & Study Aids	New American Standard Bible - New Testament	non-church	none (BHS / NA28 / NASB: third-party copyright)	
+Scriptures & Study Aids	New American Standard Bible - Old Testament (Part 1 of 2 — Genesis–1 Chronicles)	non-church	none (BHS / NA28 / NASB: third-party copyright)	
+Scriptures & Study Aids	New American Standard Bible - Old Testament (Part 2 of 2 — 2 Chronicles–Malachi)	non-church	none (BHS / NA28 / NASB: third-party copyright)	
+Scriptures & Study Aids	Novum Testamentum Graece - Nestle-Aland 28th Edition (Greek New Testament)	non-church	none (BHS / NA28 / NASB: third-party copyright)	
+Scriptures & Study Aids	Scripture Study Aids, Chronology, and Harmony	bundle	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/study-aids
+Scriptures & Study Aids	The Book of Mormon	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/bofm/<book>/<chapter>
+Scriptures & Study Aids	The Doctrine and Covenants	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/dc-testament/<book>/<chapter>
+Scriptures & Study Aids	The Holy Bible - New Testament	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/nt/<book>/<chapter>
+Scriptures & Study Aids	The Holy Bible - Old Testament (Part 1 of 2 — Genesis–1 Chronicles)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/ot/<book>/<chapter>
+Scriptures & Study Aids	The Holy Bible - Old Testament (Part 2 of 2 — 2 Chronicles–Malachi)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/ot/<book>/<chapter>
+Scriptures & Study Aids	The Pearl of Great Price	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/pgp/<book>/<chapter>
+Scriptures & Study Aids	Topical Guide (Part 1 of 2 — A–L)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/tg/<book>/<chapter>
+Scriptures & Study Aids	Topical Guide (Part 2 of 2 — M–Z)	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/scriptures/tg/<book>/<chapter>
+Seminary Curriculum	New Testament Seminary Teacher Manual (2023) (Part 1 of 2 — Introductory Materials–Matthew 28; Mark 16)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	New Testament Seminary Teacher Manual (2023) (Part 2 of 2 — Acts 1–5 to Appendix)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary - Doctrinal Mastery and Teaching Training	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Book of Mormon (Part 1 of 4)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Book of Mormon (Part 2 of 4)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Book of Mormon (Part 3 of 4)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Book of Mormon (Part 4 of 4)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Doctrine and Covenants (Part 1 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Doctrine and Covenants (Part 2 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Doctrine and Covenants (Part 3 of 3)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - New Testament (Part 1 of 4)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - New Testament (Part 2 of 4)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - New Testament (Part 3 of 4)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - New Testament (Part 4 of 4)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Old Testament (Part 1 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Old Testament (Part 2 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Old Testament (Part 3 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Old Testament (Part 4 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Seminary Curriculum	Seminary Curriculum - Old Testament (Part 5 of 5)	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+Temple & Family History	Temple and Family History - Ordinances and Member Guides	bundle (several manuals per file; file contents needed)	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/manual/<manual-slug>/<lesson-slug>
+YA Weekly	YA Weekly 2018	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2018/MM/<slug>
+YA Weekly	YA Weekly 2019	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2019/MM/<slug>
+YA Weekly	YA Weekly 2020	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2020/MM/<slug>
+YA Weekly	YA Weekly 2021	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2021/MM/<slug>
+YA Weekly	YA Weekly 2022	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2022/MM/<slug>
+YA Weekly	YA Weekly 2023	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2023/MM/<slug>
+YA Weekly	YA Weekly 2024	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2024/MM/<slug>
+YA Weekly	YA Weekly 2025	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2025/MM/<slug>
+YA Weekly	YA Weekly 2026	clean	churchofjesuschrist.org	https://www.churchofjesuschrist.org/study/ya-weekly/2026/MM/<slug>
