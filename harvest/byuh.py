@@ -24,6 +24,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -48,7 +49,7 @@ class Fetcher:
             if wait > 0:
                 time.sleep(wait)
             self.last = time.monotonic()
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
+            req = urllib.request.Request(urllib.parse.quote(url, safe=":/?&=%#"), headers={"User-Agent": UA, "Accept-Encoding": "identity"})
             try:
                 with urllib.request.urlopen(req, timeout=60) as r:
                     self.fails = 0

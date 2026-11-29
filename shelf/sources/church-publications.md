@@ -54,6 +54,24 @@ never in git; `harvest/church.py` fetches it, `build/ingest_links.py` reads it.
   `exact`, shows 40 words, and "bless" for "help" is `near_miss`; `fetch` returns the excerpt, not the
   text; the snapshot's `public/` tree holds no text of these documents.
 
+- **2026-11-29 15:45 MST, scriptures done.** 11,569 sitemap URLs plus the table-of-contents walk: 13,564
+  pages saved (chapters of the five volumes with the Church's footnotes, Topical Guide, Triple Index,
+  Bible Dictionary, Guide to the Scriptures, Joseph Smith Translation, maps and photos pages), 2 not
+  found, none failed. Ingested: 7,276 documents imported, 1,398 set aside (one-line "See ..." entries
+  of the Topical Guide and Guide to the Scriptures, book title pages, magazine covers). A verse is
+  a block labelled with its reference (`1 Nephi 3:7`), the verse number is not in its text, so a
+  quote check works on the words alone.
+- **BYU-Hawaii** (`harvest/byuh.py`): `speeches.byuh.edu`, robots.txt `Crawl-delay: 10` and nothing
+  else, 299 monthly sitemaps, 499 devotional pages; legal notices say nothing about automated
+  access (they are about students and employees) and each page carries "(c) 2026 All Rights
+  Reserved". Harvested at one request every 10.5 seconds, link only.
+- **BYU-Idaho** (`byui.edu/speeches`): not harvested. robots.txt is also `Crawl-delay: 10` and
+  nothing else, but its copyright page (`byui.edu/copyright/copyright-use-information`) says: "You may
+  print material, other than computer code, from this website for personal or non-profit educational
+  purposes only ... All other uses, including the use of any computer code, requires the prior written
+  permission of BYU-Idaho." A private search index is not printing, so permission is needed first;
+  nothing was fetched except the speeches home page, robots.txt, the legal pages and the sitemap index.
+
 ## 1. Terms of Use, churchofjesuschrist.org (read 2026-11-29; record of what the site says)
 
 Page: <https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng>, "Terms of Use (Updated
