@@ -106,6 +106,22 @@ export const SHELVES: Record<string, { name: string; about: string; cloth: strin
   'journal-of-hebrew-scriptures': { name: 'Journal of Hebrew Scriptures', about: 'Peer-reviewed scholarship on the Hebrew Bible, open access from 1996.', cloth: 'bible' },
   'old-testament-essays': { name: 'Old Testament Essays', about: 'The journal of the Old Testament Society of Southern Africa, from 2018.', cloth: 'bible' },
   'jesus-movement-jewish-setting': { name: 'The Jesus Movement in its Jewish Setting', about: 'The Journal of the Jesus Movement in its Jewish Setting, 2014 to 2024: the first followers of Jesus within Judaism.', cloth: 'jewish' },
+  // The Church's own publications and the BYU devotionals: link only, read at the Church's or BYU's own page.
+  ensign: { name: 'Ensign', about: 'The Church\'s magazine for adults, 1971 to 2020, as the Gospel Library prints it: conference reports, doctrine, history and Church news.', cloth: 'lds' },
+  liahona: { name: 'Liahona', about: 'The Church\'s international magazine, which became its one magazine for adults in 2021.', cloth: 'lds' },
+  friend: { name: 'Friend', about: 'The Church\'s magazine for children, from 1971.', cloth: 'lds' },
+  'new-era': { name: 'New Era', about: 'The Church\'s magazine for teenagers, 1971 to 2020.', cloth: 'lds' },
+  'ya-weekly': { name: 'Young Adult Weekly', about: 'Weekly articles and devotionals for young adults from the Church\'s magazines.', cloth: 'lds' },
+  'for-the-strength-of-youth': { name: 'For the Strength of Youth', about: 'The Church\'s magazine and guidelines for youth.', cloth: 'lds' },
+  'church-manuals': { name: 'Church manuals and handbooks', about: 'Come, Follow Me, seminary and institute manuals, Teachings of Presidents of the Church, the General Handbook, hymns and the other manuals in the Gospel Library.', cloth: 'lds' },
+  'church-scriptures': { name: 'Scriptures and study aids', about: 'The standard works, with the Church\'s footnotes, Topical Guide, Bible Dictionary and Guide to the Scriptures, verse by verse.', cloth: 'lds' },
+  'church-history': { name: 'Church history', about: 'Church History Topics, Revelations in Context, Saints, Women in Church History and the other history resources in the Gospel Library.', cloth: 'lds' },
+  'church-children-and-youth': { name: 'Children and youth', about: 'Gospel Library lessons and guides for children and youth.', cloth: 'lds' },
+  'church-broadcasts': { name: 'Church broadcasts', about: 'Transcripts of the Church\'s devotionals and broadcasts.', cloth: 'lds' },
+  'church-historians-press': { name: 'Church Historian\'s Press', about: 'Books from the Church Historian\'s Press published in the Gospel Library.', cloth: 'lds' },
+  'byu-speeches': { name: 'BYU Speeches', about: 'Devotionals, forums and commencement addresses given at Brigham Young University, from 1971.', cloth: 'lds' },
+  'byu-hawaii-devotionals': { name: 'BYU–Hawaii devotionals', about: 'Devotional addresses given at BYU–Hawaii.', cloth: 'lds' },
+  'byu-idaho-devotionals': { name: 'BYU–Idaho devotionals', about: 'Devotional addresses given at BYU–Idaho.', cloth: 'lds' },
   hugoye: { name: 'Hugoye', about: 'Hugoye: Journal of Syriac Studies, the field\'s journal since 1998.', cloth: 'fathers' },
 };
 export const shelfName = (id: string) => SHELVES[id]?.name ?? id[0].toUpperCase() + id.slice(1).replace(/[-_]/g, ' ');
