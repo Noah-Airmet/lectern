@@ -173,6 +173,9 @@ def church_blocks(data: bytes, title: str, scripture: bool) -> list[NewBlock]:
     def walk(el, notes: bool) -> None:
         for child in el:
             tag = child.tag if isinstance(child.tag, str) else ""
+            if tag == "nav" and "index" in (child.get("class") or "").split():
+                walk(child, notes)  # a Topical Guide or Bible Dictionary entry's references are its text
+                continue
             if not tag or tag in {"script", "style", "nav", "button", "svg", "iframe", "form", "img"}:
                 continue
             classes = set((child.get("class") or "").split())
