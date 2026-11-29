@@ -40,6 +40,20 @@ never in git; `harvest/church.py` fetches it, `build/ingest_links.py` reads it.
   notebook's 2027 placeholder files. `/study/manual/handbook-1-stake-presidents-and-bishops` (the one
   path `robots.txt` still asks robots to leave alone, though the authorisation would cover it).
 
+- **2026-11-29 14:35 MST, interim snapshot 2026.11.6 live.** BYU Speeches, all of it (2,551 talks listed,
+  2,243 with a page of text, 2,000 long enough to index; the 243 left are "The text for this speech is
+  unavailable" placeholders), plus the Church's YA Weekly and For the Strength of Youth (1,560 pages).
+  Sealed in 25 minutes on VM 100, run first on a spare port (`127.0.0.1:8097`) and tested, then moved to
+  with `deploy/serve.sh 2026.11.6`; 2026.11.5 is still on disk (`SNAPSHOT_DIR` in `deploy/.env` names the
+  live one; put 2026.11.5 back there and run serve.sh to roll back). The site reads its cards from
+  `/data/lectern/served/2026.11.5`, so that symlink now points at 2026.11.6's public tree (the existing
+  cards are byte-identical, checked with `diff -rq`), and the site's reader links for the new documents
+  work without a site rebuild. Checked on the live API: `live to have no regrets` returns BYU Speeches
+  hits; a sentence from Elder Johnson's YA Weekly talk returns `yaweekly:2022-01-go-forward-with-hope-and-faith/v1/b4`
+  (snippet 228 characters, `link_only`, Read at source = the Church page); a 40-word quote check returns
+  `exact`, shows 40 words, and "bless" for "help" is `near_miss`; `fetch` returns the excerpt, not the
+  text; the snapshot's `public/` tree holds no text of these documents.
+
 ## 1. Terms of Use, churchofjesuschrist.org (read 2026-11-29; record of what the site says)
 
 Page: <https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng>, "Terms of Use (Updated
