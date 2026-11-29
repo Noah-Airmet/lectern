@@ -13,6 +13,7 @@ const fonts = [
   { name: 'Serif', data: font('newsreader', 'newsreader-latin-400-normal.woff'), weight: 400 as const, style: 'normal' as const },
 ];
 
+const MARK_SVG = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56"><path fill="#e3bb4d" d="M21 9L31 13v8L21 16zM43 9L33 13v8L43 16z"/><path fill="#17150f" d="M13 26h38l-5 7H18z"/><path fill="#17150f" fill-rule="evenodd" d="M21 36h22v20H21zM27 41v10h10V41z"/></svg>')}`;
 const INK = '#17150f', INK2 = '#4f4a40', DESK = '#0d0d0c', PAPER = '#fbfaf6', MARK = '#f2d88a', PENCIL = '#9c2b1e';
 
 type Node = { type: string; props: Record<string, unknown> };
@@ -46,7 +47,7 @@ export async function renderCard(card: Card): Promise<Uint8Array<ArrayBuffer>> {
       line,
       card.detail ? h('div', { fontFamily: 'Sans', fontSize: 26, color: INK2, marginTop: 12 }, clip(card.detail, 70)) : null,
       h('div', { alignItems: 'center', gap: 12, fontFamily: 'Sans', fontWeight: 500, fontSize: 28, margin: '20px 0 76px' },
-        h('div', { width: 28, height: 6, background: MARK, borderTop: `3px solid ${INK}`, borderBottom: `3px solid ${INK}` }),
+        ({ type: 'img', props: { src: MARK_SVG, width: 34, height: 34 } } as Node),
         'Lectern'),
     ),
   );
