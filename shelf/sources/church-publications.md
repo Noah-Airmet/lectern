@@ -5,12 +5,42 @@ million words), whose source list is the starting point. Question: can Lectern h
 link-only tier (indexed in full from a private copy; the public sees hits, snippets of up to 300
 characters, quote checks of up to 40 words, and "Read at source")?
 
-**Short answer.** On churchofjesuschrist.org the Terms of Use forbid the harvest, so nothing was
-harvested from it. The tier itself works (piloted below on BYU Speeches), and the BYU devotionals
-are a separate question (section 4). For the Church site, the way forward is a written permission from the Church's
-Intellectual Property Office.
+**Short answer (2026-11-29, afternoon).** Harvesting churchofjesuschrist.org is authorised. Noah,
+2026-11-29 13:23: "i already got that for Pulpit, which will extend to RC. They gave me full
+authorization to download everything on the church site. I'll go grab their email later and put it
+in the RC folder so that future agents can reference it". **The authorisation is Noah's word of
+2026-11-29; the Church's email is to be filed in `~/development/websites/restoration-commons`
+(Noah will add it), and this note should link it when it is there.** Nothing was sent to the Church
+or anyone else. The Terms of Use finding in section 1 stays as the record of what the site says, and
+the harvest is polite anyway. The tier itself works (piloted on BYU Speeches, section 4).
 
-## 1. Terms of Use, churchofjesuschrist.org (read 2026-11-29)
+## Harvest log
+
+Kept current while the harvest runs; the newest entry is last. Where things are: the private copy is
+on VM 100 in `/data/lectern/links/church/` (pages as HTML, `manifest.jsonl`, `fetch.log`, `queue.tsv`),
+never in git; `harvest/church.py` fetches it, `build/ingest_links.py` reads it.
+
+- **How it fetches.** Through the site's own content API, the one the Gospel Library app uses
+  (`/study/api/v3/language-pages/type/content?lang=eng&uri=…`), which returns each page as JSON whose
+  body is the page's HTML with the Church's paragraph ids (`p1`, `p2`, …) and printed page breaks.
+  The English sitemaps (`sitemaps.churchofjesuschrist.org/.../en/`, 7 files, 110,710 URLs) say what
+  exists; each magazine issue's table of contents is walked too, so issues the sitemaps miss (Ensign
+  1980–1996) are found. `User-Agent: Lectern/0.1 (+https://lectern.restorationcommons.org/about)`,
+  two requests a second at most (one clock for both threads), backs off on 429 and 5xx, stops at three
+  403s, resumable, every fetch logged to `fetch.log`.
+- **What it takes.** The sitemaps' study pages for: Ensign, Liahona, Friend, New Era, YA Weekly, For the
+  Strength of Youth, scriptures and study aids, manuals (which holds the notebook's 91 bundles:
+  seminary, institute, Come, Follow Me, Teachings of Presidents, handbooks, hymns and so on), church
+  history, children and youth, broadcasts, Church Historian's Press: 97,347 URLs queued, table-of-contents
+  pages among them.
+- **What it leaves out, and why.** General Conference talks (5,080 URLs): Pulpit already holds 1971 to
+  the present from the same site and searches them better; Lectern would only duplicate them, and
+  Ensign issues carry their own copies of the conference talks, which are harvested as magazine pages.
+  Videos (4,454), test pages, the Church's music audio pages. The 25 non-Church notebook items. The
+  notebook's 2027 placeholder files. `/study/manual/handbook-1-stake-presidents-and-bishops` (the one
+  path `robots.txt` still asks robots to leave alone, though the authorisation would cover it).
+
+## 1. Terms of Use, churchofjesuschrist.org (read 2026-11-29; record of what the site says)
 
 Page: <https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng>, "Terms of Use (Updated
 2021-04-13)". Quotes are verbatim.
