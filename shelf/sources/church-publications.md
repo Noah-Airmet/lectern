@@ -72,6 +72,17 @@ never in git; `harvest/church.py` fetches it, `build/ingest_links.py` reads it.
   permission of BYU-Idaho." A private search index is not printing, so permission is needed first;
   nothing was fetched except the speeches home page, robots.txt, the legal pages and the sitemap index.
 
+- **2026-11-29 20:11 MST, snapshot 2026.11.7 live** (replaces 2026.11.6, which was removed to keep `/data` under
+  the 85% alert). 62,257 documents, 2,167,955 units; link-only 60,651 documents. New since .6: the scriptures
+  and study aids (7,276 documents), the whole Ensign 1971 to 2020 (26,400 pages; the 1980 to 1994 issues,
+  missing from the sitemaps, came through the issue tables of contents), and BYU-Hawaii (420 talks of 499
+  pages; 79 had no text). Checked on a spare port, then live: a verse quote check against
+  `scripture:bofm-1-ne-3` is `exact` at `1 Nephi 3:7`; an Ensign quote (Elder Haight's "Hold Up Your
+  Light", May 1985) is `exact` at `ensign:1985-05-hold-up-your-light/v1/b2`, labelled `p. 73, ¶2` (the
+  printed page, from the page breaks in the Church's markup); the `/d/` reader links for Ensign, scripture
+  and BYU-Hawaii documents return 200 on the site. Search by a 13-word list is refused by the engine
+  (12 terms at most), so quote the phrase.
+
 ## 1. Terms of Use, churchofjesuschrist.org (read 2026-11-29; record of what the site says)
 
 Page: <https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng>, "Terms of Use (Updated
