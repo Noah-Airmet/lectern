@@ -12,7 +12,9 @@ in the RC folder so that future agents can reference it". **The authorisation is
 2026-11-29; the Church's email is to be filed in `~/development/websites/restoration-commons`
 (Noah will add it), and this note should link it when it is there.** Nothing was sent to the Church
 or anyone else. The Terms of Use finding in section 1 stays as the record of what the site says, and
-the harvest is polite anyway. The tier itself works (piloted on BYU Speeches, section 4).
+the harvest was polite anyway. **Done 2026-11-30:** the Church's publications, the BYU devotionals
+(Speeches and Hawaii) and the rest are live as a link-only tier in snapshot 2026.11.8 (see the last
+entry of the harvest log for counts).
 
 ## Harvest log
 
@@ -82,6 +84,32 @@ never in git; `harvest/church.py` fetches it, `build/ingest_links.py` reads it.
   printed page, from the page breaks in the Church's markup); the `/d/` reader links for Ensign, scripture
   and BYU-Hawaii documents return 200 on the site. Search by a 13-word list is refused by the engine
   (12 terms at most), so quote the phrase.
+
+- **2026-11-30 07:59 MST, snapshot 2026.11.8 live (the full harvest).** Replaces 2026.11.7 (removed
+  for disk; 2026.11.5 is kept for rollback). 138,318 documents, 4,297,727 units, about 141 million words
+  in the whole corpus (1,606 open documents among them); 136,712 documents are link only. Church
+  families, documents / units:
+  Ensign 24,709 / 625,873; Liahona 20,361 / 497,711; Friend 19,059 / 299,483; New Era 11,811 / 275,998;
+  Young Adult Weekly 1,871 / 60,629; For the Strength of Youth 1,583 / 27,718; manuals 21,748 / 910,574
+  (1,209 manuals; the list is `church-manuals-harvested.tsv`, about 24.5 million words); scriptures and
+  study aids 10,255 / 266,307; Church History 1,940 / 63,877; children and youth 297 / 9,894;
+  broadcasts 475 / 23,494; Church Historian's Press 370 / 48,741. Church total 114,479 documents,
+  3,110,299 units. BYU Speeches 2,000 documents / 134,962 units (the rest of the 2,551 had no text on
+  the page), BYU-Hawaii 420 / 23,362.
+  Disk: the private copy is 1.5 GB (church) + 50 MB (BYU Speeches) + 11 MB (BYU-Hawaii) on VM 100;
+  `corpus.sqlite` is 9.3 GB; the snapshot is 73 GB by `du`, almost all hard links to page images shared
+  with 2026.11.5; `/data` is at 83% (the alert is at 85%).
+  Skipped on purpose: General Conference 1971 onward (Pulpit holds it, and holds it better), the 25
+  non-Church notebook items, the notebook's 2027 placeholder files, BYU-Idaho (its copyright page asks
+  for written permission for anything but printing). Failed or empty: 110 pages answered 401 (sign-in
+  required; not tried further), 1 page's JSON was malformed (Ensign March 1981, "How can a father truly
+  give top priority to his family and still magnify his callings in the Church?"), 797 listed URLs were
+  not found (index pages, 2027 issues, empty pages), 79 BYU-Hawaii pages had no text.
+  Checked live on the public API and the site: search for "Hold Up Your Light" returns Ensign, Liahona,
+  New Era and BYU Speeches hits; the Ensign quote check is `exact` with a `p. 73, ¶2` label; a verse
+  check is `exact` at `1 Nephi 3:7`; "Read at source" is a `#:~:text=` link into the Church's own page.
+  Reader (`/d/`) links for the new documents return 200 (the site's `served/2026.11.5` alias was repointed
+  at the new public tree, so no rebuild was needed for them).
 
 ## 1. Terms of Use, churchofjesuschrist.org (read 2026-11-29; record of what the site says)
 
@@ -220,7 +248,7 @@ copyrighted the same way.
 The private copy and the working corpus are at `~/development/lectern-church-pilot/private/` on the
 Mini (not a git repo; delete when the pilot is no longer needed).
 
-## 5. Size, time, disk (estimates)
+## 5. Size, time, disk (estimates made before the harvest; measured figures are in the harvest log)
 
 Measured on the pilot: 176,000 words → 1.0 MB of text, 1.1 MB as HTML, a 2.1 MB corpus and a 2.9 MB
 snapshot (lexical index 0.7 MB). That is about 16 bytes of snapshot per word.
@@ -237,13 +265,19 @@ included.
 
 ## 6. What I could not check
 
-- Whether the Church's Intellectual Property Office would say yes, or on what terms.
-- Any churchofjesuschrist.org URL, paragraph id or sitemap count; the patterns in 2 are from the
-  site's known conventions and Pulpit's records.
-- The contents of the 91 bundled files, and whether the notebook's text matches the site.
-- BYU-Hawaii's and BYU-Idaho's terms and page structure; BYU's own terms for speeches.byu.edu (none found).
-- The text-fragment link in a real browser; a snapshot built on the homelab (this one is on the Mini).
-- The 2027 files in the notebook.
+- Whether the Church's Intellectual Property Office would say yes in writing: the authorisation is Noah's
+  word of 2026-11-29, and the Church's email is still to be filed in `~/development/websites/restoration-commons`.
+- The `#:~:text=` "Read at source" link in a real browser against the Church's script-rendered pages: the
+  link is built and the page loads, but whether the browser scrolls to and highlights the passage was
+  not seen. The Church's own `?id=pN#pN` form is not usable, because the engine's API does not expose a
+  block's source id.
+- The 91 bundled notebook files: manuals were harvested as the manuals themselves (1,209), and the notebook's
+  contents were not available to compare, so the mapping to the notebook's families is a best guess from slugs.
+- The 110 sign-in-only pages (401), which were not attempted by any other route.
+- The text of the harvested pages against the printed originals beyond samples from each family.
+- The Cloudflare Pages site has not been rebuilt: its shelf names (`site/src/lib/cite.ts` has them) and library
+  counts for the new families show only after a rebuild; search, quote check and reader links already work.
+- BYU's own terms for speeches.byu.edu (none found); BYU-Idaho's page structure (not fetched).
 
 ## Draft: note to the Church's Intellectual Property Office (for Noah; not sent)
 

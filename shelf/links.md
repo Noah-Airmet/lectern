@@ -23,7 +23,7 @@ What we've been told, 2026-11-15:
   harvesting starts now and is deleted if the answer is no.
 - **Scripture Central:** its people are happy to have its work searchable here.
 - **Joseph Smith Papers and Church Historian's Press:** not until permission is confirmed.
-- **The Church's publications on churchofjesuschrist.org:** not until permission is confirmed (Terms of Use, read 2026-11-29; [notes](sources/church-publications.md)). The BYU devotionals on speeches.byu.edu were piloted as link only on 2026-11-29 (1999, 37 talks); no terms against it were found, but about half the talks carry "© Intellectual Reserve, Inc.".
+- **The Church's publications on churchofjesuschrist.org:** harvested 2026-11-30 as a link-only tier (114,479 documents) under Noah's word of 2026-11-29 that the Church authorised downloading everything on its site ([notes](sources/church-publications.md)). BYU Speeches (2,000 talks) and BYU-Hawaii (420) are in the same tier; BYU-Idaho is not (its copyright page asks for written permission).
 - **Utah State DigitalCommons:** no contact yet; left for later.
 
 ## First: free to read, nothing stops us
@@ -54,7 +54,7 @@ Each is worth having; each has a sign that the owner should hear from us before 
 | Utah State DigitalCommons | Journal of Mormon History 1974–2014: robots.txt blocks the OAI endpoint and PDFs sit behind a bot challenge. | 80 issues |
 | Scripture Central KnoWhys | robots.txt comments "Block all other crawlers" without a rule. | ~2,450 KnoWhys, 734 Evidence pages |
 | Joseph Smith Papers, Church Historian's Press | The Church's terms forbid robots. A long shot, but the most valuable primary source there is. | Page-level transcripts |
-| The Church's own publications (Ensign, Liahona, Friend, New Era, manuals, scriptures and study aids; the "Gospel Library+" notebook, 512 sources) | The Church's Terms of Use forbid robots, spiders and "any use by organizations" without prior written consent (robots.txt is permissive, but that does not override the Terms). Nothing harvested. | 440 of the notebook's 512 files are on churchofjesuschrist.org (349 map cleanly to a URL; 91 are bundles of manuals). Written permission from the Church's Intellectual Property Office would open it; a draft is in [`sources/church-publications.md`](sources/church-publications.md). |
+| The Church's own publications (Ensign, Liahona, Friend, New Era, manuals, scriptures and study aids; the "Gospel Library+" notebook, 512 sources) | Harvested 2026-11-30 under Noah's word that the Church authorised the download (the Terms of Use, which forbid robots without consent, are recorded in the notes). Live as link only. | 440 of the notebook's 512 files are on churchofjesuschrist.org (349 map cleanly to a URL; 91 are bundles of manuals). The Church's email is to be filed in the RC folder; a draft note and the harvest log are in [`sources/church-publications.md`](sources/church-publications.md). |
 | Wilford Woodruff Papers | Blocks AI crawlers; offers an API on sign-up. | Journals and letters, page-level |
 | BYU Lee Library (Times and Seasons, Evening and Morning Star, Messenger and Advocate) | Public domain, no ask needed, but robots.txt blocks OAI and asks for one request a second, and its OCR is unusable. | Open tier, after re-OCR, at a slow pace |
 
