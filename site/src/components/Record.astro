@@ -58,6 +58,7 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
             <div class="codeline bib"><pre tabindex="0">{bibtex(doc)}</pre><button class="ib" data-copy={bibtex(doc)} aria-label="Copy BibTeX"><Icon name="copy" /></button></div>
           </div>
         </details>
+        <button class="btn" type="button" data-save data-href={citePath(latest ? doc.doc_id : ref)} data-title={doc.title} data-sub={[authors.slice(0, 2).join(', '), formatDate(summary.published ?? doc.published)].filter(Boolean).join(' · ')} aria-pressed="false" aria-label="Save"><Icon name="bookmark" small /><span>Save</span></button>
         {!latest && <a class="btn" href={citePath(doc.doc_id)}>Latest, {doc.version}</a>}
         {latest && count > 0 && (
           <form class="inside" action="/search" role="search">

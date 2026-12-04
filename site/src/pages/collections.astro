@@ -1,0 +1,15 @@
+---
+// Saved: Favorites and named collections, kept in this browser only. The page is a shell;
+// public/collect.js draws it from localStorage.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Saved" description="Your saved books, articles and pages, on this device.">
+  <div class="wrap" data-collections>
+    <header class="head"><h1 class="title">Saved</h1></header>
+    <noscript><p class="muted">Saved links are kept by your browser, which needs JavaScript for it.</p></noscript>
+  </div>
+</Base>
+<script is:inline type="module">
+  import { page } from '/collect.js';
+  page(document.querySelector('[data-collections]'));
+</script>

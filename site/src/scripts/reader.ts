@@ -78,6 +78,7 @@ function start(root: HTMLElement, o: Opened) {
           ? `<form class="goto" data-goto><span data-printed></span><label>Scan p.<input class="field" name="page" inputmode="numeric" autocomplete="off" value="${n}" aria-label="Scan page number" /></label><span>/ ${count}</span></form>`
           : `<span class="here" data-here>${esc(paged ? placeLabel(target) : anchorLabel(target))}${!paged && count ? ` / ${count}` : ''}</span>`}
         ${outline.length ? `<details class="contents"><summary class="btn btn-quiet" aria-label="Contents">${icon('contents')}<span>Contents</span></summary><ol class="outline">${outlineHtml(outline)}</ol></details>` : ''}
+        <button class="btn btn-quiet rsave" type="button" data-save data-sub="${esc(doc.title)}" aria-pressed="false" aria-label="Save this ${paged ? 'page' : 'paragraph'}">${icon('bookmark')}<span>Save</span></button>
         ${host === location.host ? `<a class="btn btn-quiet rsource" href="${esc(DATA_BASE)}/files/${esc(ref.replace(':', '/'))}/source.pdf" download data-source aria-label="Download the PDF"><span>PDF</span>${icon('external', true)}</a>` : `<a class="btn btn-quiet rsource" href="${esc(sourceLink(doc.source_url, target, paged))}" rel="noopener" data-source aria-label="Source: ${esc(host)}"><span>${esc(host)}</span>${icon('external', true)}</a>`}
       </div>
       <p class="wrap qstatus" data-qstatus hidden></p>
@@ -86,6 +87,7 @@ function start(root: HTMLElement, o: Opened) {
     <div class="selpop" data-selpop hidden role="toolbar" aria-label="Selection">
       <button data-act="quote">Copy quote</button><button data-act="link">Copy link</button><button data-act="check">Check</button>
     </div>`;
+  try { if (localStorage.getItem('lectern.saved')) import(/* @vite-ignore */ String('/collect.js')).then((m) => m.mark(root.querySelector('[data-save]'))); } catch {}
   const body = root.querySelector<HTMLElement>('[data-body]')!;
   const status = root.querySelector<HTMLElement>('[data-qstatus]')!;
   const say = (state: 'verified' | 'rejected', words: string, extra = '') => {

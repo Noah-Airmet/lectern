@@ -85,12 +85,16 @@ const abs = (p: string) => new URL(p, Astro.site).href;
         <div class="wrap foot-in">
           <a href="/about">About</a>
           <a href="/about#public-domain">Public domain</a>
+          <a href="/collections">Saved</a>
           <a href="https://github.com/Noah-Airmet/lectern">GitHub</a>
           <a class="by" href="https://restorationcommons.org">Restoration Commons</a>
         </div>
       </footer>
     )}
     <script>
+      const collect = '/collect.js';
+      // Someone who has saved something sees it marked on the record.
+      try { if (localStorage.getItem('lectern.saved') && document.querySelector('[data-save]')) import(/* @vite-ignore */ collect).then((m) => document.querySelectorAll('[data-save]').forEach(m.mark)); } catch {}
       // Copy: the control says so with the drawn check, or the word, on the press itself.
       document.addEventListener('click', (event) => {
         const target = event.target as HTMLElement;
@@ -103,6 +107,9 @@ const abs = (p: string) => new URL(p, Astro.site).href;
           else button.textContent = 'Copied';
           setTimeout(() => (use ? use.setAttribute('href', was) : (button.textContent = was)), 1200);
         }
+        // Save: the collections script (public/collect.js) loads on the first press, never before.
+        const save = target.closest<HTMLElement>('[data-save]');
+        if (save) import(/* @vite-ignore */ collect).then((m) => m.pick(save));
         // A menu closes on a press outside it.
         document.querySelectorAll<HTMLDetailsElement>('details.menu[open], details.contents[open], details.pop[open]').forEach((d) => {
           if (!d.contains(target)) d.removeAttribute('open');

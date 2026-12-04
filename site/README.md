@@ -112,6 +112,7 @@ serves `/library` as written, with no redirect to a trailing slash.
 | `/r/<trace id>[?step=N]` | a research run played back from its trace |
 | `/q/<id>` | one quote check with its page (built for the landing examples and every quoted citation in a trace) |
 | `/citationbench`, `/citationbench/runs/<run id>` | the leaderboard and a run's questions |
+| `/collections` | Saved: Favorites and named collections of links, kept in the browser (localStorage) only. [`public/collect.js`](public/collect.js) draws it and the Save picker on records and the reader; pages load it only on a press of Save (prototype, not deployed) |
 | `/connect`, `/about` | how to connect an agent, how it works |
 | `/og/…png` | preview cards for the site, a quote check and a replay |
 

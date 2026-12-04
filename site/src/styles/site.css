@@ -520,16 +520,19 @@ ins.diff { text-decoration: none; color: var(--ins-ink); font-weight: 500; backg
 .contents .outline ol { padding-left: var(--s-4); }
 .contents .outline a { min-height: var(--plate); padding: var(--s-2) var(--s-3); border-radius: 6px; font-size: var(--t-14); }
 .contents .outline a:hover { background: var(--fill-2); }
+.rsave { flex: none; }
+[data-save][aria-pressed='true'] .i { fill: currentColor; }
 .rsource { flex: none; margin-right: calc(-1 * var(--s-3)); }
 .qstatus { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); padding-bottom: var(--s-3); }
 .qstatus q { quotes: '“' '”'; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
 .qstatus .closest { font-size: var(--t-16); }
 @media (max-width: 699px) {
   .rbar-in { gap: 0; }
-  .rsource span, .contents summary span { display: none; }
-  .rsource, .contents summary { width: 44px; padding: 0; }
+  .rsource span, .contents summary span, .rsave span { display: none; }
+  .rsource, .contents summary, .rsave { width: 44px; padding: 0; }
   .rsource { margin-right: -12px; }
 }
+@media (max-width: 459px) { .actions [data-save] span { display: none; } .actions [data-save] { width: var(--control); padding: 0; } }
 
 .desk { padding: var(--s-4) var(--gutter) var(--s-9); display: grid; gap: var(--s-5); justify-items: center; }
 .desk .sheet { width: min(100%, 880px); aspect-ratio: var(--shape, 612 / 792); scroll-margin-top: calc(var(--bar) + var(--s-4)); }
