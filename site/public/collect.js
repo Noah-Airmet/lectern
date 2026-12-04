@@ -106,6 +106,7 @@ export function pick(button) {
 
 // ---- /collections: every collection, its links, and the ways to change them
 export function page(root) {
+  let said = '';
   const draw = () => {
     const s = load();
     const count = s.lists.reduce((n, l) => n + l.items.length, 0);
@@ -121,11 +122,14 @@ export function page(root) {
             <li><a href="${esc(i.href)}"><span class="name">${esc(i.title)}</span><span class="sub">${esc(i.sub)}</span><code class="cite">${esc(i.cite)}</code></a><button class="ib" data-do="remove" data-href="${esc(i.href)}" aria-label="Remove ${esc(i.title)}">${icon('close', false)}</button></li>`).join('')}</ul>`
             : `<p class="muted cl-empty">${l.id === FAV && !count ? 'Nothing saved yet. Save a book, an article or a page from its record or the reader.' : 'Empty'}</p>`}
         </section>`).join('')}
-      <form class="cl-new cl-new-page"><input class="field" name="label" placeholder="New collection" aria-label="New collection" autocomplete="off" maxlength="80" /><button class="btn">Add</button></form>`;
+      <form class="cl-new cl-new-page"><input class="field" name="label" placeholder="New collection" aria-label="New collection" autocomplete="off" maxlength="80" /><button class="btn">Add</button></form>
+      <p class="cl-io"><button class="btn btn-quiet" data-do="export">Export</button><button class="btn btn-quiet" data-do="import">Import</button><input type="file" accept=".json,application/json" hidden data-file /><span class="muted" data-io aria-live="polite">${esc(said)}</span></p>`;
   };
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]');
     if (!b) return;
+    if (b.dataset.do === 'export') return exportFile();
+    if (b.dataset.do === 'import') return root.querySelector('[data-file]').click();
     const sec = b.closest('[data-id]');
     const s = load();
     const l = s.lists.find((x) => x.id === sec.dataset.id);
@@ -155,9 +159,58 @@ export function page(root) {
     } else if (name) s.lists.push({ id: uid(), name, items: [] });
     store(s); draw();
   });
+  root.addEventListener('change', async (e) => {
+    const f = e.target.closest('[data-file]')?.files?.[0];
+    if (!f) return;
+    said = await importFile(f);
+    draw();
+  });
   // Another tab saved something: show it.
   addEventListener('storage', (e) => { if (e.key === KEY) draw(); });
   draw();
+}
+
+// ---- export and import: a JSON file of links and labels, so a reader can move or keep them
+function exportFile() {
+  const s = load();
+  const blob = new Blob([JSON.stringify({ lectern_saved: 1, exported: new Date().toISOString(), lists: s.lists }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `lectern-saved-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// Only what a saved link can be: a path on this site under /d/, and short plain strings.
+// Everything is escaped when drawn; the file's own markup and fields are never used as given.
+const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
+const pathOk = (h) => typeof h === 'string' && h.length < 600 && /^\/d\/[A-Za-z0-9._~%-]+\/[A-Za-z0-9._~%\/-]+$/.test(h) && !h.includes('//') && !h.includes('/../');
+
+async function importFile(file) {
+  if (file.size > 2_000_000) return 'That file is too large to be a Saved export.';
+  let data;
+  try { data = JSON.parse(await file.text()); } catch { return 'That file is not JSON.'; }
+  if (!data || typeof data !== 'object' || !Array.isArray(data.lists)) return 'That file is not a Saved export.';
+  const s = load();
+  let links = 0, lists = 0, skipped = 0;
+  for (const raw of data.lists.slice(0, 500)) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.items)) { skipped++; continue; }
+    const name = raw.id === FAV ? 'Favorites' : text(raw.name, 80);
+    if (!name) { skipped++; continue; }
+    let l = raw.id === FAV ? s.lists.find((x) => x.id === FAV) : s.lists.find((x) => x.id !== FAV && x.name.toLowerCase() === name.toLowerCase());
+    if (!l) { l = { id: uid(), name, items: [] }; s.lists.push(l); lists++; }
+    for (const it of raw.items.slice(0, 5000)) {
+      if (!it || !pathOk(it.href)) { skipped++; continue; }
+      if (l.items.some((i) => i.href === it.href)) continue;
+      l.items.push({ href: it.href, title: text(it.title, 300) || citeOf(it.href), sub: text(it.sub, 300), cite: citeOf(it.href), at: Number.isFinite(it.at) ? it.at : Date.now() });
+      links++;
+    }
+  }
+  store(s);
+  const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+  return `Imported ${n(links, 'link')}${lists ? `, ${n(lists, 'new collection')}` : ''}${skipped ? `; ${skipped} skipped` : ''}.`;
 }
 
 function css() {
@@ -201,6 +254,8 @@ function css() {
 .cl-empty { padding-block: var(--s-2); }
 .cl-new-page { margin-top: var(--s-7); max-width: 28rem; }
 .cl-new-page .field, .cl-new-page .btn { height: var(--control); }
+.cl-io { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); margin: var(--s-5) 0 0 calc(-1 * var(--s-3)); }
+.cl-io [data-io] { padding-left: var(--s-2); }
 @media (max-width: 699px) { .cl-items a { padding-inline: 8px; } .cl-items { margin-inline: -8px; } .cl-items .ib { margin-right: 0; } .cl-head { flex-wrap: wrap; gap: 0 var(--s-3); } .cl-tools { flex-basis: 100%; margin-left: calc(-1 * var(--s-3)); } }`;
   document.head.append(style);
 }
