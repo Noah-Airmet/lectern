@@ -4,6 +4,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/site.css';
+import '../styles/works-best.css';
 import Icon from '../components/Icon.astro';
 
 interface Props { title?: string; description?: string; og?: string; canonical?: string; bare?: boolean; wide?: boolean; find?: boolean; home?: boolean }
@@ -12,7 +13,8 @@ const fullTitle = title ? `${title} · Lectern` : 'Lectern: out of the best book
 // A page is built as <address>.html; its address has no extension.
 const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
 const nav = [
-  ['/library', 'Library'], ['/search', 'Search'], ['/check', 'Check'], ['/connect', 'Connect'],
+  // Lectern is made for AI models; the site is the viewer (2026-12-05): the connect page is "Use with your AI".
+  ['/library', 'Library'], ['/search', 'Search'], ['/check', 'Check'], ['/connect', 'Use with your AI'],
 ];
 const current = (href: string) => (here === href || here.startsWith(href + '/') ? 'page' : undefined);
 const thanks = 'Thanks. New finds and Telos issues will reach you by email, a few times a month.';

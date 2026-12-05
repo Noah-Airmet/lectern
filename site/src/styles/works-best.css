@@ -1,0 +1,47 @@
+/* "Lectern works best with your AI" (chosen 2026-12-05; restoration-commons
+   docs/works-best-with-your-AI.md): the two panels on a record with no full text here
+   (components/Record.astro), the compact row on the home page, the line on a link-only reader
+   page. Only site.css's tokens; panels are the site's own fills and radii, nothing floats. */
+
+.wb-k { font: 500 var(--t-12)/1.4 var(--sans); color: var(--ink-3); margin-bottom: var(--s-2); }
+.wb-h { font: var(--head-w) var(--t-20)/1.25 var(--sans); letter-spacing: -0.015em; color: var(--ink); margin-bottom: var(--s-2); }
+.wb-small { font-size: var(--t-14); color: var(--ink-2); margin-top: var(--s-4); }
+
+/* ---- Two equal panels, full width, before the contents ------------------- */
+.wb-doors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); margin: var(--s-7) 0 var(--s-8); }
+.wb-door { padding: var(--s-5); border-radius: var(--r-panel); background: var(--fill); min-width: 0; }
+.wb-door + .wb-door { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+.wb-door > p:not(.wb-k, .wb-small) { font-size: var(--t-16); line-height: 1.55; color: var(--ink-2); margin-bottom: var(--s-4); }
+.wb-door .codeline { max-width: 32rem; }
+.wb-ask { padding: var(--s-4) 0 0; margin-top: var(--s-4); border-top: 1px solid var(--ring); }
+.wb-q { font: 400 var(--t-17)/1.5 var(--read); color: var(--ink); margin-bottom: var(--s-3); }
+.wb-steps { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 var(--s-4); font-size: var(--t-14); line-height: 1.5; margin-top: var(--s-4); }
+.wb-steps dt, .wb-steps dd { padding: var(--s-2) 0; border-top: 1px solid var(--ring); }
+.wb-steps dt { font-weight: 600; color: var(--ink); }
+.wb-steps dd { color: var(--ink-2); overflow-wrap: anywhere; }
+@media (max-width: 599px) {
+  .wb-door .codeline code { font-size: var(--t-12); }
+  .wb-steps { grid-template-columns: minmax(0, 1fr); }
+  .wb-steps dd { border-top: 0; padding-top: 0; }
+}
+@media (max-width: 799px) { .wb-doors { grid-template-columns: minmax(0, 1fr); } .wb-door .btn-primary { white-space: normal; height: auto; min-height: var(--control); padding-block: var(--s-2); } }
+
+/* A link-only record with no outline: the side column (versions, copyright) runs at reading width. */
+.cols.cols-side { grid-template-columns: minmax(0, 46rem); }
+
+/* ---- Home: the compact row above the search ------------------------------ */
+.hero-ai { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s-3) var(--s-6); align-items: center; max-width: 760px; margin: 0 auto var(--s-5); padding: var(--s-3) var(--s-4); border-radius: var(--r-panel); background: var(--fill); text-align: left; font-size: var(--t-14); line-height: 1.5; color: var(--ink-2); }
+.hero-ai b { color: var(--ink); font-weight: 600; }
+.hero-ai-go { display: grid; gap: var(--s-1); min-width: 0; }
+.hero-ai-go a { font-size: var(--t-14); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 699px) { .hero-ai { grid-template-columns: minmax(0, 1fr); } .hero-ai .codeline code { font-size: var(--t-12); } }
+
+/* ---- A link-only reader page --------------------------------------------- */
+.ai-line { margin-top: var(--s-5); padding: var(--s-4); border-radius: var(--r-panel); background: var(--fill); font-size: var(--t-14); line-height: 1.5; color: var(--ink-2); }
+.ai-line b { color: var(--ink); font-weight: 600; }
+.ai-line .codeline { margin-top: var(--s-2); max-width: 32rem; }
+
+/* ---- About and Connect --------------------------------------------------- */
+.ab-stance { margin: 0 0 var(--s-6); padding: var(--s-4) var(--s-5); border-radius: var(--r-panel); background: var(--fill); box-shadow: inset 2px 0 0 var(--accent); }
+.ab-stance .ab-lead { font: 500 var(--t-20)/1.3 var(--sans); color: var(--ink); margin-bottom: var(--s-2); }
+.connect-lede { font-size: var(--t-17); line-height: 1.55; color: var(--ink-2); max-width: 44rem; margin: var(--s-2) 0 var(--s-3); }
