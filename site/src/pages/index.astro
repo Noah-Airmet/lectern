@@ -8,6 +8,9 @@ import { getDoc, libraryCounts, shelfEntry } from '../lib/data';
 import { citePath, clothOf, titleParts } from '../lib/cite';
 import { BOUND, WALL, wallFile } from '../lib/wall';
 import fs from 'node:fs';
+import { mcpUrl } from '../lib/env';
+import Icon from '../components/Icon.astro';
+const mcp = mcpUrl(Astro.site!.origin);
 
 const n = libraryCounts();
 const scanned = WALL.map((id) => getDoc(id)).filter((d) => d && fs.existsSync(`public${wallFile(d.doc_id)}`))
@@ -25,8 +28,18 @@ const bound = BOUND.map(([id, short]) => [getDoc(id), short] as const).filter(([
   <div class="home-in">
     <section class="hero" id="hero">
       <h1>The Lectern</h1>
+      <p class="hero-sub wb-c">A library built for AI models doing research. This site is the viewer.</p>
       <Search client:load documents={n.documents} home />
-      <p class="hero-connect">Use Lectern in Claude or ChatGPT. <a href="/connect">Add the connector</a></p>
+      <p class="hero-connect wb-off">Use Lectern in Claude or ChatGPT. <a href="/connect">Add the connector</a></p>
+      <p class="hero-connect hero-ai-a wb-a"><b>Lectern works best with your AI.</b> Connect it and your assistant searches and checks all {n.documents.toLocaleString('en')} books and articles for you. <a href="/connect">Connect your AI</a></p>
+      <div class="hero-ai-b wb-b">
+        <p><b>Lectern works best with your AI.</b> This site is a viewer; the product is the MCP server and API, built for models doing research at scale.</p>
+        <div class="hero-ai-row">
+          <div class="codeline"><code tabindex="0">{mcp}</code><button class="ib" data-copy={mcp} aria-label="Copy the MCP address"><Icon name="copy" /></button></div>
+          <a class="btn" href="/connect">Add to Claude or ChatGPT</a>
+        </div>
+      </div>
+      <p class="hero-connect hero-ai-c wb-c">Connect Lectern to Claude, ChatGPT or Claude Code: read-only, no key. <a href="/connect">How to connect</a></p>
     </section>
     <div class="wall" id="wall" data-wall={JSON.stringify([...scanned, ...bound])}><div class="wbacks" aria-hidden="true"></div><div class="wtrack"></div></div>
   </div>

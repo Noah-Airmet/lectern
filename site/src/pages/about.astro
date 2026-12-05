@@ -20,6 +20,10 @@ const sel = { candidates: 461, clean: 293, reprints: 109, newMatter: 56, unsure:
     </header>
     <div class="prose">
       <p>Lectern is a library of {num(books)} public-domain books for the study of Latter-day Saint and Christian scripture, history and theology: the Journal of Discourses and the first doctrinal works of the Restoration, the Church Fathers in the Schaff edition, the first Loeb Classical Library volumes, the Septuagint and the Greek New Testament, Josephus and the lexicons for reading all of them. Every page can be searched, read, linked and quoted, and a quotation can be checked against the page it cites.{articles > 0 && <> Beside the books stand {num(articles)} articles from the journals and archives of Latter-day Saint and biblical scholarship, searched and checked the same way.</>}</p>
+      <div class="ab-stance">
+        <p class="ab-lead">Lectern works best with your AI.</p>
+        <p>This website is a viewer: a way to open a page, see a record and follow a link. The product is Lectern's MCP server and HTTP API, built for AI models doing research at scale. Connected to it, an assistant like Claude or ChatGPT searches every book and article at once, reads the public-domain pages, checks each quotation against the words on the page, and gives you citations that open the page. Articles still in copyright are read at the publisher's site, where an assistant that can browse reads them. <a class="link" href="/connect">Connect your AI</a></p>
+      </div>
       <p>It is part of <a class="link" href="https://restorationcommons.org">Restoration Commons</a>, beside <a class="link" href="https://pulpit.restorationcommons.org">Pulpit</a>, which does the same for every General Conference sermon. A lectern is the stand a book is read from; a pulpit is where the sermon is given.</p>
 
       <h2>Where the books come from</h2>
@@ -42,8 +46,8 @@ const sel = { candidates: 461, clean: 293, reprints: 109, newMatter: 56, unsure:
       <p>A citation is <span class="state" data-state="verified">verified</span> when its words are on the cited page, <span class="state" data-state="cited">page only</span> when the page is real and there was nothing to check, and <span class="state" data-state="rejected">rejected</span> otherwise, with the reason. The check says whether a page contains the words. Whether the page supports what is claimed about it is still a reader's call.</p>
       <p>The text is the scan's own OCR, so a misread letter on a page can make a true quotation fail. The page image is always beside the text, so the page itself can settle it.</p>
 
-      <h2>For an AI assistant</h2>
-      <p>Lectern is also an MCP server with no key and no sign-in (<a class="link" href="/connect">Connect</a>). An assistant connected to it searches the {allShelves().length} shelves, reads pages, and checks its own quotations before it gives them to you, and every citation it gives is a link that opens the page. The hope is a small proof that these tools can make old books easier to read closely rather than easier to skip.</p>
+      <h2 id="ai">For an AI assistant</h2>
+      <p>Lectern is made for AI models first; this site is the window onto it. It is an MCP server with no key and no sign-in (<a class="link" href="/connect">Connect</a>). An assistant connected to it searches the {allShelves().length} shelves, reads pages, and checks its own quotations before it gives them to you, and every citation it gives is a link that opens the page. The hope is a small proof that these tools can make old books easier to read closely rather than easier to skip.</p>
 
       <h2>Not here yet</h2>
       <p>Books from 1931 to 1963 whose copyright was never renewed are also in the public domain, and many Latter-day Saint books of those years seem to be among them. Each needs a check of the renewal records first. Primary sources are next: the nineteenth-century Church periodicals (the Millennial Star, the Juvenile Instructor, the Improvement Era) and the early volumes of the journals of biblical scholarship.</p>

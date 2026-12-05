@@ -1,0 +1,57 @@
+/* PROTOTYPE (proto/works-best-ai). "Lectern works best with your AI": three treatments of the
+   stance, one at a time, picked by <html data-ai> (Base.astro reads ?ai=a|b|c|off). Only
+   site.css's tokens; panels are the site's own fills and radii, nothing floats or sticks. */
+
+html[data-ai='b'] .wb-a, html[data-ai='c'] .wb-a, html[data-ai='off'] .wb-a,
+html:not([data-ai='b']) .wb-b,
+html:not([data-ai='c']) .wb-c,
+html:not([data-ai='off']) .wb-off,
+html[data-ai='c'] .wb-notc { display: none !important; }
+
+.wb-k { font: 500 var(--t-12)/1.4 var(--sans); color: var(--ink-3); margin-bottom: var(--s-2); }
+.wb-h { font: var(--head-w) var(--t-20)/1.25 var(--sans); letter-spacing: -0.015em; color: var(--ink); margin-bottom: var(--s-2); }
+.wb-small { font-size: var(--t-14); color: var(--ink-2); margin-top: var(--s-3); }
+.wb-go { display: inline-flex; align-items: center; gap: var(--s-1); font: 500 var(--t-14)/1.4 var(--sans); color: var(--accent); }
+.wb-go:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- A: one line under the record's ways in ------------------------------ */
+.wb-line { width: 100%; max-width: 46rem; margin-top: var(--s-4); padding: var(--s-4) var(--s-5) var(--s-4) var(--s-4); border-radius: var(--r-panel); background: var(--fill); box-shadow: inset 2px 0 0 var(--accent); }
+.wb-line p { font-size: var(--t-16); line-height: 1.55; color: var(--ink-2); margin-bottom: var(--s-2); }
+.wb-line b { color: var(--ink); font-weight: 600; }
+
+/* ---- B: two doors, full width, before the contents ----------------------- */
+.wb-doors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--s-3); margin: var(--s-7) 0 var(--s-8); }
+.wb-door { padding: var(--s-5); border-radius: var(--r-panel); background: var(--fill); }
+.wb-door + .wb-door { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+.wb-door > p:not(.wb-k, .wb-small) { font-size: var(--t-16); line-height: 1.55; color: var(--ink-2); margin-bottom: var(--s-4); }
+.wb-door .codeline { max-width: 32rem; }
+@media (max-width: 599px) { .wb-door .codeline code { font-size: var(--t-12); } }
+@media (max-width: 799px) { .wb-doors { grid-template-columns: minmax(0, 1fr); } .wb-door .btn-primary { white-space: normal; height: auto; min-height: var(--control); padding-block: var(--s-2); } }
+
+/* ---- C: where the text would be, a statement and a question -------------- */
+.wb-colmain { min-width: 0; }
+.wb-say { margin-bottom: var(--s-7); padding-bottom: var(--s-6); border-bottom: 1px solid var(--ring); }
+.wb-say .wb-h { font-size: var(--t-28); letter-spacing: -0.02em; margin-bottom: var(--s-3); }
+.wb-lead { font-size: var(--t-17); line-height: 1.55; color: var(--ink-2); max-width: 40rem; margin-bottom: var(--s-5); }
+.wb-ask { padding: var(--s-4) var(--s-5); border-radius: var(--r-panel); background: var(--fill); margin-bottom: var(--s-5); }
+.wb-q { font: 400 var(--t-17)/1.5 var(--read); color: var(--ink); margin-bottom: var(--s-3); }
+.wb-steps { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 var(--s-4); font-size: var(--t-14); line-height: 1.5; }
+.wb-steps dt, .wb-steps dd { padding: var(--s-2) 0; border-top: 1px solid var(--ring); }
+.wb-steps dt { font-weight: 600; color: var(--ink); }
+.wb-steps dd { color: var(--ink-2); overflow-wrap: anywhere; }
+@media (max-width: 599px) { .wb-steps { grid-template-columns: minmax(0, 1fr); } .wb-steps dd { border-top: 0; padding-top: 0; } }
+
+/* ---- Home ---------------------------------------------------------------- */
+.hero-ai-a b, .hero-ai-b b { color: var(--ink); font-weight: 600; }
+.hero-sub { margin: calc(-1 * var(--s-4)) auto var(--s-5); font-size: var(--t-17); line-height: 1.45; color: var(--ink-2); max-width: 34rem; }
+.hero-ai-b { max-width: 680px; margin: var(--s-4) auto 0; font-size: var(--t-14); line-height: 1.5; color: var(--ink-2); }
+.hero-ai-b > p { margin-bottom: var(--s-3); }
+.hero-ai-row { display: flex; gap: var(--s-2); justify-content: center; align-items: center; flex-wrap: wrap; }
+.hero-ai-row .codeline { flex: 0 1 29rem; min-width: 0; text-align: left; }
+@media (max-width: 599px) { .hero-ai-row .codeline { flex-basis: 100%; } .hero-ai-row .codeline code { font-size: var(--t-12); } }
+
+/* ---- About and Connect --------------------------------------------------- */
+.ab-stance { margin: 0 0 var(--s-6); padding: var(--s-4) var(--s-5); border-radius: var(--r-panel); background: var(--fill); box-shadow: inset 2px 0 0 var(--accent); }
+.ab-stance .ab-lead { font: 500 var(--t-20)/1.3 var(--sans); color: var(--ink); margin-bottom: var(--s-2); }
+.ab-stance p + p { margin-top: 0; }
+.connect-lede { font-size: var(--t-17); line-height: 1.55; color: var(--ink-2); max-width: 44rem; margin: var(--s-2) 0 var(--s-3); }

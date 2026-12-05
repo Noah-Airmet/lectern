@@ -5,7 +5,8 @@
 // bare binding in its shelf's cloth.
 import type { DocumentCard } from '../lib/types';
 import { KINDS, anchorLabel, bibtex, citePath, clothOf, formatDate, hostOf, licenceName, outlineHtml, shelfName, sourceLink, titleParts } from '../lib/cite';
-import { hasUnit, shelfEntry } from '../lib/data';
+import { hasUnit, libraryCounts, shelfEntry } from '../lib/data';
+import { mcpUrl } from '../lib/env';
 import { DATA_BASE } from '../lib/env';
 import Icon from './Icon.astro';
 
@@ -30,6 +31,11 @@ const site = Astro.site!.origin;
 const citeExample = first ? `${ref}/${first}` : ref;
 const shelf = doc.collection;
 const { main, sub } = titleParts(doc.title);
+// PROTOTYPE (proto/works-best-ai): what a link-only record says about the reader's own AI.
+const mcp = mcpUrl(site);
+const total = libraryCounts().documents.toLocaleString('en');
+const readSrc = sourceLink(doc.source_url, undefined, paged);
+const askPrompt = `Using Lectern, what does “${main}”${doc.authors[0] ? ` by ${doc.authors[0].replace(/\s*\(.*\)$/, '')}` : ''} (${[doc.org, formatDate(summary.published ?? doc.published)].filter(Boolean).join(', ')}) say? Quote it exactly, check each quotation with Lectern, and link every quotation to its paragraph.`;
 const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'page' : 'pages') : count === 1 ? 'paragraph' : 'paragraphs'}` : '';
 ---
 <article class="wrap record">
@@ -68,10 +74,52 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
           </form>
         )}
       </div>
+      {!open && (
+        <aside class="wb-line wb-a" aria-label="Lectern works best with your AI">
+          <p><b>Lectern works best with your AI.</b> The text of this {doc.kind === 'book' ? 'book' : 'article'} is at {host}, so Lectern links to it. Connect Lectern to Claude, ChatGPT or another assistant, and it can search this with {total} other books and articles, check a quotation against the exact words, and send you to the paragraph at {host}.</p>
+          <a class="wb-go" href="/connect">Connect your AI<Icon name="forward" small /></a>
+        </aside>
+      )}
     </header>
   </div>
 
+  {!open && (
+    <section class="wb-doors wb-b" aria-label="Read this">
+      <div class="wb-door">
+        <p class="wb-k">Read it</p>
+        <h2 class="wb-h">At {host}</h2>
+        <p>The publisher keeps the text; Lectern holds the record, an index of its {units || 'text'}, and the link.</p>
+        <a class="btn btn-primary" href={readSrc} rel="noopener"><Icon name="external" small />Read at {host}</a>
+      </div>
+      <div class="wb-door">
+        <p class="wb-k">Or ask your AI</p>
+        <h2 class="wb-h">Lectern works best with your AI.</h2>
+        <p>Connected to Lectern, your assistant can search every word of this with {total} other books and articles, check a quotation against the exact words, and link you to the paragraph at {host}. An assistant that can browse the web reads it there.</p>
+        <div class="codeline"><code tabindex="0">{mcp}</code><button class="ib" data-copy={mcp} aria-label="Copy the MCP address"><Icon name="copy" /></button></div>
+        <p class="wb-small">Read-only, no key. <a class="link" href="/connect">Add it to Claude, ChatGPT or Claude Code</a></p>
+      </div>
+    </section>
+  )}
+
   <div class="cols">
+    <div class="wb-colmain">
+    {!open && (
+      <section class="wb-say wb-c" aria-labelledby="wb-c-h">
+        <h2 class="wb-h" id="wb-c-h">Lectern works best with your AI.</h2>
+        <p class="wb-lead">This site is a viewer. Lectern is built for AI models doing research across {total} books and articles. The text of this one is at {host}: connect Lectern to your assistant, then ask.</p>
+        <div class="wb-ask">
+          <p class="wb-k">Try asking</p>
+          <p class="wb-q">{askPrompt}</p>
+          <button class="btn" type="button" data-copy={askPrompt}>Copy the question</button>
+        </div>
+        <dl class="wb-steps">
+          <dt>Claude.ai</dt><dd>Settings, Connectors, Add custom connector. Name it Lectern and paste <code>{mcp}</code></dd>
+          <dt>ChatGPT</dt><dd>Settings, Apps (Connectors on some accounts), Advanced settings, turn on Developer mode. Create an app, paste the address, choose no authentication.</dd>
+          <dt>Claude Code</dt><dd><code>claude mcp add --transport http lectern {mcp}</code></dd>
+        </dl>
+        <p class="wb-small">Your assistant searches Lectern's index and checks quotations there; to read the whole text it opens {host}, which needs an assistant that can browse. <a class="link" href="/connect">More on connecting</a></p>
+      </section>
+    )}
     <section aria-labelledby="outline-h">
       <h2 class="h2" id="outline-h">{latest && doc.outline.length > 1 ? 'Contents' : 'Pages'}</h2>
       {latest && doc.outline.length > 1 ? (
@@ -80,6 +128,7 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
         <ol class="outline"><li><a href={citePath(`${ref}/${first}`)}><span class="o-title">From the first page{units && `, ${units}`}</span><span class="o-page">{anchorLabel(first)}</span></a></li></ol>
       ) : <p class="muted">Empty</p>}
     </section>
+    </div>
 
     <aside class="side">
       {doc.versions.length > 1 && <section aria-labelledby="versions-h">
