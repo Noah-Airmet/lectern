@@ -4,6 +4,7 @@
 // re-set in our template (open web documents), or the source card (documents read at source).
 import { KINDS, anchorLabel, citePath, outlineHtml, formatDate, hostOf, licenceName, placeLabel, shortLabel, sourceLink } from '../lib/cite';
 import { API_BASE, DATA_BASE, mcpUrl } from '../lib/env';
+import { creditOf, markOf, MARK_MAX } from '../lib/mark';
 import { findQuote, highlightRects } from '../lib/quote';
 import type { DocumentCard, QuoteCheck, UnitText } from '../lib/types';
 
@@ -85,7 +86,7 @@ function start(root: HTMLElement, o: Opened) {
     </div>
     <div data-body></div>
     <div class="selpop" data-selpop hidden role="toolbar" aria-label="Selection">
-      <button data-act="quote">Copy quote</button><button data-act="link">Copy link</button><button data-act="check">Check</button>
+      <button data-act="mark" aria-keyshortcuts="M" title="Mark: keep these words on the Saved page (M)">Mark</button><button data-act="quote">Copy quote</button><button data-act="link">Copy link</button><button data-act="check">Check</button>
     </div>`;
   try { if (localStorage.getItem('lectern.saved')) import(/* @vite-ignore */ String('/collect.js')).then((m) => m.mark(root.querySelector('[data-save]'))); } catch {}
   const body = root.querySelector<HTMLElement>('[data-body]')!;
@@ -404,34 +405,72 @@ function start(root: HTMLElement, o: Opened) {
     }
   }
 
-  // ---- copy with citation
+  // ---- copy with citation, or mark: the bar over a selection in the text (never on a page read at
+  // its source, whose text Lectern does not show). With a touch screen it sits under the
+  // selection, clear of the phone's own menu above it.
   const pop = root.querySelector<HTMLElement>('[data-selpop]')!;
-  let picked: { text: string; anchor: string; label: string } | null = null;
+  const coarse = matchMedia('(pointer: coarse)');
+  type Unit = { anchor: string; label: string };
+  let picked: { text: string; anchor: string; label: string; end: Unit } | null = null;
+  const unitAt = (node: Node | null) => (node instanceof Element ? node : node?.parentElement)?.closest<HTMLElement>('[data-unit]') ?? null;
+  const unitOf = (el: HTMLElement): Unit => ({ anchor: el.dataset.unit!, label: el.dataset.label ?? placeLabel(el.dataset.unit!) });
   const selection = () => {
     const sel = document.getSelection();
     const text = sel?.toString().replace(/-\n/g, '').replace(/\s+/g, ' ').trim() ?? '';
-    const holder = sel?.rangeCount ? (sel.getRangeAt(0).startContainer.parentElement?.closest<HTMLElement>('[data-unit]') ?? null) : null;
-    if (!sel || sel.isCollapsed || text.length < 3 || !holder || !root.contains(holder) || mode === 'source') {
+    const range = sel?.rangeCount ? sel.getRangeAt(0) : null;
+    const holder = range ? unitAt(range.startContainer) : null;
+    if (!sel || !range || sel.isCollapsed || text.length < 3 || !holder || !body.contains(holder) || mode === 'source' || !o.open) {
       pop.hidden = true;
       picked = null;
       return;
     }
-    const anchor = holder.dataset.unit!;
-    picked = { text, anchor, label: holder.dataset.label ?? placeLabel(anchor) };
-    const box = sel.getRangeAt(0).getBoundingClientRect();
+    // A selection that ends at the very start of the next unit (a triple click) ends in the one before.
+    let last = unitAt(range.endContainer) ?? holder;
+    if (last !== holder && range.endOffset === 0) {
+      let prev = last.previousElementSibling as HTMLElement | null;
+      while (prev && !prev.dataset.unit) prev = prev.previousElementSibling as HTMLElement | null;
+      last = prev ?? holder;
+    }
+    picked = { text, ...unitOf(holder), end: unitOf(body.contains(last) ? last : holder) };
+    const box = range.getBoundingClientRect();
     pop.hidden = false;
-    pop.style.left = `${Math.min(Math.max(box.left + box.width / 2, 130), innerWidth - 130)}px`;
-    pop.style.top = `${Math.max(box.top - 10, 56)}px`;
+    const half = pop.offsetWidth / 2 + 8;
+    const below = coarse.matches && box.bottom + 72 < innerHeight;
+    pop.classList.toggle('below', below);
+    pop.style.left = `${Math.min(Math.max(box.left + box.width / 2, half), innerWidth - half)}px`;
+    pop.style.top = `${below ? box.bottom + 28 : Math.max(box.top - 10, 56)}px`;
   };
   let timer = 0;
   document.addEventListener('selectionchange', () => {
     clearTimeout(timer);
     timer = window.setTimeout(selection, 150);
   });
+  const done = (button: HTMLElement, words: string) => {
+    const was = button.textContent;
+    button.textContent = words;
+    setTimeout(() => { button.textContent = was; pop.hidden = true; }, words.length > 10 ? 1800 : 900);
+  };
+  // Mark: one press keeps the words, the citation and the link on this device (public/collect.js,
+  // loaded on the first mark). M does the same from the keyboard while words are selected.
+  const markIt = (button: HTMLElement) => {
+    if (!picked) return;
+    const m = markOf(picked.text, doc, ref, picked, picked.end);
+    import(/* @vite-ignore */ String('/collect.js')).then((c) => c.addMark(m)).then(
+      () => done(button, m.cut ? `Marked (first ${MARK_MAX.toLocaleString("en")})` : 'Marked'),
+      () => done(button, 'Not saved'),
+    );
+  };
+  document.addEventListener('keydown', (event) => {
+    if (pop.hidden || !picked || event.key.toLowerCase() !== 'm' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if ((event.target as HTMLElement).closest?.('input, textarea, select, [contenteditable]')) return;
+    event.preventDefault();
+    markIt(pop.querySelector<HTMLElement>('[data-act="mark"]')!);
+  });
   pop.addEventListener('mousedown', (event) => event.preventDefault());
   pop.addEventListener('click', (event) => {
     const act = (event.target as HTMLElement).dataset.act;
     if (!act || !picked) return;
+    if (act === 'mark') return markIt(event.target as HTMLElement);
     const cite = `${ref}/${picked.anchor}`;
     const brief = picked.text.length > 300 ? picked.text.slice(0, picked.text.lastIndexOf(' ', 300)) : picked.text;
     const url = location.origin + citePath(cite, brief);
@@ -439,13 +478,9 @@ function start(root: HTMLElement, o: Opened) {
       location.href = `/check?text=${encodeURIComponent(`"${picked.text}" (${cite})`)}`;
       return;
     }
-    const year = doc.published?.slice(0, 4);
-    const text = act === 'link' ? url : `“${picked.text}” (${[short.replace(/ \d{4}$/, ''), `“${doc.title}”`, year, picked.label].filter(Boolean).join(', ')}) ${url}`;
+    const text = act === 'link' ? url : `“${picked.text}” (${creditOf(doc, picked.label)}) ${url}`;
     navigator.clipboard.writeText(text);
-    const button = event.target as HTMLElement;
-    const was = button.textContent;
-    button.textContent = 'Copied';
-    setTimeout(() => { button.textContent = was; pop.hidden = true; }, 900);
+    done(event.target as HTMLElement, 'Copied');
   });
 
 }
