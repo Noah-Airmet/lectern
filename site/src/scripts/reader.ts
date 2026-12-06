@@ -6,6 +6,7 @@ import { KINDS, anchorLabel, citePath, outlineHtml, formatDate, hostOf, licenceN
 import { API_BASE, DATA_BASE, mcpUrl } from '../lib/env';
 import { creditOf, markOf, MARK_MAX } from '../lib/mark';
 import { findQuote, highlightRects } from '../lib/quote';
+import { LAYOUTS, cardSpread, pairLabel, pairOf, spreadFromLabel, step, typedPage, wantSpread, type Layout, type Spread } from '../lib/spread';
 import type { DocumentCard, QuoteCheck, UnitText } from '../lib/types';
 
 const icon = (name: string, small = false) => `<svg class="i${small ? ' i-sm' : ''}" aria-hidden="true"><use href="/icons.svg#${name}"></use></svg>`;
@@ -76,11 +77,23 @@ function start(root: HTMLElement, o: Opened) {
       <div class="wrap rbar-in">
         <a class="rback" href="${citePath(doc.version === version ? doc.doc_id : ref)}" aria-label="Record: ${esc(doc.title)}">${icon('back')}<span class="rtitle">${esc(doc.title)}</span></a>
         ${mode === 'pages'
-          ? `<form class="goto" data-goto><span data-printed></span><label>Scan p.<input class="field" name="page" inputmode="numeric" autocomplete="off" value="${n}" aria-label="Scan page number" /></label><span>/ ${count}</span></form>`
+          ? `<form class="goto" data-goto><button class="ib rturn" type="button" data-turn="-1" aria-label="Previous page" title="Previous page (P)">${icon('back')}</button><span class="printed" data-printed></span><input class="field" name="page" inputmode="numeric" autocomplete="off" value="${n}" aria-label="Page (scan number)" title="Go to page (G)" /><span class="of">/ ${count}</span><button class="ib rturn" type="button" data-turn="1" aria-label="Next page" title="Next page (N)">${icon('forward')}</button></form>`
           : `<span class="here" data-here>${esc(paged ? placeLabel(target) : anchorLabel(target))}${!paged && count ? ` / ${count}` : ''}</span>`}
-        ${outline.length ? `<details class="contents"><summary class="btn btn-quiet" aria-label="Contents">${icon('contents')}<span>Contents</span></summary><ol class="outline">${outlineHtml(outline)}</ol></details>` : ''}
+        ${outline.length ? `<details class="contents"><summary class="btn btn-quiet" aria-label="Contents" title="Contents (C)">${icon('contents')}<span>Contents</span></summary><ol class="outline">${outlineHtml(outline)}</ol></details>` : ''}
+        ${mode === 'pages' ? `<details class="pop rpop rview" data-view><summary class="btn btn-quiet" aria-label="View" title="View">${icon('layout-auto')}<span>View</span></summary>
+          <div class="rpop-body" role="dialog" aria-label="View"><div class="vrow"><span class="vlabel">Layout</span><div class="tiles" role="radiogroup" aria-label="Layout">
+            <button class="tile" type="button" role="radio" data-layout="single" aria-checked="false"><i>${icon('layout-single')}</i><span>Single</span></button>
+            <button class="tile" type="button" role="radio" data-layout="double" aria-checked="false" aria-keyshortcuts="2"><i>${icon('layout-double')}</i><span>Two pages</span></button>
+            <button class="tile" type="button" role="radio" data-layout="auto" aria-checked="false"><i>${icon('layout-auto')}</i><span>Auto</span></button>
+          </div></div></div></details>` : ''}
         <button class="btn btn-quiet rsave" type="button" data-save data-sub="${esc(doc.title)}" aria-pressed="false" aria-label="Save this ${paged ? 'page' : 'paragraph'}">${icon('bookmark')}<span>Save</span></button>
-        ${host === location.host ? `<a class="btn btn-quiet rsource" href="${esc(DATA_BASE)}/files/${esc(ref.replace(':', '/'))}/source.pdf" download data-source aria-label="Download the PDF"><span>PDF</span>${icon('external', true)}</a>` : `<a class="btn btn-quiet rsource" href="${esc(sourceLink(doc.source_url, target, paged))}" rel="noopener" data-source aria-label="Source: ${esc(host)}"><span>${esc(host)}</span>${icon('external', true)}</a>`}
+        <details class="pop rpop rmore" data-more><summary class="ib" aria-label="More" title="More">${icon('more')}</summary>
+          <div class="rpop-body" role="menu" aria-label="More">
+            <button type="button" role="menuitem" data-do="link">${icon('link')}<span>Copy link to this ${paged ? 'page' : 'paragraph'}</span></button>
+            <button type="button" role="menuitem" data-do="cite">${icon('copy')}<span>Copy citation</span></button>
+            ${host === location.host ? `<a role="menuitem" href="${esc(DATA_BASE)}/files/${esc(ref.replace(':', '/'))}/source.pdf" download data-source>${icon('download')}<span>Download PDF</span></a>` : `<a role="menuitem" href="${esc(sourceLink(doc.source_url, target, paged))}" rel="noopener" data-source>${icon('external')}<span>Source: ${esc(host)}</span></a>`}
+            <button type="button" role="menuitem" data-do="full" hidden>${icon('fullscreen')}<span>Full screen</span><small>F</small></button>
+          </div></details>
       </div>
       <p class="wrap qstatus" data-qstatus hidden></p>
     </div>
@@ -98,14 +111,24 @@ function start(root: HTMLElement, o: Opened) {
   };
   const checkLink = () => `<a class="link" href="/check?text=${encodeURIComponent(`"${quote}" (${ref}/${target})`)}">Check</a>`;
 
+  // What the reader's keys do beyond the page itself; the page mode fills in its own.
+  const keys: { turn?: (dir: 1 | -1) => void; goto?: () => void; two?: () => void } = {};
+
   // ---- pages: images with a text layer on demand, the highlight, the page indicator
   if (mode === 'pages') {
-    body.className = 'desk';
-    body.innerHTML = Array.from({ length: count }, (_, i) => {
+    // One page at a time, or two the way the book is bound (lib/spread.ts). The layout is kept on the device.
+    let layout: Layout = 'auto';
+    try { const kept = localStorage.getItem('lectern.layout') as Layout | null; if (kept && LAYOUTS.includes(kept)) layout = kept; } catch {}
+    let pairing: Spread = cardSpread(doc.spread) ?? 'even';
+    let two = wantSpread(layout, innerWidth, innerHeight, count);
+    const SIZES = { one: '(max-width: 900px) 100vw, 860px', two: '50vw' };
+    body.className = two ? 'desk two' : 'desk';
+    body.innerHTML = `<div class="sheet-pad" aria-hidden="true"${two && pairing === 'even' ? '' : ' hidden'}></div>` + Array.from({ length: count }, (_, i) => {
       const a = `p${i + 1}`;
-      const near = Math.abs(i + 1 - n) <= 1;
-      return `<figure class="sheet" id="${a}" data-unit="${a}"><img src="${image(a, 800)}" srcset="${image(a, 800)} 800w, ${image(a, 1600)} 1600w" sizes="(max-width: 900px) 100vw, 860px" alt="${esc(doc.title)}, ${placeLabel(a)}" loading="${near ? 'eager' : 'lazy'}" decoding="async"${a === target ? ' fetchpriority="high"' : ''} /><div class="textlayer" data-textlayer></div></figure>`;
+      const near = Math.abs(i + 1 - n) <= (two ? 2 : 1);
+      return `<figure class="sheet" id="${a}" data-unit="${a}"><img src="${image(a, 800)}" srcset="${image(a, 800)} 800w, ${image(a, 1600)} 1600w" sizes="${two ? SIZES.two : SIZES.one}" alt="${esc(doc.title)}, ${placeLabel(a)}" loading="${near ? 'eager' : 'lazy'}" decoding="async"${a === target ? ' fetchpriority="high"' : ''} /><div class="textlayer" data-textlayer></div></figure>`;
     }).join('');
+    const pad = body.querySelector<HTMLElement>('.sheet-pad')!;
     const sheets = [...body.querySelectorAll<HTMLElement>('.sheet')];
     sheets.forEach((sheet) => sheet.querySelector('img')!.addEventListener('error', () => {
       sheet.classList.add('noimg');
@@ -150,24 +173,33 @@ function start(root: HTMLElement, o: Opened) {
     const source = root.querySelector<HTMLAnchorElement>('[data-source]')!;
     let settled = false;
     let currentPage = target;
-    const showPage = (anchor: string, page: UnitText | null) => {
-      const label = placeLabel(anchor, page?.anchor_label);
-      printed.textContent = label.includes(' (scan p. ') ? label.split(' (scan p. ')[0] : '';
-      document.title = `${short}, ${label} · Lectern`;
+    // The page box, as on the GSA: "p. 331 · 361 / 1498" (printed, then scan), "40–41 / 380" in a spread.
+    const printedOf = (page: UnitText | null) => (page?.anchor_label?.includes(' (PDF p. ') ? page.anchor_label.slice(3, page.anchor_label.indexOf(' (PDF p. ')) : '');
+    const shown = (at: number) => (two ? pairOf(at, pairing, count) : ([at, 0] as [number, number]));
+    const showPage = async (anchor: string) => {
+      const pair = shown(Number(anchor.slice(1)));
+      if (document.activeElement !== input) input.value = pairLabel(pair);
+      const pages = await Promise.all(pair.map((p) => (p ? unit(`p${p}`) : null)));
+      if (currentPage !== anchor) return;
+      const [a, b] = pages.map((p) => printedOf(p));
+      const lab = pair[1] ? (a && b ? `${a}–${b}` : a || b) : a;
+      printed.textContent = lab ? `p. ${lab} ·` : '';
+      document.title = `${short}, ${placeLabel(anchor, pages[pair.indexOf(Number(anchor.slice(1)))]?.anchor_label)} · Lectern`;
+    };
+    // Two pages side by side report the left one, or the cited page when it is one of them.
+    const reported = (anchor: string) => {
+      const pair = shown(Number(anchor.slice(1)));
+      return pair.includes(n) ? target : `p${pair[0]}`;
     };
     const here = new IntersectionObserver(
       (entries) => {
-        const top = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        const top = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)[0];
         if (!top || !settled) return;
-        const anchor = (top.target as HTMLElement).dataset.unit!;
-        if (document.activeElement !== input) input.value = anchor.slice(1);
+        const anchor = reported((top.target as HTMLElement).dataset.unit!);
         if (host !== location.host) source.href = sourceLink(doc.source_url, anchor, true);
         if (currentPage !== anchor) {
           currentPage = anchor;
-          showPage(anchor, null);
-          void unit(anchor).then((page) => {
-            if (currentPage === anchor) showPage(anchor, page);
-          });
+          void showPage(anchor);
         }
         history.replaceState(null, '', citePath(`${ref}/${anchor}`) + (anchor === target ? location.search : ''));
       },
@@ -175,13 +207,55 @@ function start(root: HTMLElement, o: Opened) {
     );
     const go = (anchor: string, record = false) => {
       document.getElementById(anchor)?.scrollIntoView({ block: 'start' });
-      if (record) history.replaceState(null, '', citePath(`${ref}/${anchor}`));
+      if (record) {
+        currentPage = reported(anchor);
+        void showPage(currentPage);
+        history.replaceState(null, '', citePath(`${ref}/${currentPage}`));
+      }
     };
     root.querySelector('[data-goto]')!.addEventListener('submit', (event) => {
       event.preventDefault();
-      go(`p${Math.min(Math.max(1, Number(input.value) || 1), count)}`, true);
+      go(`p${typedPage(input.value, count)}`, true);
       input.blur();
     });
+    // Turn by a page, or by a spread: the buttons by the page box, and N/J/→ and P/K/←.
+    const turn = (dir: 1 | -1) => go(`p${step(Number(currentPage.slice(1)), dir, two ? pairing : null, count)}`, true);
+    root.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.turn) as 1 | -1)));
+    input.addEventListener('focus', () => input.select());
+    input.addEventListener('blur', () => { input.value = pairLabel(shown(Number(currentPage.slice(1)))); });
+
+    // The layout: View → Single / Two pages / Auto, the 2 key, and Auto again when the window changes.
+    const ratio = (page: UnitText | null) => (page?.width && page.height ? page.width / page.height : 612 / 792);
+    const tiles = [...root.querySelectorAll<HTMLButtonElement>('[data-layout]')];
+    const paintTiles = () => tiles.forEach((t) => t.setAttribute('aria-checked', String(t.dataset.layout === layout)));
+    const applyLayout = (keep = true) => {
+      const was = two;
+      two = wantSpread(layout, innerWidth, innerHeight, count);
+      body.classList.toggle('two', two);
+      pad.hidden = !(two && pairing === 'even');
+      if (was !== two) sheets.forEach((s) => (s.querySelector('img')!.sizes = two ? SIZES.two : SIZES.one));
+      paintTiles();
+      if (keep && was !== two) {
+        // stay on the page you were reading
+        document.getElementById(currentPage)?.scrollIntoView({ block: 'start' });
+        void showPage(currentPage);
+      }
+    };
+    const setLayout = (next: Layout) => {
+      layout = next;
+      try { localStorage.setItem('lectern.layout', next); } catch {}
+      applyLayout();
+    };
+    tiles.forEach((t) => t.addEventListener('click', () => setLayout(t.dataset.layout as Layout)));
+    paintTiles();
+    let resizing = 0;
+    addEventListener('resize', () => {
+      clearTimeout(resizing);
+      resizing = window.setTimeout(() => layout === 'auto' && applyLayout(), 200);
+    });
+    keys.turn = turn;
+    keys.goto = () => { input.focus(); input.select(); };
+    keys.two = () => setLayout(two ? 'single' : 'double');
     root.querySelectorAll<HTMLAnchorElement>('[data-jump]').forEach((a) =>
       a.addEventListener('click', (event) => {
         event.preventDefault();
@@ -193,9 +267,17 @@ function start(root: HTMLElement, o: Opened) {
     (async () => {
       // Every sheet takes the cited page's shape until its own arrives, so the page lands where it will stay.
       const page = await unit(target);
-      showPage(target, page);
+      // A card built before `spread`: the cited page's printed number says how the book pairs, or
+      // failing that (front matter) the middle page's; failing both, the cover stands alone.
+      if (!cardSpread(doc.spread)) {
+        const middle = `p${Math.ceil(count / 2)}`;
+        pairing = spreadFromLabel(n, page?.anchor_label) ?? spreadFromLabel(Number(middle.slice(1)), (await unit(middle))?.anchor_label) ?? 'even';
+        pad.hidden = !(two && pairing === 'even');
+      }
+      void showPage(target);
       const label = placeLabel(target, page?.anchor_label);
       if (page?.width && page.height) body.style.setProperty('--shape', `${page.width}/${page.height}`);
+      body.style.setProperty('--ratio', ratio(page).toFixed(4));
       go(target);
       const near = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && layer(e.target as HTMLElement)), { rootMargin: '100% 0px' });
       sheets.forEach((s) => { near.observe(s); here.observe(s); });
@@ -460,11 +542,54 @@ function start(root: HTMLElement, o: Opened) {
       () => done(button, 'Not saved'),
     );
   };
+  // The same keys as the GSA reader, for what Lectern has: M marks; G go to page; C contents;
+  // 2 one or two pages; F full screen; N/J/→ and P/K/← turn; Esc closes what is open.
+  const contents = root.querySelector<HTMLDetailsElement>('details.contents');
+  const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
   document.addEventListener('keydown', (event) => {
-    if (pop.hidden || !picked || event.key.toLowerCase() !== 'm' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === 'Escape') {
+      pop.hidden = true;
+      root.querySelectorAll('details[open]').forEach((d) => d.removeAttribute('open'));
+      return;
+    }
     if ((event.target as HTMLElement).closest?.('input, textarea, select, [contenteditable]')) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    const act: Record<string, (() => unknown) | undefined> = {
+      m: !pop.hidden && picked ? () => markIt(pop.querySelector<HTMLElement>('[data-act="mark"]')!) : undefined,
+      g: keys.goto,
+      c: contents ? () => (contents.open = !contents.open) : undefined,
+      '2': keys.two,
+      f: document.fullscreenEnabled ? fullscreen : undefined,
+      n: keys.turn && (() => keys.turn!(1)), j: keys.turn && (() => keys.turn!(1)), ArrowRight: keys.turn && (() => keys.turn!(1)),
+      p: keys.turn && (() => keys.turn!(-1)), k: keys.turn && (() => keys.turn!(-1)), ArrowLeft: keys.turn && (() => keys.turn!(-1)),
+    };
+    const run = act[key];
+    if (!run) return;
     event.preventDefault();
-    markIt(pop.querySelector<HTMLElement>('[data-act="mark"]')!);
+    run();
+  });
+
+  // More: a link to the page you are on, its citation, the PDF or the source, full screen.
+  const more = root.querySelector<HTMLDetailsElement>('[data-more]')!;
+  const fullItem = more.querySelector<HTMLElement>('[data-do="full"]')!;
+  fullItem.hidden = !document.fullscreenEnabled;
+  const placeNow = () => location.pathname.split('/').filter(Boolean).pop()!;   // the address follows the page you are on
+  more.addEventListener('click', (event) => {
+    const item = (event.target as HTMLElement).closest<HTMLElement>('[data-do], [data-source]');
+    if (!item) return;
+    const what = item.dataset.do;
+    const cite = `${ref}/${placeNow()}`;
+    if (what === 'link' || what === 'cite') {
+      navigator.clipboard.writeText(what === 'link' ? location.origin + citePath(cite) : cite);
+      const label = item.querySelector('span')!;
+      const was = label.textContent;
+      label.textContent = 'Copied';
+      setTimeout(() => { label.textContent = was; more.open = false; }, 900);
+      return;
+    }
+    if (what === 'full') fullscreen();
+    more.open = false;
   });
   pop.addEventListener('mousedown', (event) => event.preventDefault());
   pop.addEventListener('click', (event) => {

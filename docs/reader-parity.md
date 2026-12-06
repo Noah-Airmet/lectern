@@ -15,6 +15,12 @@ in [`reader-parity-shots/`](reader-parity-shots/) next to this file (the site do
 only the GSA has a feature there is just the GSA picture. Contents in Lectern is shown on
 `npnf2:04-select-works-and-letters` because JoD 20 has no outline in Lectern.
 
+**Since built** (the `feature/reader-parity` branch): the two-page spread with Single / Two pages
+/ Auto in a View panel, pairing from a `spread` value in the document card (`build/spread.py`),
+and quick wins 1, 2, 3, 5 and 6 below, with the selection bar given the GSA's look. Pictures:
+`20-*` to `24-*` in [`reader-parity-shots/`](reader-parity-shots/). Check it with
+`node site/scripts/spread.mjs <base> <outDir>`.
+
 ## The short version
 
 The GSA reader is a skin over PDF.js and has grown a full set of reading controls. Lectern's
