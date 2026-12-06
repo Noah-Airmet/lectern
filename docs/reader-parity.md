@@ -28,7 +28,7 @@ reader is one column of page pictures in a scrolling page with a small top bar. 
 two products. The biggest differences are the ones Tyler noticed first: no two-page spread, and
 on a desktop a page that never fits on the screen whole. Most of the rest are small and can be
 lined up quickly. A few are real design choices (bars that hide while you read, page by page
-mode, page tones) that the owner should decide on before anyone builds them.
+mode, page tones) that are ideas for now: build rough versions, compare, and pick when there is slack or a reader asks.
 
 ## Why Lectern has no two-page spread
 
@@ -174,7 +174,7 @@ the pairing. About a day.
 3. Contents as a side panel; later a Pages tab with thumbnails (needs small page images).
 4. Find in this book, using Lectern's per-document search, with highlights and next/previous.
 
-**For the owner to decide:**
+**Ideas, not blockers (not Noah's to decide; build two or three rough versions and pick with the Chief of Staff, or sooner if a reader asks):**
 1. **A bottom bar with a slider**, as on the GSA, or keep everything in the top bar. Matching the
    GSA means a bottom bar.
 2. **Bars that hide while you read.** More page on the screen, especially on phones, but one more
