@@ -3,7 +3,7 @@
 // snapshot's static files: the card, then page images with a text layer (open PDFs), the text
 // re-set in our template (open web documents), or the source card (documents read at source).
 import { KINDS, anchorLabel, citePath, outlineHtml, formatDate, hostOf, licenceName, placeLabel, shortLabel, sourceLink } from '../lib/cite';
-import { API_BASE, DATA_BASE } from '../lib/env';
+import { API_BASE, DATA_BASE, mcpUrl } from '../lib/env';
 import { creditOf, markOf, MARK_MAX } from '../lib/mark';
 import { findQuote, highlightRects } from '../lib/quote';
 import type { DocumentCard, QuoteCheck, UnitText } from '../lib/types';
@@ -324,6 +324,10 @@ function start(root: HTMLElement, o: Opened) {
           <a class="btn btn-quiet" href="${citePath(doc.doc_id)}">Outline</a>
         </p>
         <nav class="pager" aria-label="${paged ? 'Pages' : 'Paragraphs'}">${step(n - 1, `${icon('back', true)}${placeLabel(`${target[0]}${n - 1}`)}`)}${step(n + 1, `${placeLabel(`${target[0]}${n + 1}`)}${icon('forward', true)}`)}</nav>
+        <aside class="ai-line" aria-label="Lectern works best with your AI">
+          <p><b>Lectern works best with your AI.</b> The text of this ${what} is at ${esc(host)}, so Lectern links to it rather than showing it. Connected to Lectern, your assistant searches every word of it, checks a quotation against the exact text, and gets the passage it matched with a link to read it there. <a class="link" href="/connect">Connect your AI</a></p>
+          <div class="codeline"><code tabindex="0">${esc(mcpUrl(location.origin))}</code><button class="ib" data-copy="${esc(mcpUrl(location.origin))}" aria-label="Copy the MCP address">${icon('copy')}</button></div>
+        </aside>
         <p class="foot-line">${esc(licenceName(o.licence))}</p>
       </section>`;
     const excerpt = body.querySelector<HTMLElement>('[data-excerpt]')!;

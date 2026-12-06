@@ -5,8 +5,8 @@
 // bare binding in its shelf's cloth.
 import type { DocumentCard } from '../lib/types';
 import { KINDS, anchorLabel, bibtex, citePath, clothOf, formatDate, hostOf, licenceName, outlineHtml, shelfName, sourceLink, titleParts } from '../lib/cite';
-import { hasUnit, shelfEntry } from '../lib/data';
-import { DATA_BASE } from '../lib/env';
+import { hasUnit, libraryCounts, shelfEntry } from '../lib/data';
+import { DATA_BASE, mcpUrl } from '../lib/env';
 import Icon from './Icon.astro';
 
 interface Props { doc: DocumentCard; version: string }
@@ -30,6 +30,18 @@ const site = Astro.site!.origin;
 const citeExample = first ? `${ref}/${first}` : ref;
 const shelf = doc.collection;
 const { main, sub } = titleParts(doc.title);
+// A record with no full text here (a link-only version: the publisher keeps the text) gets two
+// equal panels: where to read it, and "Or ask your AI" (restoration-commons
+// docs/works-best-with-your-AI.md, variant B). The panel keys off the tier, never a date, and its
+// sentences stay true of what the MCP does with link-only text: it searches every word, checks a
+// quotation against the exact text, and returns the passage it matched with a link to the source.
+const mcp = mcpUrl(site);
+const others = (libraryCounts().documents - 1).toLocaleString('en');
+const readSrc = sourceLink(doc.source_url, undefined, paged);
+const publisher = doc.org || host;
+const kindWord = KINDS[doc.kind]?.toLowerCase() || 'document';
+const askPrompt = `Using Lectern, what does “${doc.title}”${doc.authors[0] ? ` by ${doc.authors[0].replace(/\s*\(.*\)$/, '')}` : ''}${[doc.org, formatDate(summary.published ?? doc.published)].filter(Boolean).length ? ` (${[doc.org, formatDate(summary.published ?? doc.published)].filter(Boolean).join(', ')})` : ''} say? Quote it exactly, check each quotation with Lectern, and link every quotation to its place at ${host}.`;
+const outlineStub = !(latest && doc.outline.length > 1);
 const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'page' : 'pages') : count === 1 ? 'paragraph' : 'paragraphs'}` : '';
 ---
 <article class="wrap record">
@@ -49,7 +61,7 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
       <div class="actions">
         {open && first && <a class="btn btn-primary" href={citePath(`${ref}/${first}`)}><Icon name="book" small />Read</a>}
         {open && paged && <a class="btn" href={pdf} download><Icon name="external" small />PDF</a>}
-        {!ours && <a class={open ? 'btn' : 'btn btn-primary'} href={open ? doc.source_url : sourceLink(doc.source_url, undefined, paged)} rel="noopener"><Icon name="external" small />{open ? host : `Read at ${host}`}</a>}
+        {!ours && open && <a class="btn" href={doc.source_url} rel="noopener"><Icon name="external" small />{host}</a>}
         <details class="pop">
           <summary class="btn"><Icon name="quote" small />Cite</summary>
           <div class="pop-body">
@@ -71,15 +83,58 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
     </header>
   </div>
 
-  <div class="cols">
-    <section aria-labelledby="outline-h">
+  {!open && (
+    <section class="wb-doors" aria-label="Read this">
+      <div class="wb-door">
+        <p class="wb-k">Read it</p>
+        <h2 class="wb-h">At {host}</h2>
+        <p>The text of this {kindWord} is {publisher === host ? `${host}'s` : `${publisher}'s`}, so Lectern links to it rather than showing it.</p>
+        {!ours && <a class="btn btn-primary" href={readSrc} rel="noopener"><Icon name="external" small />Read at {host}</a>}
+      </div>
+      {/* Under "Read it", so the wide layout has no empty column: how to cite it and its copyright. */}
+      <div class="wb-door wb-rec">
+        <p class="wb-k">Cite it</p>
+        <div class="codeline"><code tabindex="0">{citeExample}</code><button class="ib" data-copy={citeExample} aria-label="Copy citation"><Icon name="copy" /></button></div>
+        <div class="codeline"><code tabindex="0">{site}{citePath(citeExample)}</code><button class="ib" data-copy={site + citePath(citeExample)} aria-label="Copy link"><Icon name="link" /></button></div>
+        <p class="wb-k wb-k2">Copyright</p>
+        <p class="lic">{licenceName(summary.licence)}</p>
+        {evidence && (
+          <figure class="evidence-card">
+            <blockquote>{evidence.quote}</blockquote>
+            <figcaption><a class="link" href={evidence.url} rel="noopener">{hostOf(evidence.url)}</a><span>{formatDate(evidence.observed_at)}</span></figcaption>
+          </figure>
+        )}
+      </div>
+      <div class="wb-door wb-door--ai">
+        <p class="wb-k">Or ask your AI</p>
+        <h2 class="wb-h">Lectern works best with your AI.</h2>
+        <p>Lectern keeps every word of it{units ? `, all ${units},` : ''} in its index. Connected to Lectern, your assistant searches it with {others} other books and articles, checks a quotation against the exact text, and gets the passage it matched with a link to read it at {host}.</p>
+        <div class="codeline"><code tabindex="0">{mcp}</code><button class="ib" data-copy={mcp} aria-label="Copy the MCP address"><Icon name="copy" /></button></div>
+        <dl class="wb-steps">
+          <dt>Claude.ai</dt><dd>Settings, Connectors, Add custom connector; paste the address.</dd>
+          <dt>ChatGPT</dt><dd>Settings, Apps, Advanced settings: turn on Developer mode, create an app with the address, no authentication.</dd>
+          <dt>Claude Code</dt><dd><code>claude mcp add --transport http lectern {mcp}</code></dd>
+        </dl>
+        <div class="wb-ask">
+          <p class="wb-k">Try asking</p>
+          <p class="wb-q">{askPrompt}</p>
+          <button class="btn" type="button" data-copy={askPrompt}>Copy the question</button>
+        </div>
+        <p class="wb-small">Read-only, no key. <a class="link" href="/connect">More on connecting Lectern to your AI</a></p>
+      </div>
+    </section>
+  )}
+
+  <div class={`cols${!open && outlineStub ? ' cols-side' : ''}`}>
+    {/* A link-only record whose outline is only "From the first page" shows no outline: nothing here to read. */}
+    {(open || !outlineStub) && <section aria-labelledby="outline-h">
       <h2 class="h2" id="outline-h">{latest && doc.outline.length > 1 ? 'Contents' : 'Pages'}</h2>
       {latest && doc.outline.length > 1 ? (
         <ol class="outline" set:html={outlineHtml(doc.outline)} />
       ) : first ? (
         <ol class="outline"><li><a href={citePath(`${ref}/${first}`)}><span class="o-title">From the first page{units && `, ${units}`}</span><span class="o-page">{anchorLabel(first)}</span></a></li></ol>
       ) : <p class="muted">Empty</p>}
-    </section>
+    </section>}
 
     <aside class="side">
       {doc.versions.length > 1 && <section aria-labelledby="versions-h">
@@ -95,7 +150,7 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
         </div>
       </section>}
 
-      <section aria-labelledby="licence-h">
+      {open && <section aria-labelledby="licence-h">
         <h2 class="h2" id="licence-h">Copyright</h2>
         <p class="lic">{licenceName(summary.licence)}</p>
         {evidence && (
@@ -104,7 +159,7 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
             <figcaption><a class="link" href={evidence.url} rel="noopener">{hostOf(evidence.url)}</a><span>{formatDate(evidence.observed_at)}</span></figcaption>
           </figure>
         )}
-      </section>
+      </section>}
     </aside>
   </div>
 </article>

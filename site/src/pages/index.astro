@@ -8,6 +8,9 @@ import { getDoc, libraryCounts, shelfEntry } from '../lib/data';
 import { citePath, clothOf, titleParts } from '../lib/cite';
 import { BOUND, WALL, wallFile } from '../lib/wall';
 import fs from 'node:fs';
+import { mcpUrl } from '../lib/env';
+import Icon from '../components/Icon.astro';
+const mcp = mcpUrl(Astro.site!.origin);
 
 const n = libraryCounts();
 const scanned = WALL.map((id) => getDoc(id)).filter((d) => d && fs.existsSync(`public${wallFile(d.doc_id)}`))
@@ -25,8 +28,14 @@ const bound = BOUND.map(([id, short]) => [getDoc(id), short] as const).filter(([
   <div class="home-in">
     <section class="hero" id="hero">
       <h1>The Lectern</h1>
+      <div class="hero-ai" aria-label="Lectern and your AI">
+        <p><b>Lectern works best with your AI.</b> This site is the viewer. The product is Lectern's MCP server and API, built for AI models doing research at scale.</p>
+        <div class="hero-ai-go">
+          <div class="codeline"><code tabindex="0">{mcp}</code><button class="ib" data-copy={mcp} aria-label="Copy the MCP address"><Icon name="copy" /></button></div>
+          <a href="/connect">Add it to Claude, ChatGPT or Claude Code</a>
+        </div>
+      </div>
       <Search client:load documents={n.documents} home />
-      <p class="hero-connect">Use Lectern in Claude or ChatGPT. <a href="/connect">Add the connector</a></p>
     </section>
     <div class="wall" id="wall" data-wall={JSON.stringify([...scanned, ...bound])}><div class="wbacks" aria-hidden="true"></div><div class="wtrack"></div></div>
   </div>
