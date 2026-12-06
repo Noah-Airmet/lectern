@@ -112,7 +112,7 @@ serves `/library` as written, with no redirect to a trailing slash.
 | `/r/<trace id>[?step=N]` | a research run played back from its trace |
 | `/q/<id>` | one quote check with its page (built for the landing examples and every quoted citation in a trace) |
 | `/citationbench`, `/citationbench/runs/<run id>` | the leaderboard and a run's questions |
-| `/collections` | Saved: Favorites and named collections of links, kept in the browser (localStorage) only. [`public/collect.js`](public/collect.js) draws it and the Save picker on records and the reader; pages load it only on a press of Save (prototype, not deployed) |
+| `/collections` | Saved: marks, Favorites and named collections of links, kept in the browser (localStorage) only, with Export and Import as one JSON file. [`public/collect.js`](public/collect.js) draws it and the Save picker on records and the reader; pages load it only on a press of Save or Mark (prototype, not deployed) |
 | `/connect`, `/about` | how to connect an agent, how it works |
 | `/og/…png` | preview cards for the site, a quote check and a replay |
 
@@ -123,6 +123,13 @@ serves `/library` as written, with no redirect to a trailing slash.
   browser's own. The highlight is drawn from the same boxes. An HTML document is re-set from
   its blocks with `¶` anchors; a very long one draws 150 paragraphs either side of the cited
   one and loads the rest on request. No PDF engine is loaded.
+- **Mark.** Selected words in the reader get a bar (Mark, Copy quote, Copy link, Check): above
+  the selection with a mouse, under it with a touch screen, clear of the phone's own menu. Mark,
+  or M with words selected, keeps the words (the first 1,000 characters), the citation and a link
+  to the spot on this device ([`src/lib/mark.ts`](src/lib/mark.ts)); the link highlights the words
+  on their page or paragraph, and a selection across units links to the range. Marks are on the
+  Saved page, newest first, and in its export file under `marks` (a file from before marks has
+  none, and still imports). A page read at its source has no bar, so its text is never kept.
 - **A document read at its source** (three quarters of the library) gets the same record,
   outline and search results. Its reader page shows where the place falls in the outline, the
   opening words the library holds, a quote check against the library's copy, and a link that
