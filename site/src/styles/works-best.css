@@ -8,9 +8,15 @@
 .wb-small { font-size: var(--t-14); color: var(--ink-2); margin-top: var(--s-4); }
 
 /* ---- Two equal panels, full width, before the contents ------------------- */
-.wb-doors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); margin: var(--s-7) 0 var(--s-8); }
+.wb-doors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "read ai" "rec ai"; grid-template-rows: auto 1fr; align-items: start; gap: var(--s-3); margin: var(--s-7) 0 var(--s-8); }
 .wb-door { padding: var(--s-5); border-radius: var(--r-panel); background: var(--fill); min-width: 0; }
-.wb-door + .wb-door { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+.wb-door:first-child { grid-area: read; }
+.wb-rec { grid-area: rec; }
+.wb-rec .codeline { margin-bottom: var(--s-2); }
+.wb-rec .wb-k2 { margin-top: var(--s-4); }
+.wb-rec .evidence-card { margin-top: var(--s-2); }
+.wb-door--ai { grid-area: ai; align-self: stretch; }
+.wb-door--ai { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
 .wb-door > p:not(.wb-k, .wb-small) { font-size: var(--t-16); line-height: 1.55; color: var(--ink-2); margin-bottom: var(--s-4); }
 .wb-door .codeline { max-width: 32rem; }
 .wb-ask { padding: var(--s-4) 0 0; margin-top: var(--s-4); border-top: 1px solid var(--ring); }
@@ -24,7 +30,7 @@
   .wb-steps { grid-template-columns: minmax(0, 1fr); }
   .wb-steps dd { border-top: 0; padding-top: 0; }
 }
-@media (max-width: 799px) { .wb-doors { grid-template-columns: minmax(0, 1fr); } .wb-door .btn-primary { white-space: normal; height: auto; min-height: var(--control); padding-block: var(--s-2); } }
+@media (max-width: 799px) { .wb-doors { grid-template-columns: minmax(0, 1fr); grid-template-areas: "read" "ai" "rec"; grid-template-rows: auto; } .wb-door .btn-primary { white-space: normal; height: auto; min-height: var(--control); padding-block: var(--s-2); } }
 
 /* A link-only record with no outline: the side column (versions, copyright) runs at reading width. */
 .cols.cols-side { grid-template-columns: minmax(0, 46rem); }

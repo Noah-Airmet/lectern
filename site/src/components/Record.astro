@@ -91,7 +91,21 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
         <p>The text of this {kindWord} is {publisher === host ? `${host}'s` : `${publisher}'s`}, so Lectern links to it rather than showing it.</p>
         {!ours && <a class="btn btn-primary" href={readSrc} rel="noopener"><Icon name="external" small />Read at {host}</a>}
       </div>
-      <div class="wb-door">
+      {/* Under "Read it", so the wide layout has no empty column: how to cite it and its copyright. */}
+      <div class="wb-door wb-rec">
+        <p class="wb-k">Cite it</p>
+        <div class="codeline"><code tabindex="0">{citeExample}</code><button class="ib" data-copy={citeExample} aria-label="Copy citation"><Icon name="copy" /></button></div>
+        <div class="codeline"><code tabindex="0">{site}{citePath(citeExample)}</code><button class="ib" data-copy={site + citePath(citeExample)} aria-label="Copy link"><Icon name="link" /></button></div>
+        <p class="wb-k wb-k2">Copyright</p>
+        <p class="lic">{licenceName(summary.licence)}</p>
+        {evidence && (
+          <figure class="evidence-card">
+            <blockquote>{evidence.quote}</blockquote>
+            <figcaption><a class="link" href={evidence.url} rel="noopener">{hostOf(evidence.url)}</a><span>{formatDate(evidence.observed_at)}</span></figcaption>
+          </figure>
+        )}
+      </div>
+      <div class="wb-door wb-door--ai">
         <p class="wb-k">Or ask your AI</p>
         <h2 class="wb-h">Lectern works best with your AI.</h2>
         <p>Lectern keeps every word of it{units ? `, all ${units},` : ''} in its index. Connected to Lectern, your assistant searches it with {others} other books and articles, checks a quotation against the exact text, and gets the passage it matched with a link to read it at {host}.</p>
@@ -136,7 +150,7 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
         </div>
       </section>}
 
-      <section aria-labelledby="licence-h">
+      {open && <section aria-labelledby="licence-h">
         <h2 class="h2" id="licence-h">Copyright</h2>
         <p class="lic">{licenceName(summary.licence)}</p>
         {evidence && (
@@ -145,7 +159,7 @@ const units = count ? `${count.toLocaleString('en')} ${paged ? (count === 1 ? 'p
             <figcaption><a class="link" href={evidence.url} rel="noopener">{hostOf(evidence.url)}</a><span>{formatDate(evidence.observed_at)}</span></figcaption>
           </figure>
         )}
-      </section>
+      </section>}
     </aside>
   </div>
 </article>
