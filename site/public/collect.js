@@ -1,15 +1,17 @@
-// Saved: Favorites and named collections of links, kept in this browser (localStorage) and
-// nowhere else. Loaded only when someone presses Save or opens /collections; the layout's
-// click handler imports it. A collection holds a link and a label, never a copy of the text.
+// Saved: Favorites and named collections of links, and marks, kept in this browser
+// (localStorage) and nowhere else. Loaded only when someone presses Save or Mark or opens
+// /collections. A collection holds a link and a label, never a copy of the text; a mark holds the
+// words someone selected in the reader (open text only), their citation and a link to the spot.
 const KEY = 'lectern.saved';
 const FAV = 'fav';
 
+const MARK_MAX = 1000;
 const load = () => {
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && Array.isArray(s.lists)) return s;
-  } catch {}
-  return { lists: [{ id: FAV, name: 'Favorites', items: [] }] };
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (!s || !Array.isArray(s.lists)) s = { lists: [{ id: FAV, name: 'Favorites', items: [] }] };
+  if (!Array.isArray(s.marks)) s.marks = [];
+  return s;
 };
 const store = (s) => {
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
@@ -20,7 +22,7 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 // /d/npnf2/04-x/r1/p362 -> npnf2:04-x/r1/p362
 const citeOf = (href) => href.replace(/^\/d\/([^/]+)\//, '$1:');
 
-css();
+if (typeof document !== 'undefined') css();
 
 // What a Save button stands for: its data-* if it has them, else the page it is on (the reader).
 function itemOf(button) {
@@ -30,6 +32,33 @@ function itemOf(button) {
 }
 const has = (s, href) => s.lists.some((l) => l.items.some((i) => i.href === href));
 export const mark = (button) => button.setAttribute('aria-pressed', String(has(load(), itemOf(button).href)));
+
+// Marks by book: the book with the latest mark first, each book's marks in reading order
+// (paragraphs, then pages, by number; the same place by when it was marked).
+export function byBook(marks) {
+  const books = new Map();
+  for (const m of marks) {
+    const key = m.cite.split('/')[0];
+    if (!books.has(key)) books.set(key, { title: m.title, by: m.by || '', latest: 0, marks: [] });
+    const b = books.get(key);
+    b.marks.push(m);
+    b.latest = Math.max(b.latest, m.at);
+  }
+  const place = (m) => { const a = m.cite.split('/')[2] || ''; return [a[0] || '', parseInt(a.slice(1), 10) || 0]; };
+  for (const b of books.values()) b.marks.sort((x, y) => { const [k1, n1] = place(x), [k2, n2] = place(y); return k1.localeCompare(k2) || n1 - n2 || x.at - y.at; });
+  return [...books.values()].sort((x, y) => y.latest - x.latest);
+}
+
+// ---- marks: words from the reader, newest first. The same words at the same place are kept once.
+export function addMark(m) {
+  const s = load();
+  const clean = markOk(m);
+  if (!clean) return false;
+  s.marks = s.marks.filter((x) => !(x.href === clean.href && x.text === clean.text));
+  s.marks.unshift({ ...clean, id: uid(), at: Date.now() });
+  store(s);
+  return true;
+}
 
 // ---- the picker: which collections this link is in
 let open = null;
@@ -110,8 +139,17 @@ export function page(root) {
   const draw = () => {
     const s = load();
     const count = s.lists.reduce((n, l) => n + l.items.length, 0);
+    const marks = s.marks.length;
     root.innerHTML = `
-      <header class="head"><h1 class="title">Saved</h1><p class="muted">${count ? `${count} ${count === 1 ? 'link' : 'links'} · ` : ''}On this device only</p></header>
+      <header class="head"><h1 class="title">Saved</h1><p class="muted">${[count && `${count} ${count === 1 ? 'link' : 'links'}`, marks && `${marks} ${marks === 1 ? 'mark' : 'marks'}`, 'On this device only'].filter(Boolean).join(' · ')}</p></header>
+      ${marks ? `
+        <section class="cl-sec" aria-label="Marks">
+          <div class="cl-head"><h2 class="h2">Marks</h2><span class="muted cl-n">${marks}</span></div>
+          ${byBook(s.marks).map((g) => `
+          <h3 class="cl-book">${esc(g.title)}${g.by ? `<span class="muted">${esc(g.by)}</span>` : ''}</h3>
+          <ul class="cl-items cl-marks">${g.marks.map((m) => `
+            <li><a href="${esc(m.href)}"><q class="mk">${esc(m.text)}${m.cut ? '…' : ''}</q><span class="sub">${esc(m.place || m.credit)}${m.cut ? ` · first ${MARK_MAX.toLocaleString('en')} characters` : ''}</span></a><button class="ib" data-do="unmark" data-mark="${esc(m.id)}" aria-label="Remove mark">${icon('close', false)}</button></li>`).join('')}</ul>`).join('')}
+        </section>` : ''}
       ${s.lists.map((l) => `
         <section class="cl-sec" data-id="${esc(l.id)}" aria-label="${esc(l.name)}">
           <div class="cl-head">
@@ -120,7 +158,7 @@ export function page(root) {
           </div>
           ${l.items.length ? `<ul class="cl-items">${l.items.map((i) => `
             <li><a href="${esc(i.href)}"><span class="name">${esc(i.title)}</span><span class="sub">${esc(i.sub)}</span><code class="cite">${esc(i.cite)}</code></a><button class="ib" data-do="remove" data-href="${esc(i.href)}" aria-label="Remove ${esc(i.title)}">${icon('close', false)}</button></li>`).join('')}</ul>`
-            : `<p class="muted cl-empty">${l.id === FAV && !count ? 'Nothing saved yet. Save a book, an article or a page from its record or the reader.' : 'Empty'}</p>`}
+            : `<p class="muted cl-empty">${l.id === FAV && !count ? (marks ? 'Nothing here yet. Save a book, an article or a page from its record or the reader.' : 'Nothing saved yet. Save a book, an article or a page from its record or the reader, or select words in the reader and Mark them.') : 'Empty'}</p>`}
         </section>`).join('')}
       <form class="cl-new cl-new-page"><input class="field" name="label" placeholder="New collection" aria-label="New collection" autocomplete="off" maxlength="80" /><button class="btn">Add</button></form>
       <p class="cl-io"><button class="btn btn-quiet" data-do="export">Export</button><button class="btn btn-quiet" data-do="import">Import</button><input type="file" accept=".json,application/json" hidden data-file /><span class="muted" data-io aria-live="polite">${esc(said)}</span></p>`;
@@ -130,6 +168,12 @@ export function page(root) {
     if (!b) return;
     if (b.dataset.do === 'export') return exportFile();
     if (b.dataset.do === 'import') return root.querySelector('[data-file]').click();
+    if (b.dataset.do === 'unmark') {
+      const s = load();
+      s.marks = s.marks.filter((m) => m.id !== b.dataset.mark);
+      store(s); draw();
+      return root.querySelector('[data-do="unmark"], [data-do="export"]')?.focus();
+    }
     const sec = b.closest('[data-id]');
     const s = load();
     const l = s.lists.find((x) => x.id === sec.dataset.id);
@@ -171,9 +215,13 @@ export function page(root) {
 }
 
 // ---- export and import: a JSON file of links and labels, so a reader can move or keep them
-function exportFile() {
+// Marks ride in the same file under "marks"; a file from before marks simply has none.
+export const exportData = () => {
   const s = load();
-  const blob = new Blob([JSON.stringify({ lectern_saved: 1, exported: new Date().toISOString(), lists: s.lists }, null, 1)], { type: 'application/json' });
+  return { lectern_saved: 1, exported: new Date().toISOString(), lists: s.lists, marks: s.marks };
+};
+function exportFile() {
+  const blob = new Blob([JSON.stringify(exportData(), null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `lectern-saved-${new Date().toISOString().slice(0, 10)}.json`;
@@ -187,15 +235,29 @@ function exportFile() {
 // Everything is escaped when drawn; the file's own markup and fields are never used as given.
 const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
 const pathOk = (h) => typeof h === 'string' && h.length < 600 && /^\/d\/[A-Za-z0-9._~%-]+\/[A-Za-z0-9._~%\/-]+$/.test(h) && !h.includes('//') && !h.includes('/../');
+// A mark's link is a reader address, with at most the words to highlight (?q=…).
+const markHrefOk = (h) => {
+  if (typeof h !== 'string' || h.length > 4000) return false;
+  const [path, query, ...rest] = h.split('?');
+  return !rest.length && pathOk(path) && (query === undefined || /^q=[A-Za-z0-9._~%!*'()-]*$/.test(query));
+};
+// The fields a mark keeps, cleaned: the same check for one made in the reader and one imported.
+const markOk = (m) => {
+  if (!m || typeof m !== 'object' || !markHrefOk(m.href)) return null;
+  const words = text(m.text, MARK_MAX + 1);
+  if (!words) return null;
+  const cite = citeOf(m.href.split('?')[0]);
+  return { text: words.slice(0, MARK_MAX), cut: !!m.cut || words.length > MARK_MAX, href: m.href, title: text(m.title, 300) || cite, by: text(m.by, 300), place: text(m.place, 100), credit: text(m.credit, 500) || cite, cite };
+};
 
-async function importFile(file) {
+export async function importFile(file) {
   if (file.size > 2_000_000) return 'That file is too large to be a Saved export.';
   let data;
   try { data = JSON.parse(await file.text()); } catch { return 'That file is not JSON.'; }
-  if (!data || typeof data !== 'object' || !Array.isArray(data.lists)) return 'That file is not a Saved export.';
+  if (!data || typeof data !== 'object' || !(Array.isArray(data.lists) || Array.isArray(data.marks))) return 'That file is not a Saved export.';
   const s = load();
-  let links = 0, lists = 0, skipped = 0;
-  for (const raw of data.lists.slice(0, 500)) {
+  let links = 0, lists = 0, skipped = 0, marks = 0;
+  for (const raw of (Array.isArray(data.lists) ? data.lists : []).slice(0, 500)) {
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.items)) { skipped++; continue; }
     const name = raw.id === FAV ? 'Favorites' : text(raw.name, 80);
     if (!name) { skipped++; continue; }
@@ -208,9 +270,17 @@ async function importFile(file) {
       links++;
     }
   }
+  for (const raw of (Array.isArray(data.marks) ? data.marks : []).slice(0, 5000)) {
+    const m = markOk(raw);
+    if (!m) { skipped++; continue; }
+    if (s.marks.some((x) => x.href === m.href && x.text === m.text)) continue;
+    s.marks.push({ ...m, id: uid(), at: Number.isFinite(raw.at) ? raw.at : Date.now() });
+    marks++;
+  }
+  s.marks.sort((a, b) => b.at - a.at);
   store(s);
   const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
-  return `Imported ${n(links, 'link')}${lists ? `, ${n(lists, 'new collection')}` : ''}${skipped ? `; ${skipped} skipped` : ''}.`;
+  return `Imported ${n(links, 'link')}${marks ? `, ${n(marks, 'mark')}` : ''}${lists ? `, ${n(lists, 'new collection')}` : ''}${skipped ? `; ${skipped} skipped` : ''}.`;
 }
 
 function css() {
@@ -249,6 +319,11 @@ function css() {
 .cl-items .name { font-weight: 500; }
 .cl-items .sub:empty { display: none; }
 .cl-items .sub { color: var(--ink-2); }
+.cl-marks .mk { quotes: '“' '”'; font: 400 var(--t-16)/var(--read-lh) var(--read); overflow-wrap: anywhere; }
+.cl-marks .sub { font-size: var(--t-14); }
+.cl-book { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); margin: var(--s-4) 0 var(--s-1); font: 500 var(--t-16)/1.3 var(--sans); }
+.cl-book .muted { font-weight: 400; font-size: var(--t-14); }
+.cl-head + .cl-book { margin-top: 0; }
 .cl-items .cite { color: var(--ink-3); font-size: var(--t-12); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cl-items .ib { margin-right: var(--s-3); }
 .cl-empty { padding-block: var(--s-2); }
