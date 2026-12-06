@@ -128,7 +128,7 @@ serves `/library` as written, with no redirect to a trailing slash.
   or M with words selected, keeps the words (the first 1,000 characters), the citation and a link
   to the spot on this device ([`src/lib/mark.ts`](src/lib/mark.ts)); the link highlights the words
   on their page or paragraph, and a selection across units links to the range. Marks are on the
-  Saved page, newest first, and in its export file under `marks` (a file from before marks has
+  Saved page by book (the book marked most recently first, its marks in page order), and in its export file under `marks` (a file from before marks has
   none, and still imports). A page read at its source has no bar, so its text is never kept.
 - **A document read at its source** (three quarters of the library) gets the same record,
   outline and search results. Its reader page shows where the place falls in the outline, the

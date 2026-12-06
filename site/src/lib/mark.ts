@@ -10,6 +10,8 @@ export interface Mark {
   cut: boolean;     // true when the selection was longer and only its start is kept
   href: string;     // the reader at the spot: one unit with ?q= (the words highlighted), or a range
   title: string;
+  by: string;       // the first two authors, as the record names them; '' when it names none
+  place: string;    // scan p. 10, ¶3, ¶3 to ¶5
   credit: string;   // the same citation Copy quote writes: Plato, “Euthyphro”, 1914, scan p. 6
   cite: string;     // arxiv:2305.15324/v2/p6 or …/b3-b5
 }
@@ -42,5 +44,5 @@ export function markOf(
   const one = start.anchor === end.anchor;
   const cite = `${ref}/${one ? start.anchor : `${start.anchor}-${end.anchor}`}`;
   const place = one ? start.label : `${start.label} to ${end.label}`;
-  return { text: kept, cut: kept.length < text.length, href: citePath(cite, one ? clip(kept, 300) : null), title: doc.title, credit: creditOf(doc, place), cite };
+  return { text: kept, cut: kept.length < text.length, href: citePath(cite, one ? clip(kept, 300) : null), title: doc.title, by: doc.authors.slice(0, 2).join(', '), place, credit: creditOf(doc, place), cite };
 }

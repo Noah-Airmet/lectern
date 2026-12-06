@@ -33,6 +33,22 @@ function itemOf(button) {
 const has = (s, href) => s.lists.some((l) => l.items.some((i) => i.href === href));
 export const mark = (button) => button.setAttribute('aria-pressed', String(has(load(), itemOf(button).href)));
 
+// Marks by book: the book with the latest mark first, each book's marks in reading order
+// (paragraphs, then pages, by number; the same place by when it was marked).
+export function byBook(marks) {
+  const books = new Map();
+  for (const m of marks) {
+    const key = m.cite.split('/')[0];
+    if (!books.has(key)) books.set(key, { title: m.title, by: m.by || '', latest: 0, marks: [] });
+    const b = books.get(key);
+    b.marks.push(m);
+    b.latest = Math.max(b.latest, m.at);
+  }
+  const place = (m) => { const a = m.cite.split('/')[2] || ''; return [a[0] || '', parseInt(a.slice(1), 10) || 0]; };
+  for (const b of books.values()) b.marks.sort((x, y) => { const [k1, n1] = place(x), [k2, n2] = place(y); return k1.localeCompare(k2) || n1 - n2 || x.at - y.at; });
+  return [...books.values()].sort((x, y) => y.latest - x.latest);
+}
+
 // ---- marks: words from the reader, newest first. The same words at the same place are kept once.
 export function addMark(m) {
   const s = load();
@@ -129,8 +145,10 @@ export function page(root) {
       ${marks ? `
         <section class="cl-sec" aria-label="Marks">
           <div class="cl-head"><h2 class="h2">Marks</h2><span class="muted cl-n">${marks}</span></div>
-          <ul class="cl-items cl-marks">${s.marks.map((m) => `
-            <li><a href="${esc(m.href)}"><q class="mk">${esc(m.text)}${m.cut ? '…' : ''}</q><span class="sub">${esc(m.credit)}${m.cut ? ` · first ${MARK_MAX.toLocaleString('en')} characters` : ''}</span></a><button class="ib" data-do="unmark" data-mark="${esc(m.id)}" aria-label="Remove mark">${icon('close', false)}</button></li>`).join('')}</ul>
+          ${byBook(s.marks).map((g) => `
+          <h3 class="cl-book">${esc(g.title)}${g.by ? `<span class="muted">${esc(g.by)}</span>` : ''}</h3>
+          <ul class="cl-items cl-marks">${g.marks.map((m) => `
+            <li><a href="${esc(m.href)}"><q class="mk">${esc(m.text)}${m.cut ? '…' : ''}</q><span class="sub">${esc(m.place || m.credit)}${m.cut ? ` · first ${MARK_MAX.toLocaleString('en')} characters` : ''}</span></a><button class="ib" data-do="unmark" data-mark="${esc(m.id)}" aria-label="Remove mark">${icon('close', false)}</button></li>`).join('')}</ul>`).join('')}
         </section>` : ''}
       ${s.lists.map((l) => `
         <section class="cl-sec" data-id="${esc(l.id)}" aria-label="${esc(l.name)}">
@@ -229,7 +247,7 @@ const markOk = (m) => {
   const words = text(m.text, MARK_MAX + 1);
   if (!words) return null;
   const cite = citeOf(m.href.split('?')[0]);
-  return { text: words.slice(0, MARK_MAX), cut: !!m.cut || words.length > MARK_MAX, href: m.href, title: text(m.title, 300) || cite, credit: text(m.credit, 500) || cite, cite };
+  return { text: words.slice(0, MARK_MAX), cut: !!m.cut || words.length > MARK_MAX, href: m.href, title: text(m.title, 300) || cite, by: text(m.by, 300), place: text(m.place, 100), credit: text(m.credit, 500) || cite, cite };
 };
 
 export async function importFile(file) {
@@ -303,6 +321,9 @@ function css() {
 .cl-items .sub { color: var(--ink-2); }
 .cl-marks .mk { quotes: '“' '”'; font: 400 var(--t-16)/var(--read-lh) var(--read); overflow-wrap: anywhere; }
 .cl-marks .sub { font-size: var(--t-14); }
+.cl-book { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); margin: var(--s-4) 0 var(--s-1); font: 500 var(--t-16)/1.3 var(--sans); }
+.cl-book .muted { font-weight: 400; font-size: var(--t-14); }
+.cl-head + .cl-book { margin-top: 0; }
 .cl-items .cite { color: var(--ink-3); font-size: var(--t-12); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cl-items .ib { margin-right: var(--s-3); }
 .cl-empty { padding-block: var(--s-2); }

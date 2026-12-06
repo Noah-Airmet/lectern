@@ -66,7 +66,7 @@ describe('mark', () => {
   const doc = { authors: ['Brigham Young'], org: null, published: '1854-04-06', title: 'Journal of Discourses, Volume 1' };
   it('keeps the words, the citation and a link that highlights them', () => {
     const m = markOf('  the  glory of God\nis intelligence ', doc, 'jod:01/r1', { anchor: 'p12', label: 'p. 6 (scan p. 12)' });
-    expect(m).toMatchObject({ text: 'the glory of God is intelligence', cut: false, cite: 'jod:01/r1/p12', title: doc.title });
+    expect(m).toMatchObject({ text: 'the glory of God is intelligence', cut: false, cite: 'jod:01/r1/p12', title: doc.title, by: 'Brigham Young', place: 'p. 6 (scan p. 12)' });
     expect(m.href).toBe('/d/jod/01/r1/p12?q=the%20glory%20of%20God%20is%20intelligence');
     expect(m.credit).toBe('Young, “Journal of Discourses, Volume 1”, 1854, p. 6 (scan p. 12)');
   });
@@ -116,6 +116,14 @@ describe('Saved: marks in the export file', () => {
     expect(await saved.importFile(file(older))).toBe('Imported 1 link.');
     expect(saved.exportData().marks).toHaveLength(2);
     expect(saved.exportData().lists[0].items[0].href).toBe('/d/loeb/plato');
+  });
+
+  it('groups marks by book, the latest book first, each in reading order', () => {
+    const m = (cite: string, at: number, title = 'Euthyphro', by = 'Plato') => ({ cite, at, title, by });
+    const groups = saved.byBook([m('a:x/r1/p12', 1), m('b:y/r1/b3-b5', 2, 'Discourses', ''), m('a:x/r1/p2', 3), m('a:x/r1/p12', 4), m('b:y/r1/b1', 0, 'Discourses', '')]);
+    expect(groups.map((g: any) => [g.title, g.by])).toEqual([['Euthyphro', 'Plato'], ['Discourses', '']]);
+    expect(groups[0].marks.map((x: any) => [x.cite, x.at])).toEqual([['a:x/r1/p2', 3], ['a:x/r1/p12', 1], ['a:x/r1/p12', 4]]);
+    expect(groups[1].marks.map((x: any) => x.cite)).toEqual(['b:y/r1/b1', 'b:y/r1/b3-b5']);
   });
 
   it('skips a mark whose link is not a reader address here, and caps its words', async () => {
