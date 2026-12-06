@@ -15,6 +15,8 @@ export interface DocumentCard {
   versions: VersionSummary[]; tier: Tier; licence: string; anchor_kind: 'page' | 'block';
   fidelity: string; unit_count: number; outline: OutlineItem[];
   licence_evidence?: LicenceEvidence | null; summary?: string | null;
+  /** Which scan pages stand on the left in a two-page view (build/spread.py); absent on older cards. */
+  spread?: 'even' | 'odd' | null;
 }
 export type Word = [number, number, number, number, number, number];
 export interface UnitText {

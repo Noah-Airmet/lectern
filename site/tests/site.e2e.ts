@@ -10,7 +10,8 @@ test.describe('reader', () => {
     await expect(page.locator('[data-qstatus] .state')).toHaveText('On p. 6');
     await expect(page.locator('#p6 .hl')).toHaveCount(1);
     await expect(page.locator('#p6 .hl')).toBeInViewport();
-    await expect(page.locator('[data-goto] input')).toHaveValue('6');
+    // one page, or "6–7" when the window is wide enough for two
+    await expect(page.locator('[data-goto] input')).toHaveValue(/^6(–7)?$/);
   });
 
   test('has a selectable text layer that matches the page text', async ({ page }) => {

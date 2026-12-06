@@ -3,7 +3,8 @@
     uv run --group fixtures --group build python site/scripts/make_data.py
 
 Writes `site/.data/` in the layout of a snapshot's `public/` (docs/ARCHITECTURE.md
-section 7): document cards, unit text with layout, page images at 800 and 1600 px. Not
+section 7): document cards (with `spread`, as build/snapshot.py adds it), unit text with
+layout, page images at 800 and 1600 px. Not
 committed, and not copied into a build: the site reads it where a real snapshot's `public/`
 would be (SAFETYPAGE_PUBLIC_DIR), and the host serves it at /data.
 """
@@ -125,6 +126,10 @@ def main() -> None:
     load_bundles(corpus, FIXTURES / "bundles")
     add_missing_words(corpus)
     public_tree(corpus)
+    sys.path.insert(0, str(SITE.parent / "build"))
+    from spread import stamp  # noqa: PLC0415  (build/ is not a package)
+
+    print("spread:", stamp(DATA), "cards")
 
 
 if __name__ == "__main__":

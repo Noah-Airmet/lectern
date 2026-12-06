@@ -4,6 +4,8 @@
 
 The snapshot lands in ``<work>/snapshots/<id>``. Page images are rendered once per PDF into
 ``<work>/cache/pages`` and reused by later snapshots. There is no dense (embedding) arm yet.
+Each book's card then gets ``spread``, how its pages pair in the reader's two-page view
+(``build/spread.py``).
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ import argparse
 from pathlib import Path
 
 from safetypage.build.snapshot import build_snapshot
+from spread import stamp
 
 SITE = "https://lectern.restorationcommons.org"
 
@@ -34,6 +37,8 @@ def main() -> None:
         workers=args.workers,
         log=lambda m: print(m, flush=True),
     )
+    stamped = stamp(args.work / "snapshots" / args.snapshot_id / "public")
+    print(f"spread: {stamped} cards", flush=True)
     print(manifest.model_dump_json(indent=2))
 
 
