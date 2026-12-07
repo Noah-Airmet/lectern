@@ -21,7 +21,7 @@ const HOME = 'https://restorationcommons.org/';
 
 const SITES = [
   { key: 'pulpit',    glass: '#e2493a', name: 'Pulpit',            kind: 'Every General Conference talk since 1830',   url: 'https://pulpit.restorationcommons.org/' },
-  { key: 'lectern',   glass: '#2fb277', name: 'Lectern',           kind: 'A public-domain library your AI can cite',   url: 'https://lectern.restorationcommons.org/' },
+  { key: 'lectern',   glass: '#2fb277', name: 'Lectern',           kind: 'A library your AI can search and cite',    url: 'https://lectern.restorationcommons.org/' },
   { key: 'telos',     glass: '#4b7df0', name: 'Telos',             kind: 'A journal for emerging writers in Mormon studies', url: 'https://telos.restorationcommons.org/' },
   { key: 'boylan',    glass: '#8f66dc', name: 'Beat the Scholars', kind: 'A timed quiz, hosted by scholars', url: 'https://scholargame.restorationcommons.org/' },
   { key: 'refrain',   glass: '#f0a02a', name: 'Refrain',           kind: 'One teaching through every Conference sermon', url: 'https://refrain.restorationcommons.org/' },
@@ -56,7 +56,7 @@ css.replaceSync(`
   svg { width: 21px; height: 26px; display: block; flex: none; }
   .lead { fill: none; stroke: currentColor; stroke-width: 1.15; opacity: .6; }
   .label { white-space: nowrap; }
-  .more { appearance: none; border: 0; background: none; cursor: pointer; padding: 6px 4px; margin: -6px 0;
+  .more { appearance: none; border: 0; background: none; cursor: pointer; padding: 7px; margin: -7px -3px; /* 24px target (WCAG 2.2) */
     border-radius: 6px; display: inline-flex; opacity: .6; }
   .more:hover, .more[aria-expanded="true"] { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
   .more svg { width: 10px; height: 10px; }
