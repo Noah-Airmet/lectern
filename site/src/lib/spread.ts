@@ -67,3 +67,10 @@ export function typedPage(value: string, count: number): number {
   const m = /\d+/.exec(value);
   return Math.min(Math.max(1, m ? Number(m[0]) : 1), count);
 }
+
+/** The pages a page turn from page n lands on, in order; none at the first or last page or spread. */
+export function turnTo(n: number, dir: 1 | -1, spread: Spread | null, count: number): number[] {
+  const k = step(n, dir, spread, count), here = pairOf(n, spread, count);
+  if (k === here[0] || (dir > 0 && k <= n)) return [];
+  return pairOf(k, spread, count).filter(Boolean);
+}

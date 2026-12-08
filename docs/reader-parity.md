@@ -21,6 +21,9 @@ and quick wins 1, 2, 3, 5 and 6 below, with the selection bar given the GSA's lo
 `20-*` to `24-*` in [`reader-parity-shots/`](reader-parity-shots/). Check it with
 `node site/scripts/spread.mjs <base> <outDir>`.
 
+**Round 2** (the `feature/reader-parity-2` branch): page by page with the page turn, the pages
+bar, the star and Bookmark, and the rest of the GSA's bars and panels. See [Round 2](#round-2-page-flipping-the-pages-bar-the-star-and-bookmark).
+
 ## The short version
 
 The GSA reader is a skin over PDF.js and has grown a full set of reading controls. Lectern's
@@ -187,3 +190,95 @@ the pairing. About a day.
 7. **Phone margins**: the GSA's gutter or Lectern's edge-to-edge pages.
 8. **GSA-side changes** that come out of this: add Copy quote to the GSA's selection bar, and say
    so when a link names a page past the end instead of opening page 1.
+
+## Round 2: page flipping, the pages bar, the star and Bookmark
+
+Tyler, after round 1: "you can't flip through pages like on GSA, there isn't a pages bar at the
+bottom, the save button looks different, the bookmark this page isn't there (I think save should
+stay a star and there should be a bookmark button right next to it). Just check everything
+starting with these."
+
+**How it was checked.** The public GSA (corpus.restorationcommons.org) now asks for a sign-in, so
+the GSA side was a temporary local copy of `gsa-dash` on `homelab` (sign-in off, its own port,
+caches in `/tmp`), opened at `/b/volume-20-c32f/40`. Lectern was the built branch (snapshot
+2026.11.8, the API at lectern-api.restorationcommons.org). Both were opened at JoD 20 page 40 at
+1440×900 and 390×844 (touch, 2×) in the installed Chrome on 8 December 2026, along with every
+panel, menu and state below, plus one Church link-only page
+(`/d/church/a-blessing-to-the-mission-a-blessing-to-the-mission/v1/b3`). Pictures: `30-*` to
+`41-*` in [`reader-parity-shots/`](reader-parity-shots/). `30-before-lectern` is main before this
+round, `30-gsa` the GSA and `30-after-lectern` this branch.
+
+**Checks:** `npm run unit` (the page-turn arithmetic, page-by-page steps, the slider, Go to page,
+and the star, bookmarks and their export in `tests/turn.test.ts`); and in a browser
+`node site/scripts/flip.mjs <base> <outDir>` (page by page, the slider, the star, bookmarks, Saved
+export and import, reduced motion, link-only), `spread.mjs` and `marks.mjs`.
+
+### Changed
+
+**Reading page by page** (`31-*`, `32-*`). View → Reading: Scroll or Page by page, kept on the
+device (`lectern.flow`), in Single, Two pages and Auto. Page by page shows one page or one spread
+between the bars and turns with the GSA's paper page turn (`src/scripts/pageturn.ts`, a port of
+the GSA's `wirePageTurns`; the arithmetic in `src/lib/turn.ts`): drag from the outer quarter of a
+page with a mouse, swipe or drag on a touch screen, a two-finger trackpad swipe, the side buttons
+(desktop), and ←/→, n/p, j/k, Space, PgUp/PgDn, Home/End. A held key flips straight through. A
+tap in the middle shows or hides the bars. With reduced motion the page changes with no fold. The
+text layer, Mark, a quote's highlight and the address (`…/p42`) work as in scrolling.
+
+**The pages bar** (`30-*`, `39-*`). A bottom bar like the GSA's: Contents on the left, the slider
+with a tag naming the page (and its section) as you drag, bookmark ticks on the track, then the
+section and the page button on the right ("40–41 / 380", or "p. 331 · 361 / 1498" when the printed
+number differs), which opens Go to page. On a phone, View → Scrubber picks the bar or a floating
+page button, as on the GSA. The bars hide as you scroll down (or tap the middle of the page, or
+press Esc) and come back on scrolling up, at an edge with the mouse, or with Esc again. A hairline
+under the top bar shows how far through the book you are.
+
+**The top bar** (`30-*`). The GSA's order and look: back on the left, the title in the middle (with
+the authors), then star, bookmark, search, View (phones only; on a desktop it's More → Display, as
+on the GSA) and More. 58 px, frosted, the same icon plates.
+
+**Save is a star; Bookmark beside it** (`33-*`, `38-*`, `40-*`). The star is the GSA's
+("Favorite" / "Favorited", empty or filled): one press puts the book in Favorites on the device's
+Saved page, one more takes it out. Lectern's own device collections stay in More → Add to
+collection…. The bookmark button beside it is "Bookmark this page" / "Remove the bookmark", as is
+More's item and the B key (the GSA's wording and key; a web article says "paragraph"). A spread
+counts as bookmarked when either page is. Bookmarks are on the device (`lectern.saved`,
+`bookmarks`), shown on Saved under their book with the page, removable there or in the reader's
+Contents → Bookmarks tab, opened to their page, and carried in Saved's Export and Import (an older
+export still imports).
+
+**View** (`35-*`). The GSA's rows: Page (Paper / Sepia / Night; Light / Sepia / Dark on phones),
+Layout (not on phones, as on the GSA; the 2 key still switches), Reading, Scrubber (phones) and
+Zoom (−, Width / Page, +, and the percentage). Kept on the device.
+
+**More** (`34-*`). Display, Bookmark this page, Add to collection…, Copy link to this page, Copy
+citation, Download (was "Download PDF"), Full screen; Search in this book on phones (the search
+icon moves into More there, as on the GSA).
+
+**Go to page** (`36-*`). The GSA's sheet: one box, a list of matches as you type (a printed page
+first, then the scan page), and the range as the hint ("1–380", or "A printed page number, or PDF
+page 1–N" when they differ).
+
+**Contents panel** (`37-*`, `38-*`). The GSA's side panel (a sheet on phones) with tabs Contents,
+Pages (thumbnails, from the 800 px page images, lazily) and Bookmarks. A tab with nothing behind
+it is hidden (JoD 20 has no outline in Lectern, so its panel opens on Pages).
+
+**Smaller ones.** The cited page now lands right under the top bar (the GSA's place) rather than
+10 px lower. Phones get the GSA's 20 px gutter instead of edge-to-edge pages. The page picture's
+`sizes` follow the drawn width, so zooming loads the 1600 px image when it's needed. A loading line runs under the top bar while the book
+opens, as on the GSA.
+
+### Left different, on purpose
+
+- **The GSA's Read (text view), sidebar toggle, find-in-book panel.** The task kept the reader to
+  what Lectern has; the search icon opens Lectern's own search scoped to the book
+  (`/search?doc=`) instead of a find panel.
+- **Sign-in, account sync, the GSA's account collections, the Librarian, audiobooks, Drive links,
+  open-book tabs, Make an audiobook, Copy Drive link, Open in Drive / a new tab.** Out of scope.
+- **Page shape.** The GSA's PDF of JoD 20 has a tighter page box than Lectern's scan pictures, so
+  its pages look a little wider at the same height. Both fit the page between the bars.
+- **Light pages on a dark site.** Lectern stays dark-only; the page tone filters the page pictures
+  only, as on the GSA.
+- **Text and link-only pages.** These have no page pictures, so there is no pages bar, View, page
+  by page or Go to page. They get the same top bar with the star and Bookmark ("Bookmark this
+  paragraph"), and Contents when there is an outline. A link-only page stays link-only: no page
+  pictures and no Mark (`41-*`).

@@ -11,7 +11,7 @@ test.describe('reader', () => {
     await expect(page.locator('#p6 .hl')).toHaveCount(1);
     await expect(page.locator('#p6 .hl')).toBeInViewport();
     // one page, or "6–7" when the window is wide enough for two
-    await expect(page.locator('[data-goto] input')).toHaveValue(/^6(–7)?$/);
+    await expect(page.locator('[data-pg]')).toHaveText(/^6(–7)? \/ \d+$/);
   });
 
   test('has a selectable text layer that matches the page text', async ({ page }) => {
@@ -27,8 +27,9 @@ test.describe('reader', () => {
 
   test('goes to a page and keeps the address on the page in view', async ({ page }) => {
     await page.goto(PAGE6);
-    await page.locator('[data-goto] input').fill('12');
-    await page.locator('[data-goto] input').press('Enter');
+    await page.locator('[data-pg]').click();
+    await page.locator('[data-gq]').fill('12');
+    await page.locator('[data-gq]').press('Enter');
     await expect(page).toHaveURL(/\/v2\/p12$/);
   });
 

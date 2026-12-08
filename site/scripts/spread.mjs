@@ -1,6 +1,6 @@
 // The page reader's layouts, end to end in a real browser at desktop and phone width: Auto (two
-// pages on a wide landscape window, one on a phone), Single and Two pages from View and the 2 key,
-// kept on the device; the spread's pairing, size and page box; turning by a spread; the landing
+// pages on a wide landscape window, one on a phone), Single and Two pages from View (More → Display
+// on a desktop; on a phone, as on the GSA, View has no Layout row and the 2 key does it), kept on the device; the spread's pairing, size and page box; turning by a spread; the landing
 // under the bar; and Mark and a quote's highlight on the right-hand page of a spread.
 // Saves screenshots of each layout, the View panel, the More menu and the selection bar.
 //   node scripts/spread.mjs <base> <outDir>
@@ -27,7 +27,7 @@ for (const [name, size, touch] of [['1440', { width: 1440, height: 900 }, false]
     const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
     await (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
   };
-  const box = () => page.locator('[data-goto] input').inputValue();
+  const box = async () => (await page.locator('[data-pg]').textContent()).split(' / ')[0];
   const path = () => page.evaluate(() => location.pathname.split('/').pop());
   const state = () => page.evaluate(() => {
     const r = (id) => { const b = document.getElementById(id)?.getBoundingClientRect(); return b && { left: b.left, top: b.top, width: b.width, height: b.height }; };
@@ -39,9 +39,20 @@ for (const [name, size, touch] of [['1440', { width: 1440, height: 900 }, false]
     await page.locator(`#${anchor} [data-textlayer] span`).first().waitFor();
     await page.waitForTimeout(500);
   };
+  const openView = async () => {
+    if (touch) await press(page.locator('[data-viewbtn]'));
+    else { await press(page.locator('[data-morebtn]')); await press(page.locator('[data-do="display"]')); }
+    await page.locator('[data-pop="view"]').waitFor();
+    await page.waitForTimeout(300);
+  };
   const layoutTo = async (which) => {
-    await press(page.locator('[data-view] summary'));
-    await page.locator('[data-view] .rpop-body').waitFor();
+    if (touch) {   // no Layout row on a phone: the 2 key flips single and two
+      if (which === 'auto') { await page.evaluate(() => localStorage.setItem('lectern.layout', 'auto')); await open('p40'); return; }
+      if ((which === 'double') !== Boolean(await page.locator('.desk.two').count())) await page.keyboard.press('2');
+      await page.waitForTimeout(300);
+      return;
+    }
+    await openView();
     await press(page.locator(`[data-layout="${which}"]`));
     assert.equal(await page.locator(`[data-layout="${which}"]`).getAttribute('aria-checked'), 'true');
     await page.keyboard.press('Escape');
@@ -53,24 +64,23 @@ for (const [name, size, touch] of [['1440', { width: 1440, height: 900 }, false]
   let s = await state();
   const wide = name === '1440';
   assert.equal(s.two, wide, `auto at ${name}`);
-  assert.ok(near(s.p40.top, s.bar + s.gap, 2), `p. 40 lands just under the bar (${s.p40.top} vs ${s.bar} + ${s.gap})`);
+  assert.ok(near(s.p40.top, s.bar, 2), `p. 40 lands right under the bar, as on the GSA (${s.p40.top} vs ${s.bar})`);
   if (wide) {
     assert.equal(await box(), '40–41');
     assert.ok(near(s.p40.top, s.p41.top) && near(s.p40.width, s.p41.width), 'p. 40 and p. 41 side by side, the same size');
     assert.ok(near(s.p41.left - (s.p40.left + s.p40.width), s.gap), 'a narrow gap between them');
-    assert.ok(s.p40.height <= s.h - s.bar - 2 * s.gap + 1, 'the spread fits under the bar');
+    assert.ok(s.p40.height <= s.h - 2 * s.bar + 1, 'the spread fits between the bars');
     assert.ok(s.p40.width <= (s.w - s.gap) / 2, 'each page at most half the room');
-    assert.equal(s.sizes, '50vw');
+    assert.equal(s.sizes, `${Math.ceil(s.p40.width)}px`);
   } else {
     assert.equal(await box(), '40');
     assert.ok(s.p41.top > s.p40.top + s.p40.height, 'p. 41 under p. 40');
-    assert.match(s.sizes, /100vw/);
+    assert.equal(s.sizes, `${Math.ceil(s.p40.width)}px`);
   }
   await page.screenshot({ path: `${out}/auto-w${name}.png` });
 
   // Two pages, from View; on a phone too, as on the GSA. Kept on the device.
-  await press(page.locator('[data-view] summary'));
-  await page.locator('[data-view] .rpop-body').waitFor();
+  await openView();
   await page.screenshot({ path: `${out}/view-panel-w${name}.png` });
   await page.keyboard.press('Escape');
   await layoutTo('double');
@@ -93,7 +103,7 @@ for (const [name, size, touch] of [['1440', { width: 1440, height: 900 }, false]
   assert.equal(await box(), '2–3');
   assert.equal(await path(), 'p2');
 
-  // Turning moves by a spread: keys, and the buttons by the page box on a desktop.
+  // Turning moves by a spread: the keys.
   await open('p40');
   await page.keyboard.press('n');
   await page.waitForTimeout(300);
@@ -101,13 +111,7 @@ for (const [name, size, touch] of [['1440', { width: 1440, height: 900 }, false]
   await page.keyboard.press('ArrowLeft');
   await page.waitForTimeout(300);
   assert.deepEqual([await box(), await path()], ['40–41', 'p40']);
-  if (wide) {
-    await press(page.locator('[data-turn="1"]'));
-    await page.waitForTimeout(300);
-    assert.equal(await box(), '42–43');
-    await press(page.locator('[data-turn="-1"]'));
-    await page.waitForTimeout(300);
-  }
+  // (The side buttons are page by page only, as on the GSA: scripts/flip.mjs presses them.)
   // G and a right-hand page: its row, and the box names both pages.
   await page.keyboard.press('g');
   await page.keyboard.type('101');
@@ -158,15 +162,16 @@ for (const [name, size, touch] of [['1440', { width: 1440, height: 900 }, false]
   s = await state();
   assert.equal(s.two, false);
   assert.equal(await box(), '40');
-  assert.ok(near(s.p40.top, s.bar + s.gap, 2), 'one page lands just under the bar');
+  assert.ok(near(s.p40.top, s.bar, 2), 'one page lands right under the bar');
   await page.screenshot({ path: `${out}/single-w${name}.png` });
   await layoutTo('auto');
   assert.equal((await state()).two, wide, 'auto again');
 
   // More: the link to this page and its citation.
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
-  await press(page.locator('[data-more] summary'));
-  await page.locator('[data-more] .rpop-body').waitFor();
+  await press(page.locator('[data-morebtn]'));
+  await page.locator('[data-pop="more"]').waitFor();
+  await page.waitForTimeout(300);
   await page.screenshot({ path: `${out}/more-menu-w${name}.png` });
   await press(page.locator('[data-do="cite"]'));
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'jod:20/r1/p40');
