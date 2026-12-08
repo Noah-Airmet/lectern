@@ -10,7 +10,9 @@ const load = () => {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(KEY)); } catch {}
   if (!s || !Array.isArray(s.lists)) s = { lists: [{ id: FAV, name: 'Favorites', items: [] }] };
+  if (!s.lists.some((l) => l.id === FAV)) s.lists.unshift({ id: FAV, name: 'Favorites', items: [] });
   if (!Array.isArray(s.marks)) s.marks = [];
+  if (!Array.isArray(s.bookmarks)) s.bookmarks = [];
   return s;
 };
 const store = (s) => {
@@ -58,6 +60,44 @@ export function addMark(m) {
   s.marks.unshift({ ...clean, id: uid(), at: Date.now() });
   store(s);
   return true;
+}
+
+// ---- the star: a book in Favorites, one press (the reader's bar, as the GSA's star)
+export const isFavorite = (href) => load().lists.find((l) => l.id === FAV).items.some((i) => i.href === href);
+export function toggleFavorite(item) {
+  const s = load();
+  const fav = s.lists.find((l) => l.id === FAV);
+  const at = fav.items.findIndex((i) => i.href === item.href);
+  if (at >= 0) fav.items.splice(at, 1);
+  else {
+    if (!pathOk(item.href)) return false;
+    fav.items.unshift({ href: item.href, title: text(item.title, 300) || citeOf(item.href), sub: text(item.sub, 300), cite: citeOf(item.href), at: Date.now() });
+  }
+  store(s);
+  return at < 0;
+}
+
+// ---- bookmarks: a page (or a paragraph) in a book, as the GSA's "Bookmark this page". A bookmark
+// is the place's reader address, the book's title and byline, and the place as the reader names it.
+export const bookmarks = () => load().bookmarks;
+/** The bookmark on any of these places (two pages side by side are bookmarked when either is). */
+export const bookmarkAt = (hrefs) => load().bookmarks.find((b) => hrefs.includes(b.href)) ?? null;
+export function addBookmark(b) {
+  const clean = bookmarkOk(b);
+  if (!clean) return null;
+  const s = load();
+  s.bookmarks = s.bookmarks.filter((x) => x.href !== clean.href);
+  const made = { ...clean, id: uid(), at: Date.now() };
+  s.bookmarks.unshift(made);
+  store(s);
+  return made;
+}
+export function removeBookmark(id) {
+  const s = load();
+  const before = s.bookmarks.length;
+  s.bookmarks = s.bookmarks.filter((b) => b.id !== id);
+  store(s);
+  return s.bookmarks.length < before;
 }
 
 // ---- the picker: which collections this link is in
@@ -140,8 +180,17 @@ export function page(root) {
     const s = load();
     const count = s.lists.reduce((n, l) => n + l.items.length, 0);
     const marks = s.marks.length;
+    const pages = s.bookmarks.length;
     root.innerHTML = `
-      <header class="head"><h1 class="title">Saved</h1><p class="muted">${[count && `${count} ${count === 1 ? 'link' : 'links'}`, marks && `${marks} ${marks === 1 ? 'mark' : 'marks'}`, 'On this device only'].filter(Boolean).join(' · ')}</p></header>
+      <header class="head"><h1 class="title">Saved</h1><p class="muted">${[count && `${count} ${count === 1 ? 'link' : 'links'}`, pages && `${pages} ${pages === 1 ? 'bookmark' : 'bookmarks'}`, marks && `${marks} ${marks === 1 ? 'mark' : 'marks'}`, 'On this device only'].filter(Boolean).join(' · ')}</p></header>
+      ${pages ? `
+        <section class="cl-sec" aria-label="Bookmarks" data-bookmarks>
+          <div class="cl-head"><h2 class="h2">Bookmarks</h2><span class="muted cl-n">${pages}</span></div>
+          ${byBook(s.bookmarks).map((g) => `
+          <h3 class="cl-book">${esc(g.title)}${g.by ? `<span class="muted">${esc(g.by)}</span>` : ''}</h3>
+          <ul class="cl-items cl-bm">${g.marks.map((b) => `
+            <li><a href="${esc(b.href)}">${icon('bookmark')}<span class="name">${esc(b.place || b.cite)}</span><code class="cite">${esc(b.cite)}</code></a><button class="ib" data-do="unbookmark" data-bookmark="${esc(b.id)}" aria-label="Remove the bookmark">${icon('close', false)}</button></li>`).join('')}</ul>`).join('')}
+        </section>` : ''}
       ${marks ? `
         <section class="cl-sec" aria-label="Marks">
           <div class="cl-head"><h2 class="h2">Marks</h2><span class="muted cl-n">${marks}</span></div>
@@ -158,7 +207,7 @@ export function page(root) {
           </div>
           ${l.items.length ? `<ul class="cl-items">${l.items.map((i) => `
             <li><a href="${esc(i.href)}"><span class="name">${esc(i.title)}</span><span class="sub">${esc(i.sub)}</span><code class="cite">${esc(i.cite)}</code></a><button class="ib" data-do="remove" data-href="${esc(i.href)}" aria-label="Remove ${esc(i.title)}">${icon('close', false)}</button></li>`).join('')}</ul>`
-            : `<p class="muted cl-empty">${l.id === FAV && !count ? (marks ? 'Nothing here yet. Save a book, an article or a page from its record or the reader.' : 'Nothing saved yet. Save a book, an article or a page from its record or the reader, or select words in the reader and Mark them.') : 'Empty'}</p>`}
+            : `<p class="muted cl-empty">${l.id === FAV && !count ? (marks || pages ? 'Nothing here yet. Star a book in the reader, or Save it from its record.' : 'Nothing saved yet. Star a book in the reader or Save it from its record, bookmark a page, or select words in the reader and Mark them.') : 'Empty'}</p>`}
         </section>`).join('')}
       <form class="cl-new cl-new-page"><input class="field" name="label" placeholder="New collection" aria-label="New collection" autocomplete="off" maxlength="80" /><button class="btn">Add</button></form>
       <p class="cl-io"><button class="btn btn-quiet" data-do="export">Export</button><button class="btn btn-quiet" data-do="import">Import</button><input type="file" accept=".json,application/json" hidden data-file /><span class="muted" data-io aria-live="polite">${esc(said)}</span></p>`;
@@ -173,6 +222,11 @@ export function page(root) {
       s.marks = s.marks.filter((m) => m.id !== b.dataset.mark);
       store(s); draw();
       return root.querySelector('[data-do="unmark"], [data-do="export"]')?.focus();
+    }
+    if (b.dataset.do === 'unbookmark') {
+      removeBookmark(b.dataset.bookmark);
+      draw();
+      return root.querySelector('[data-do="unbookmark"], [data-do="export"]')?.focus();
     }
     const sec = b.closest('[data-id]');
     const s = load();
@@ -215,10 +269,10 @@ export function page(root) {
 }
 
 // ---- export and import: a JSON file of links and labels, so a reader can move or keep them
-// Marks ride in the same file under "marks"; a file from before marks simply has none.
+// Marks and bookmarks ride in the same file under "marks" and "bookmarks"; an older file simply has none.
 export const exportData = () => {
   const s = load();
-  return { lectern_saved: 1, exported: new Date().toISOString(), lists: s.lists, marks: s.marks };
+  return { lectern_saved: 1, exported: new Date().toISOString(), lists: s.lists, bookmarks: s.bookmarks, marks: s.marks };
 };
 function exportFile() {
   const blob = new Blob([JSON.stringify(exportData(), null, 1)], { type: 'application/json' });
@@ -250,13 +304,28 @@ const markOk = (m) => {
   return { text: words.slice(0, MARK_MAX), cut: !!m.cut || words.length > MARK_MAX, href: m.href, title: text(m.title, 300) || cite, by: text(m.by, 300), place: text(m.place, 100), credit: text(m.credit, 500) || cite, cite };
 };
 
+// A bookmark is a reader address with a page or paragraph at its end, and nothing after it.
+const bookmarkOk = (b) => {
+  if (!b || typeof b !== 'object' || !pathOk(b.href) || !/\/[vr]\d+\/[pb]\d+$/.test(b.href)) return null;
+  const cite = citeOf(b.href);
+  return { href: b.href, cite, title: text(b.title, 300) || cite.split('/')[0], by: text(b.by, 300), place: text(b.place, 100) || cite.split('/').pop() };
+};
+
 export async function importFile(file) {
   if (file.size > 2_000_000) return 'That file is too large to be a Saved export.';
   let data;
   try { data = JSON.parse(await file.text()); } catch { return 'That file is not JSON.'; }
-  if (!data || typeof data !== 'object' || !(Array.isArray(data.lists) || Array.isArray(data.marks))) return 'That file is not a Saved export.';
+  if (!data || typeof data !== 'object' || !(Array.isArray(data.lists) || Array.isArray(data.marks) || Array.isArray(data.bookmarks))) return 'That file is not a Saved export.';
   const s = load();
-  let links = 0, lists = 0, skipped = 0, marks = 0;
+  let links = 0, lists = 0, skipped = 0, marks = 0, pages = 0;
+  for (const raw of (Array.isArray(data.bookmarks) ? data.bookmarks : []).slice(0, 5000)) {
+    const b = bookmarkOk(raw);
+    if (!b) { skipped++; continue; }
+    if (s.bookmarks.some((x) => x.href === b.href)) continue;
+    s.bookmarks.push({ ...b, id: uid(), at: Number.isFinite(raw.at) ? raw.at : Date.now() });
+    pages++;
+  }
+  s.bookmarks.sort((a, b) => b.at - a.at);
   for (const raw of (Array.isArray(data.lists) ? data.lists : []).slice(0, 500)) {
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.items)) { skipped++; continue; }
     const name = raw.id === FAV ? 'Favorites' : text(raw.name, 80);
@@ -280,7 +349,7 @@ export async function importFile(file) {
   s.marks.sort((a, b) => b.at - a.at);
   store(s);
   const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
-  return `Imported ${n(links, 'link')}${marks ? `, ${n(marks, 'mark')}` : ''}${lists ? `, ${n(lists, 'new collection')}` : ''}${skipped ? `; ${skipped} skipped` : ''}.`;
+  return `Imported ${n(links, 'link')}${pages ? `, ${n(pages, 'bookmark')}` : ''}${marks ? `, ${n(marks, 'mark')}` : ''}${lists ? `, ${n(lists, 'new collection')}` : ''}${skipped ? `; ${skipped} skipped` : ''}.`;
 }
 
 function css() {
@@ -324,6 +393,9 @@ function css() {
 .cl-book { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); margin: var(--s-4) 0 var(--s-1); font: 500 var(--t-16)/1.3 var(--sans); }
 .cl-book .muted { font-weight: 400; font-size: var(--t-14); }
 .cl-head + .cl-book { margin-top: 0; }
+.cl-bm a { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); align-items: center; }
+.cl-bm a .i { color: var(--accent); --icon-fill: currentColor; }
+.cl-bm .cite { grid-column: 2; }
 .cl-items .cite { color: var(--ink-3); font-size: var(--t-12); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cl-items .ib { margin-right: var(--s-3); }
 .cl-empty { padding-block: var(--s-2); }
