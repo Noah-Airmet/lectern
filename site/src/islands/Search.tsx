@@ -27,7 +27,7 @@ function Snippet({ hit }: { hit: Hit }) {
     at = e;
   }
   out.push(hit.snippet.slice(at));
-  return <p className="snippet">{out}</p>;
+  return <p className="snippet" title={hit.snippet}>{out}</p>;
 }
 
 // The grammar, for the ? on the home page: each example runs.
@@ -51,6 +51,24 @@ export default function Search({ documents, home }: { documents?: number; home?:
   const [status, setStatus] = useState<'idle' | 'working' | 'down'>('idle');
   const [message, setMessage] = useState('');
   const asked = useRef(0);
+  const tries = useRef<HTMLParagraphElement>(null);
+
+  // The examples that fit on the first line show; the rest are left out, never cut.
+  useEffect(() => {
+    const p = tries.current;
+    if (!p) return;
+    const fit = () => {
+      const kids = [...p.children] as HTMLElement[];
+      kids.forEach((k) => { k.hidden = false; });
+      const top = kids[0]?.offsetTop ?? 0;
+      kids.forEach((k) => { k.hidden = k.offsetTop > top; });
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(p);
+    fit();
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, [mode]);
 
   const run = async (q: string, f: Filters, cursor?: string) => {
     const set = Object.fromEntries(Object.entries(f).filter(([, v]) => v)) as Record<string, string>;
@@ -144,8 +162,8 @@ export default function Search({ documents, home }: { documents?: number; home?:
                 </div>
               </>
             : mode === 'search'
-            ? <p className="tries">{EXAMPLES.map((q) => <button type="button" key={q} onClick={() => submit(q)}>{q}</button>)}</p>
-            : <p className="tries"><button type="button" onClick={() => setQuery(CHECK_EXAMPLE)}>{CHECK_EXAMPLE}</button></p>}
+            ? <p className="tries" ref={tries}>{EXAMPLES.map((q) => <button type="button" key={q} onClick={() => submit(q)}>{q}</button>)}</p>
+            : <p className="tries" ref={tries}><button type="button" onClick={() => setQuery(CHECK_EXAMPLE)}>{CHECK_EXAMPLE}</button></p>}
         </div>
       </form>
       {filters.doc && <p className="within"><span>In <a className="link mono" href={citePath(filters.doc)}>{filters.doc}</a></span><button className="btn" onClick={() => pick('doc', '')}>Search everything</button></p>}

@@ -107,7 +107,7 @@ function start(root: HTMLElement, o: Opened) {
     <header class="rbar" data-rbar>
       <div class="rbar-in">
         <div class="rz l"><a class="rib" href="${recordHref}" aria-label="Back to the record" title="Back to the record">${icon('back')}</a><span class="rbackto">Record</span></div>
-        <div class="rplace"><b>${esc(doc.title)}</b>${by ? `<small>${esc(by)}</small>` : ''}</div>
+        <div class="rplace"><b title="${esc(doc.title)}">${esc(doc.title)}</b>${by ? `<small>${esc(by)}</small>` : ''}</div>
         <div class="rz r">
           ${mode !== 'pages' ? `<span class="here" data-here>${esc(paged ? placeLabel(target) : anchorLabel(target))}${!paged && count ? ` / ${count}` : ''}</span>` : ''}
           ${mode !== 'pages' && outline.length ? `<button class="rib" type="button" data-toc aria-label="Contents" title="Contents (C)" aria-expanded="false">${icon('contents')}</button>` : ''}
@@ -514,15 +514,16 @@ function start(root: HTMLElement, o: Opened) {
     const paintPage = () => {
       const [a, b] = shown(at), la = printedLabel(a), lb = b ? printedLabel(b) : '';
       const idx = b ? `${a}–${b}` : `${a}`, lab = b ? (la && lb ? `${la}–${lb}` : la || lb) : la;
+      // The accessible names open with the visible text (WCAG 2.5.3, label in name).
       pg.textContent = lab ? `p. ${lab} · ${idx} / ${count}` : `${idx} / ${count}`;
-      pg.setAttribute('aria-label', `Page ${lab ? lab + ', ' : ''}${idx} of ${count}. Go to page`);
+      pg.setAttribute('aria-label', `${pg.textContent}. Go to page`);
       fab.textContent = lab ? `p. ${lab}` : `${idx} / ${count}`;
-      fab.setAttribute('aria-label', `Page ${lab ? lab + ', ' : ''}${idx} of ${count}. Contents and the scrubber`);
+      fab.setAttribute('aria-label', `${fab.textContent}. Contents and the scrubber`);
       if (!scrubbing) scrub.value = String(at);
       scrub.style.setProperty('--fill', `${scrubAt(at, count).toFixed(2)}%`);
       prog.querySelector('i')!.style.width = `${((at / count) * 100).toFixed(2)}%`;
       const sec = sectionAt(at);
-      $('[data-sec]')!.textContent = sec?.title ?? '';
+      const secEl = $('[data-sec]')!; secEl.textContent = sec?.title ?? ''; secEl.title = sec?.title ?? '';
       root.querySelectorAll('[data-outline] a.on').forEach((x) => x.classList.remove('on'));
       if (sec) root.querySelector(`[data-outline] a[data-jump="${sec.anchor}"]`)?.classList.add('on');
       markThumb();

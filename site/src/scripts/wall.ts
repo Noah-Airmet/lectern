@@ -19,7 +19,7 @@ if (wall) {
   }
   const book = (b: Book) =>
     b.bind
-      ? `<a class="wcover wbind" href="${esc(b.href)}" title="${esc(b.title)}" style="--cloth:${esc(b.bind.cloth)}"><span class="b-rule"></span><span class="b-title">${esc(b.bind.title)}</span>${b.bind.sub ? `<span class="b-who">${esc(b.bind.sub)}</span>` : ''}<span class="b-rule"></span></a>`
+      ? `<a class="wcover wbind" href="${esc(b.href)}" title="${esc(b.bind.sub && !b.title.includes(b.bind.sub) ? `${b.title} · ${b.bind.sub}` : b.title)}" style="--cloth:${esc(b.bind.cloth)}"><span class="b-rule"></span><span class="b-title">${esc(b.bind.title)}</span>${b.bind.sub ? `<span class="b-who">${esc(b.bind.sub)}</span>` : ''}<span class="b-rule"></span></a>`
       : `<a class="wcover" href="${esc(b.href)}" title="${esc(b.title)}"><img alt="" decoding="async" fetchpriority="low" src="${esc(b.src!)}" onload="this.classList.add('in')" onerror="this.closest('a').classList.add('gone')"></a>`;
   const draw = () => {
     if (!wall.clientWidth) return;

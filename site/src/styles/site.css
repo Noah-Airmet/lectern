@@ -248,12 +248,13 @@ select.field:hover { background-color: var(--fill-2); }
 .tries { display: flex; flex-wrap: wrap; gap: 0 var(--s-1); height: 32px; margin: var(--s-2) 0 0 -10px; overflow: hidden; max-width: calc(100% + 10px); }   /* an example that does not fit is left out, never cut */
 .tries::-webkit-scrollbar { display: none; }
 .tries a, .tries button { flex: none; display: inline-flex; align-items: center; height: 32px; padding-inline: 10px; border-radius: var(--r-ctl); font: 400 var(--t-12)/1 var(--mono); color: var(--ink-2); white-space: nowrap; }
+.tries [hidden] { display: none; }
 .tries a:hover, .tries button:hover { background: var(--fill); color: var(--ink); }
 @media (pointer: coarse) { .tries { height: 44px; } .tries a, .tries button { height: 44px; } }
 
 /* Text to copy: syntax, so mono; not a field, so not white. */
 .codeline { display: flex; align-items: center; min-height: var(--control); padding: 0 2px 0 var(--s-3); border-radius: var(--r-ctl); background: var(--fill); }
-.codeline code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; scrollbar-width: none; font-size: var(--t-14); line-height: var(--plate); }
+.codeline code { flex: 1; min-width: 0; padding-block: var(--s-2); white-space: normal; overflow-wrap: anywhere; font-size: var(--t-14); line-height: 1.45; }   /* the whole address, wrapping where it must */
 .codeline code::-webkit-scrollbar { display: none; }
 .codeline .ib { width: var(--plate); height: var(--plate); border-radius: 6px; }
 pre.code { padding: var(--s-4); border-radius: var(--r-ctl); background: var(--fill); font: 400 var(--t-12)/1.6 var(--mono); overflow-x: auto; }
@@ -515,6 +516,7 @@ ins.diff { text-decoration: none; color: var(--ins-ink); font-weight: 500; backg
   --d-panel: 280ms; --d-sheet: 420ms; --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
   --sepia: #f1e7d0; --night-page: #1c1b19;
 }
+html:has(.reader) .bar { visibility: hidden; }   /* the reader's own bars cover it */
 html:has(.reader) { scroll-padding-top: calc(var(--rtop, 58px) + var(--s-4)); }
 html:has(.desk > .sheet) { scroll-padding-top: var(--rtop, 58px); }
 html:has(.reader.flow-pages) { overflow: hidden; }
@@ -726,6 +728,7 @@ html:has(.reader.flow-pages) { overflow: hidden; }
 @media (max-width: 720px) {
   .rbar-in { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-1); }
   .rbackto, .rsec, .wide-only, .rsearch { display: none; }
+  .here { display: none; }   /* the page's own heading names the place */
   .phone-only { display: inline; }
   .rview, .rmsearch { display: flex; }
   .rplace { max-width: none; align-items: flex-start; text-align: left; }

@@ -41,7 +41,7 @@
 .hero-ai-go { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); min-width: 0; }
 .hero-ai-go .codeline { min-width: 0; }
 .hero-ai-go a { font-size: var(--t-14); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1099px) { .hero-ai { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1099px) { .hero-ai { grid-template-columns: minmax(0, 1fr); max-width: 680px; } }   /* one column, the composer's width */
 @media (max-width: 699px) { .hero-ai .codeline code { font-size: var(--t-12); } }
 
 /* ---- A link-only reader page --------------------------------------------- */

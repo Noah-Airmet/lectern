@@ -19,7 +19,7 @@ const shortPublisher = (p: string) => (p === 'Unknown' ? '' : p.includes(', ') ?
 
 export function rowHtml([id, title, who, publisher, , published, , units, paged]: Row): string {
   const size = `${units.toLocaleString('en')} ${paged ? (units === 1 ? 'page' : 'pages') : units === 1 ? 'paragraph' : 'paragraphs'}`;
-  return `<a href="/d/${esc(id.replace(':', '/'))}"><span class="name">${esc(title)}</span><span class="c pub">${esc(shortPublisher(publisher))}</span><span class="c date">${esc(formatDate(published).replace(/^\d+ /, ''))}</span><span class="c size">${esc(size)}</span>${who ? `<span class="sub">${esc(who)}</span>` : ''}</a>`;
+  return `<a href="/d/${esc(id.replace(':', '/'))}"><span class="name">${esc(title)}</span><span class="c pub" title="${esc(shortPublisher(publisher))}">${esc(shortPublisher(publisher))}</span><span class="c date">${esc(formatDate(published).replace(/^\d+ /, ''))}</span><span class="c size">${esc(size)}</span>${who ? `<span class="sub">${esc(who)}</span>` : ''}</a>`;
 }
 
 export interface Filter { q: string; publisher: string; kind: string; year: string; read: string }
