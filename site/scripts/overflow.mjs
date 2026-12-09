@@ -6,7 +6,7 @@ const paths = ['/', '/library', '/library/labs', '/library/papers?year=2024&q=sp
   '/d/distill/zoom-in/r1/b21', '/d/anthropic/claude-opus-5-5-system-card/r1/p135', '/d/lw/LNA8mubrByG7SFacm/r1/b85', '/search?query=' + q('"alignment faking"'), '/follow', '/follow/sabotage', '/check?example=1',
   '/r/cc-haiku-5-5-4e1c63-pc-4bd058594c.1?step=24', '/r', '/citationbench', '/citationbench/runs/cc-haiku-5-5-4e1c63', '/connect', '/about', '/nope'];
 const browser = await chromium.launch({ channel: 'chrome' });
-for (const width of [390, 1440]) {
+for (const width of [390, 820, 930, 1440]) {
   const ctx = await browser.newContext({ viewport: { width, height: 844 }, isMobile: width < 500, hasTouch: width < 500 });
   const page = await ctx.newPage();
   const errors = [];
@@ -21,6 +21,12 @@ for (const width of [390, 1440]) {
       return [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > w + 1 && !e.closest('.scroll, .tries, .switch, .codeline, pre')).slice(0, 4).map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().right)}`);
     });
     if (bad) console.log(width, path, bad);
+    // a panel's own contents must stay inside it (the page can be fine while a pill hangs out of its card)
+    const spill = await page.evaluate(() => [...document.querySelectorAll('.hero-ai, .wb-door, .ai-line, .ab-stance')].flatMap((card) => {
+      const r = card.getBoundingClientRect();
+      return [...card.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().width && e.getBoundingClientRect().right > r.right + 1).slice(0, 2).map((e) => `${card.className} > ${e.tagName}.${e.className} +${Math.round(e.getBoundingClientRect().right - r.right)}px`);
+    }));
+    if (spill.length) console.log(width, path, 'spills its panel:', spill);
     if (errors.length) console.log(width, path, 'errors:', errors.splice(0).slice(0, 3));
   }
   await ctx.close();

@@ -36,11 +36,13 @@
 .cols.cols-side { grid-template-columns: minmax(0, 46rem); }
 
 /* ---- Home: the compact row above the search ------------------------------ */
-.hero-ai { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s-3) var(--s-6); align-items: center; max-width: 760px; margin: 0 auto var(--s-5); padding: var(--s-3) var(--s-4); border-radius: var(--r-panel); background: var(--fill); text-align: left; font-size: var(--t-14); line-height: 1.5; color: var(--ink-2); }
+.hero-ai { display: grid; grid-template-columns: minmax(0, 1fr) 29rem; gap: var(--s-3) var(--s-6); align-items: center; max-width: 920px; margin: 0 auto var(--s-5); padding: var(--s-3) var(--s-4); border-radius: var(--r-panel); background: var(--fill); text-align: left; font-size: var(--t-14); line-height: 1.5; color: var(--ink-2); }
 .hero-ai b { color: var(--ink); font-weight: 600; }
-.hero-ai-go { display: grid; gap: var(--s-1); min-width: 0; }
+.hero-ai-go { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); min-width: 0; }
+.hero-ai-go .codeline { min-width: 0; }
 .hero-ai-go a { font-size: var(--t-14); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 699px) { .hero-ai { grid-template-columns: minmax(0, 1fr); } .hero-ai .codeline code { font-size: var(--t-12); } }
+@media (max-width: 1099px) { .hero-ai { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 699px) { .hero-ai .codeline code { font-size: var(--t-12); } }
 
 /* ---- A link-only reader page --------------------------------------------- */
 .ai-line { margin-top: var(--s-5); padding: var(--s-4); border-radius: var(--r-panel); background: var(--fill); font-size: var(--t-14); line-height: 1.5; color: var(--ink-2); }

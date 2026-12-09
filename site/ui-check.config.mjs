@@ -26,5 +26,5 @@ export default {
     { name: 'connect', path: '/connect' },
     { name: 'about', path: '/about' },
   ],
-  widths: [1440, 390],
+  widths: [1440, 930, 390],
 };
