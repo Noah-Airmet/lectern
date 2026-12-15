@@ -32,6 +32,7 @@ services:
     depends_on: [server]
     ports:
       - "127.0.0.1:8096:8080"
+      - "100.96.236.37:8096:8080"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - /data/lectern/served:/public:ro
