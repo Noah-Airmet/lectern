@@ -24,8 +24,8 @@ const SITES = [
   { key: 'lectern',   glass: '#2fb277', name: 'Lectern',           kind: 'A library your AI can search and cite',    url: 'https://lectern.restorationcommons.org/' },
   { key: 'telos',     glass: '#4b7df0', name: 'Telos',             kind: 'A journal for emerging writers in Mormon studies', url: 'https://telos.restorationcommons.org/' },
   { key: 'boylan',    glass: '#8f66dc', name: 'Beat the Scholars', kind: 'A timed quiz, hosted by scholars', url: 'https://scholargame.restorationcommons.org/' },
-  { key: 'refrain',   glass: '#f0a02a', name: 'Refrain',           kind: 'One teaching through every Conference sermon', url: 'https://refrain.restorationcommons.org/' },
-  { key: 'crossrefs', glass: '#2bb3c4', name: 'Cross-References',  kind: 'Book of Mormon cross-references, drawn',     url: 'https://crossrefs.restorationcommons.org/' },
+  { key: 'teachings', glass: '#f0a02a', name: 'Teachings',         kind: 'What Church leaders taught, and when it changed', url: 'https://pulpit.restorationcommons.org/teachings/' },
+  { key: 'crossrefs', glass: '#2bb3c4', name: 'Cross-References',  kind: 'Look up a verse and what it’s linked to', url: 'https://crossrefs.restorationcommons.org/' },
 ];
 
 // Panes in window order: three across, two down, under the arch.
